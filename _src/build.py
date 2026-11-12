@@ -1,52 +1,86 @@
 #!/usr/bin/env python3
-"""Generates the studio pages of incognitogeneration.com (v2).
-Run from the repo root:  python3 _src/build.py
-Shared layout lives here; page bodies are below. _src/ is not served by GitHub Pages."""
-import html, re, json, pathlib
+"""Generates every page of incognitogeneration.com (v3, one design system for the whole domain).
+Run from anywhere:  python3 _src/build.py
+Shared layout and all page bodies live here; game data lives in games.py, the Elemental Arena page in arena.py,
+and the Final Stand legal texts (verbatim, never edited here) in legal/*.html. _src/ is not served by GitHub Pages."""
+import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LEG = ROOT / "_src" / "legacy"
-esc = html.escape
+SRC = ROOT / "_src"
+sys.path.insert(0, str(SRC))
+import games as G  # noqa: E402
+G.H = sys.modules[__name__]  # games.py media blocks call back into the helpers below
 
-# ------------------------------------------------------------------ people
-# Fill in missing links here; empty values are skipped.
-XIDIK = {
-    "linkedin": "https://www.linkedin.com/in/xidik",
-    "instagram": "",
-    "facebook": "",
-    "x": "",
-}
+esc = html.escape
+DOMAIN = "https://incognitogeneration.com"
+EMBLEM = "/assets/studio/img/emblem.png"
+
+# ------------------------------------------------------------------ people + links
+XIDIK = {"linkedin": "https://www.linkedin.com/in/xidik", "instagram": "", "facebook": "", "x": ""}
 SLAVA = {"linkedin": "https://www.linkedin.com/in/viacheslav-zhovtenko-b3830b163/", "instagram": "", "facebook": "", "x": ""}
-SLAVA_PHOTO = "/assets/ig/img/people/slava.jpg"
-STUDIO = {
-    "youtube": "https://www.youtube.com/@incognitogeneration",
-    "apple": "https://music.apple.com/us/artist/incognito-generation/1588064683",
-    "x": "https://x.com/incoggeneration",
-}
+STUDIO = {"youtube": "https://www.youtube.com/@incognitogeneration", "apple": "https://music.apple.com/us/artist/incognito-generation/1588064683", "x": "https://x.com/incoggeneration"}
+SL_SUPPORT = "https://slicelife-api.156.67.216.187.sslip.io/support"   # no studio-domain equivalent yet (open item)
+SL_PRIVACY = "https://slicelife-api.156.67.216.187.sslip.io/privacy"
 
 ICON = {
-    "linkedin": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>',
-    "instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
-    "facebook": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.9c0-.6.4-.9 1-.9z"/></svg>',
-    "x": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
-    "youtube": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>',
-    "apple": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg>',
-    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>',
-    "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-    "play": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>',
+    "linkedin": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>',
+    "instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    "facebook": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.9c0-.6.4-.9 1-.9z"/></svg>',
+    "x": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
+    "youtube": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>',
+    "apple": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>',
+    "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>',
+    "down": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>',
 }
 LABEL = {"linkedin": "LinkedIn", "instagram": "Instagram", "facebook": "Facebook", "x": "X", "youtube": "YouTube", "apple": "Apple Music"}
+GP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6 3.6 3.6 3.9-2.2c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M13.4 12 3.6 21.8c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#EA4335" d="M3.6 2.2c.4-.2.9-.2 1.2 0L17 8.4 13.4 12z"/></svg>'
+
 
 def socials(d, who):
     items = [f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{who} on {LABEL[k]}">{ICON[k]}</a>' for k, u in d.items() if u]
     return f'<div class="socials">{"".join(items)}</div>' if items else ""
 
-NAV = [("Games", "/games/"), ("Arena", "/arena/"), ("Music", "/music/"), ("Ventures", "/ventures/"), ("About", "/about/"), ("Contact", "/contact/")]
 
-def layout(path, title, desc, body, extra_head=""):
+def store_badges(sid):
+    st = G.STORES.get(sid, {})
+    out = ""
+    if st.get("ios"): out += f'<a class="store" href="{st["ios"]}" target="_blank" rel="noopener">{ICON["apple"]}<span><small>Download on the</small>App Store</span></a>'
+    if st.get("android"): out += f'<a class="store" href="{st["android"]}" target="_blank" rel="noopener">{GP}<span><small>Get it on</small>Google Play</span></a>'
+    return f'<div class="stores">{out}</div>' if out else ""
+
+
+def pic(src, alt="", w=None, h=None, webp=None, sizes="100vw", lazy=True, cls="", pos=None, high=False):
+    """<picture> with a WebP srcset and the original file as the fallback. webp = [(url, width), ...]."""
+    attrs = f' width="{w}" height="{h}"' if w else ""
+    style = f' style="object-position:{pos}"' if pos else ""
+    load = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if high else "")
+    c = f' class="{cls}"' if cls else ""
+    img = f'<img src="{src}" alt="{esc(alt)}"{attrs}{load}{style}{c}>'
+    if not webp:
+        return img
+    ss = ", ".join(f"{u} {wd}w" for u, wd in webp)
+    return f'<picture><source type="image/webp" srcset="{ss}" sizes="{sizes}">{img}</picture>'
+
+
+def chip(status):
+    cls, text = G.STATUS[status] if status in G.STATUS else ("plain", status)
+    return f'<span class="chip {cls}">{text}</span>'
+
+
+# ------------------------------------------------------------------ layout
+NAV = [("Music", "/music/"), ("Games", "/games/"), ("Arena", "/arena/"), ("Ventures", "/ventures/"), ("About", "/about/"), ("Contact", "/contact/")]
+FONT_PRELOAD = ["/assets/ig/fonts/BonaNova-700-latin.woff2", "/assets/ig/fonts/GolosText-400-900-latin.woff2"]
+
+
+def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=None):
     full = title if title.startswith("Incognito Generation") else f"{title} | Incognito Generation"
     nav = "".join(f'<li><a href="{h}">{n}</a></li>' for n, h in NAV)
-    games = [("Final Stand", "/games/#final-stand"), ("Elemental Arena", "/arena/"), ("Slicing Life", "/games/#slicing-life"), ("Springbound", "/games/#springbound"), ("Little Secrets", "/games/#little-secrets"), ("Pose Runner", "/games/#pose-runner"), ("K.R.A.I", "/games/#krai")]
+    og = og or {"img": f"{DOMAIN}/assets/studio/img/og.jpg", "w": 1200, "h": 630, "alt": "Incognito Generation: independent music and game studio"}
+    pre = "".join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONT_PRELOAD)
+    acc = f' data-accent="{accent}"' if accent else ""
+    foot_games = "".join(f'<li><a href="{G.GAMES[s]["href"]}">{esc(G.GAMES[s]["short"])}</a></li>' for s in G.ORDER)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -54,44 +88,48 @@ def layout(path, title, desc, body, extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#06060b">
-<link rel="canonical" href="https://incognitogeneration.com{path}">
+<meta name="ig-layout" content="3">
+<meta name="theme-color" content="#0c0b15">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{DOMAIN}{path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Incognito Generation">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="https://incognitogeneration.com{path}">
-<meta property="og:image" content="https://incognitogeneration.com/assets/studio/img/og.jpg">
+<meta property="og:url" content="{DOMAIN}{path}">
+<meta property="og:image" content="{og['img']}">
+<meta property="og:image:width" content="{og['w']}">
+<meta property="og:image:height" content="{og['h']}">
+<meta property="og:image:alt" content="{esc(og['alt'])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og['img']}">
 <link rel="icon" href="/assets/studio/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/studio/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/studio/fonts/BarlowCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
+{pre}
 <link rel="preconnect" href="https://is1-ssl.mzstatic.com">
 <link rel="stylesheet" href="/assets/ig/ig.css">
 <script src="/assets/ig/player.js" defer></script>
-<script src="/assets/ig/ig.js" defer></script>{extra_head}
+<script src="/assets/ig/ig.js" defer></script>{head}
 </head>
-<body>
+<body data-page="{page}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><div class="bar glass">
-  <a class="brand" href="/" aria-label="Incognito Generation home"><img src="/assets/studio/img/emblem.png" alt="" width="30" height="30"><span>Incognito Generation</span></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+<header class="nav"><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM}" alt="" width="30" height="30"><span>Incognito Generation</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
   <ul id="nav-links">{nav}</ul>
-</div></div></header>
-<main id="main">
+</div></header>{subnav}
+<main id="main"{acc}>
 {body}
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="word" aria-hidden="true">Incognito Generation</div>
+    <a class="mark" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM}" alt="" width="104" height="104" loading="lazy"><span class="word">Incognito Generation</span></a>
+    <p class="tagline">An independent music and game studio from Phnom Penh. Music since 2021, games ever since. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
     <div class="cols">
-      <div><a class="brand" href="/"><img src="/assets/studio/img/emblem.png" alt="" width="30" height="30"><span>Incognito Generation</span></a>
-        <p class="muted" style="margin-top:14px;max-width:34ch">An independent game and music studio, founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
-        <p style="margin-top:10px"><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></p>
-        {socials(STUDIO, "Incognito Generation")}</div>
-      <div><h4>Games</h4><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for n, h in games)}</ul></div>
+      <div><h4>Write to us</h4><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul>{socials(STUDIO, "Incognito Generation")}</div>
       <div><h4>Music</h4><ul><li><a href="/music/">Albums and singles</a></li><li><a href="/music/#videos">Music videos</a></li><li><a href="{STUDIO['apple']}" target="_blank" rel="noopener">Apple Music</a></li><li><a href="{STUDIO['youtube']}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
-      <div><h4>Studio</h4><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/contact/">Contact</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/">Final Stand support</a></li></ul></div>
+      <div><h4>Games</h4><ul>{foot_games}</ul></div>
+      <div><h4>Studio</h4><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/support.html">Final Stand support</a></li><li><a href="/slicing-life/#help">Slicing Life support</a></li></ul></div>
     </div>
     <p class="legal">&copy; 2026 Incognito Generation. All games, music and artwork are the property of Incognito Generation and their respective creators.</p>
   </div>
@@ -100,32 +138,12 @@ def layout(path, title, desc, body, extra_head=""):
 </html>
 """
 
-def sec_head(kicker, title, lede="", cls="h-lg"):
-    return f'<div class="sec-head"><span class="kicker" data-reveal>{kicker}</span><h2 class="{cls}" data-split>{title}</h2>{f"<p class=lede data-reveal style=--i:2>{lede}</p>" if lede else ""}</div>'
 
-# ------------------------------------------------------- stores + waitlist
-STORES = {
-    "slicing-life": {"ios": "https://apps.apple.com/app/id6805911559", "android": "https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife"},
-    "springbound": {"ios": "https://apps.apple.com/app/id6809342595"},
-}
-GP = '<svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6 3.6 3.6 3.9-2.2c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M13.4 12 3.6 21.8c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#EA4335" d="M3.6 2.2c.4-.2.9-.2 1.2 0L17 8.4 13.4 12z"/></svg>'
-def store_badges(sid):
-    st = STORES.get(sid, {})
-    out = ""
-    if st.get("ios"): out += f'<a class="store" href="{st["ios"]}" target="_blank" rel="noopener">{ICON["apple"]}<span><small>Download on the</small>App Store</span></a>'
-    if st.get("android"): out += f'<a class="store" href="{st["android"]}" target="_blank" rel="noopener">{GP}<span><small>Get it on</small>Google Play</span></a>'
-    return f'<div class="stores">{out}</div>' if out else ""
-
-WL = [("final-stand", "Final Stand", "Beta access", "/assets/studio/img/games/final-stand/app-icon.png"),
-      ("elemental-arena", "Elemental Arena", "Voice puck launch", "/assets/ig/img/arena/beasts-gifs/beast1_idle.gif"),
-      ("little-secrets", "Little Secrets", "Launch news", "/assets/studio/img/games/little-secrets/icon.png"),
-      ("pose-runner", "Pose Runner", "Launch news", "/assets/studio/img/games/pose-runner/concept-neon-city.jpg"),
-      ("krai", "K.R.A.I", "Playtest invite", "/assets/ig/img/krai/krai-motherland-key-art.webp")]
-def wl_link(sid): return f"/games/?wl={sid}#waitlist"
+# ------------------------------------------------------------------ shared blocks
 def waitlist_form():
-    picks = "".join(f'<label class="pick"><input type="checkbox" name="games" value="{v}" data-title="{t}"><span><img src="{img}" alt="" loading="lazy"><b>{t}<small>{sub}</small></b></span></label>' for v, t, sub, img in WL)
-    return f"""<form class="form glass edge" data-waitlist data-to="info@incognitogeneration.com" novalidate data-reveal>
-  <div class="field games-field"><label>Which games?</label><div class="picks">{picks}</div><span class="err">Pick at least one game.</span></div>
+    picks = "".join(f'<label class="pick"><input type="checkbox" name="games" value="{v}" data-title="{t}"><span><img src="{img}" alt="" width="44" height="44" loading="lazy"><b>{t}<small>{sub}</small></b></span></label>' for v, t, sub, img in G.WAITLIST)
+    return f"""<form class="form panel" data-waitlist data-to="info@incognitogeneration.com" novalidate>
+  <div class="field games-field"><span class="legend">Which games?</span><div class="picks">{picks}</div><span class="err">Pick at least one game.</span></div>
   <div class="two">
     <div class="field"><label for="wl-email">Email</label><input id="wl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><span class="err">We need a valid email address.</span></div>
     <div class="field"><label for="wl-name">Name <span class="muted">(optional)</span></label><input id="wl-name" name="name" autocomplete="name"></div>
@@ -133,219 +151,236 @@ def waitlist_form():
   <div class="field"><label for="wl-platform">Where do you play?</label><select id="wl-platform" name="platform"><option>Any</option><option>iPhone or iPad</option><option>Android</option><option>Windows PC</option><option>Mac</option><option>Browser</option></select></div>
   <input class="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="btn-row"><button class="btn" type="submit">Join the waitlist</button></div>
-  <p class="muted" style="font-size:13px">We only email you about the games you pick. Unsubscribe any time by replying.</p>
+  <p class="muted" style="font-size:var(--fs-label)">We only email you about the games you pick. Unsubscribe any time by replying.</p>
   <div class="form-status" role="status" tabindex="-1"></div>
 </form>"""
 
-# ------------------------------------------------------------ legacy games
-def legacy_games():
-    t = (LEG / "games.html").read_text()
-    out = {}
-    for m in re.finditer(r'<section class="game" id="([^"]+)".*?</section>', t, re.S):
-        s, sid = m.group(0), m.group(1)
-        info = re.search(r'<div class="game-info[^"]*"[^>]*>(.*)</div>\s*</div>\s*</section>', s, re.S)
-        info = info.group(1) if info else ""
-        out[sid] = {
-            "imgs": re.findall(r'<img(?![^>]*class="icon")[^>]*src="([^"]+)"[^>]*alt="([^"]*)"', s),
-            "icon": (re.search(r'<img class="icon" src="([^"]+)"', s) or [None, ""])[1],
-            "title": re.sub(r"<[^>]+>", "", re.search(r"<h2[^>]*>(.*?)</h2>", s, re.S).group(1)),
-            "tag": (re.search(r'<p class="tag">(.*?)</p>', s, re.S) or [None, ""])[1],
-            "paras": [p for p in re.findall(r"<p>(.*?)</p>", info, re.S)],
-            "facts": (re.search(r'(<div class="facts">.*?</div></div>)', info, re.S) or [None, ""])[1],
-            "platforms": (re.search(r'(<p class="platforms">.*?</p>)', info, re.S) or [None, ""])[1],
-            "btns": (re.search(r'<div class="btn-row">(.*?)</div>', info, re.S) or [None, ""])[1],
-        }
-    return out
 
-STATUS = {"final-stand": ("beta", "In beta"), "slicing-life": ("live", "Out now"), "springbound": ("live", "Out now"),
-          "little-secrets": ("dev", "In development"), "elemental-arena": ("live", "Award winner"), "pose-runner": ("dev", "In development"), "krai": ("dev", "In development")}
+def record(label="emblem", size=None, cls=""):
+    inner = f'<img src="{EMBLEM}" alt="" width="236" height="236"{" data-now-art" if label == "now" else ""}>'
+    st = f' style="--size:{size}"' if size else ""
+    return f'<div class="record {cls}"{st} aria-hidden="true"><canvas class="record-ring" width="720" height="720"></canvas><div class="record-disc"><div class="record-label">{inner}</div></div></div>'
 
-def game_section(sid, g, i):
-    imgs = g["imgs"]
-    key = imgs[0] if imgs else ("", "")
-    insets = imgs[1:3]
-    portrait = sid in ("springbound", "final-stand")
-    inset_html = ""
-    if insets:
-        inset_html += f'<div class="inset frame holo {"tall" if portrait else ""}" data-depth=".5"><img src="{insets[0][0]}" alt="{esc(insets[0][1])}" loading="lazy"></div>'
-    if len(insets) > 1:
-        inset_html += f'<div class="inset tl frame holo {"tall" if portrait else ""}" data-depth=".9" style="width:{"22%" if portrait else "34%"}"><img src="{insets[1][0]}" alt="{esc(insets[1][1])}" loading="lazy"></div>'
-    st = STATUS.get(sid, ("live", ""))
-    icon = f'<img src="{g["icon"]}" alt="" width="64" height="64" style="border-radius:16px;margin-bottom:18px;box-shadow:0 10px 30px -10px #000">' if g["icon"] else ""
-    paras = "".join(f"<p style='margin-top:14px;color:var(--ink2)'>{p}</p>" for p in g["paras"])
-    btns = g["btns"].replace("/contact/?topic=Beta%20access", wl_link(sid))
-    if sid in STORES:
-        pages = {"slicing-life": '<a class="btn ghost sm" href="/slicing-life/">Game page</a>'}
-        btns = store_badges(sid) + pages.get(sid, "")
-    rest = "".join(f'<div class="frame holo" style="aspect-ratio:{"9/16" if portrait else "16/10"}"><img src="{u}" alt="{esc(a)}" loading="lazy"></div>' for u, a in imgs[3:6])
-    strip = f'<div style="display:grid;grid-template-columns:repeat({max(len(imgs[3:6]),1)},1fr);gap:14px;margin-top:70px" data-reveal>{rest}</div>' if rest else ""
-    return f"""
-<section class="sec" id="{sid}" aria-labelledby="{sid}-h">
-  <div class="wrap row2 {"rev" if i % 2 else ""}">
-    <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="{key[0]}" alt="{esc(key[1])}" loading="lazy"><span class="chip {st[0]}">{st[1]}</span></div>
-        {inset_html}
-      </div>
-      {strip}
-    </div>
-    <div data-reveal style="--i:1">
-      {icon}
-      <h2 class="h-md" id="{sid}-h" data-split>{esc(g["title"])}</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">{g["tag"]}</p>
-      {paras}
-      {g["facts"]}
-      <div style="color:var(--ink2);margin:6px 0 24px">{g["platforms"]}</div>
-      <div class="btn-row">{btns}</div>
-    </div>
-  </div>
-</section>"""
 
-# ------------------------------------------------------------------- pages
+def facts(items):
+    return '<div class="facts">' + "".join(f'<div><b>{n}</b><span>{esc(t)}</span></div>' for n, t in items) + "</div>"
+
+
+def device_phones(shots, cls=""):
+    return '<div class="phones">' + "".join(f'<div class="phone {cls}">{pic(u, a, w, h)}</div>' for u, a, w, h in shots) + "</div>"
+
+
+def browser(src, alt, url, webp=None, w=1440, h=900, cls="", lazy=True):
+    return f'<div class="browser {cls}"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>{esc(url)}</span></div>{pic(src, alt, w, h, webp=webp, sizes="(max-width: 900px) 92vw, 640px", lazy=lazy)}</div>'
+
+
+# ------------------------------------------------------------------ home
 def page_home():
+    worlds = [("final-stand", "/assets/studio/img/games/final-stand/key-art.jpg", [("/assets/studio/img/games/final-stand/key-art-900.webp", 900), ("/assets/studio/img/games/final-stand/key-art-1600.webp", 1600)], "Final Stand: Heart of the Grove", "50% 50%"),
+              ("krai", "/assets/ig/img/krai/kyiv-central-square-900.webp", None, "K.R.A.I: Kyiv, 2126", "60% 50%"),
+              ("little-secrets", "/assets/studio/img/games/little-secrets/hero-library.jpg", [("/assets/studio/img/games/little-secrets/hero-library-900.webp", 900)], "Little Secrets: a hidden-object mystery", "50% 60%"),
+              ("pose-runner", "/assets/studio/img/games/pose-runner/gameplay-neon-tokyo.jpg", [("/assets/studio/img/games/pose-runner/gameplay-neon-tokyo-1200.webp", 1200)], "Pose Runner: Neon Tokyo", "50% 50%")]
+    poster_imgs = "".join(
+        pic(src, "", None, None, webp=wp, sizes="(max-width: 960px) 80vw, 460px", lazy=i > 0, cls=("on" if i == 0 else ""), pos=pos, high=i == 0).replace("<img ", f'<img data-name="{esc(name)}" ', 1)
+        for i, (sid, src, wp, name, pos) in enumerate(worlds))
+    others = ["elemental-arena", "slicing-life", "springbound", "krai", "little-secrets", "pose-runner"]
+    world_cards = "".join(f"""<a class="world" href="{G.GAMES[s]['href']}" data-reveal data-accent="{s}">
+      <div class="plate {"" if s in ("elemental-arena", "pose-runner") else "grade "}r-16x10">{pic(G.GAMES[s]['card'][0], "", 800, 500, webp=G.GAMES[s]['card'][1], sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 380px", pos=G.GAMES[s]['card'][2])}</div>
+      <div class="meta"><h3>{esc(G.GAMES[s]['short'])}</h3>{chip(G.GAMES[s]['status'])}</div>
+      <p>{esc(G.GAMES[s]['line'])}</p></a>""" for s in others)
+    fs = G.GAMES["final-stand"]
     body = f"""
-<section class="hero">
+<section class="hero home">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker" data-reveal>Independent game and music studio</span>
-      <h1 class="h-xl" data-split>Games, worlds <span class="holo-text">and the music</span> behind them.</h1>
-      <p class="lede" data-reveal style="--i:3">Incognito Generation makes games for phones, PC and the living room, builds voice-controlled worlds, and has released its own music since 2021. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
-      <div class="btn-row" data-reveal style="--i:4">
-        <a class="btn" href="/games/">Explore the games {ICON['arrow']}</a>
-        <button class="btn ghost" data-play-all data-label="Play our music">{ICON['play']}<span class="lab">Play our music</span></button>
+      <h1 data-load style="--d:0">An independent music and game studio.</h1>
+      <p class="lede" data-load style="--d:1">Incognito Generation started with music in 2021: four albums and twelve singles so far, all written and produced by Slava. Then came the games, for phones, PC and the living room. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
+      <div class="btn-row" data-load style="--d:2">
+        <button class="btn" data-play-all data-label="Play our music">{ICON['play']}<span class="lab">Play our music</span></button>
+        <a class="btn ghost" href="/games/">Explore the games</a>
       </div>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="layer frame holo" data-depth=".25" style="left:4%;top:6%;width:78%;aspect-ratio:16/10"><img src="/assets/studio/img/games/final-stand/key-art.jpg" alt=""></div>
-      <div class="layer frame holo" data-depth=".7" style="right:0;top:0;width:28%;aspect-ratio:9/16"><img src="/assets/ig/img/krai/krai-motherland-key-art.webp" alt=""></div>
-      <div class="layer frame holo" data-depth="1.1" style="left:0;bottom:4%;width:44%;aspect-ratio:16/10"><img src="/assets/studio/img/games/elemental-arena/key-art-creatures.jpg" alt=""></div>
-      <div class="layer frame holo" data-depth=".9" style="right:6%;bottom:0;width:22%;aspect-ratio:9/16"><img src="/assets/studio/img/games/springbound/shot-02-journey.jpg" alt=""></div>
-    </div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="track">{"".join(f"<span>{w}</span>" for w in ["Final Stand","Koi No Hajimari","Elemental Arena","Slicing Life","Samurai Spirit","Springbound","K.R.A.I","Macabre Life","Little Secrets","Inauguration","Pose Runner"]*2)}</div></div>
-
-<section class="sec">
-  <div class="wrap">
-    {sec_head("What we make", "Seven worlds. <span class=holo-text>Built in house.</span>", "Two games out now, one in beta, an award-winning voice game, and more in the workshop. Every one designed, coded, drawn and scored by us.")}
-    <div class="bento">
-      <a class="tile holo t-8 tall" href="/games/#final-stand" data-tilt="4"><div class="bg" data-depth=".15"><img src="/assets/studio/img/games/final-stand/key-art.jpg" alt=""></div><span class="chip beta">In beta</span><h3>Final Stand: Heart of the Grove</h3><p>Hero defense for one to five players. Pick a champion, hold the line and keep the ancient tree alive.</p><span class="go">{ICON['arrow']}</span></a>
-      <a class="tile holo t-4 tall" href="/arena/" data-tilt="6"><div class="bg"><img src="/assets/studio/img/games/elemental-arena/creature-fire-dragon.jpg" alt=""></div><span class="chip live">Award winner</span><h3>Elemental Arena</h3><p>Raise an elemental beast and battle by voice.</p><span class="go">{ICON['arrow']}</span></a>
-      <a class="tile holo t-4" href="/games/#slicing-life" data-tilt="6"><div class="bg"><img src="/assets/screens/2_play.jpg" alt=""></div><span class="chip live">Out now</span><h3>Slicing Life</h3><p>Cut the shape. Dodge the rest.</p><span class="go">{ICON['arrow']}</span></a>
-      <a class="tile holo t-4" href="/games/#springbound" data-tilt="6"><div class="bg"><img src="/assets/studio/img/games/springbound/shot-02-journey.jpg" alt=""></div><span class="chip live">Out now</span><h3>Springbound</h3><p>Aim, launch, land, climb.</p><span class="go">{ICON['arrow']}</span></a>
-      <a class="tile holo t-4" href="/games/#krai" data-tilt="6"><div class="bg"><img src="/assets/ig/img/krai/kyiv-central-square.webp" alt=""></div><span class="chip dev">In development</span><h3>K.R.A.I</h3><p>Tactical MMORPG. Kyiv, 2126.</p><span class="go">{ICON['arrow']}</span></a>
-      <a class="tile holo t-6" href="/games/#little-secrets" data-tilt="5"><div class="bg"><img src="/assets/studio/img/games/little-secrets/hero-library.jpg" alt=""></div><span class="chip dev">In development</span><h3>Little Secrets</h3><p>A hidden-object mystery across 120 hand-built rooms.</p><span class="go">{ICON['arrow']}</span></a>
-      <a class="tile holo t-6" href="/games/#pose-runner" data-tilt="5"><div class="bg"><img src="/assets/studio/img/games/pose-runner/concept-neon-city.jpg" alt=""></div><span class="chip dev">In development</span><h3>Pose Runner</h3><p>A TV runner you play with your whole body.</p><span class="go">{ICON['arrow']}</span></a>
+    <div class="poster-stage">
+      <figure class="poster" data-cycle data-load="fade" style="--d:1">{poster_imgs}<figcaption class="cap"><span class="label">Now showing</span><b data-cycle-cap>{esc(worlds[0][3])}</b></figcaption></figure>
+      {record("emblem").replace('class="record "', 'class="record" data-load="slide" style="--d:4"')}
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0"><div class="wrap">
-  {sec_head("Out now", "Play them <span class=holo-text>today.</span>", "", "h-md")}
-  <div class="outnow">
-    <div class="card glass holo" data-tilt="5" data-reveal><img class="ic" src="/assets/icon-192.png" alt=""><div><h3>Slicing Life</h3><p>Cut the shape, dodge the hazards, 100 levels deep.</p>{store_badges("slicing-life")}</div></div>
-    <div class="card glass holo" data-tilt="5" data-reveal style="--i:1"><img class="ic" src="/assets/studio/img/games/springbound/icon.png" alt=""><div><h3>Springbound</h3><p>Aim, launch, land and keep climbing.</p>{store_badges("springbound")}</div></div>
-    <a class="card glass edge holo" data-tilt="5" data-reveal style="--i:2" href="/games/#waitlist"><img class="ic" src="/assets/studio/img/games/final-stand/app-icon.png" alt=""><div><h3>Join a waitlist</h3><p>Final Stand beta, the Elemental Arena puck, Little Secrets, Pose Runner and K.R.A.I.</p><span class="btn sm">Get early access {ICON['arrow']}</span></div></a>
-  </div>
-</div></section>
-
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="row2">
-      <div>
-        {sec_head("Music", "Four albums. <span class=holo-text>Fifty-four tracks.</span>", "Drum and bass, hip-hop, downtempo and cinematic soundtracks, all written by Slava. Press play: the player follows you around the site.", "h-lg")}
-        <div class="btn-row" data-reveal style="--i:3"><button class="btn" data-play-all data-label="Shuffle everything">{ICON['play']}<span class="lab">Shuffle everything</span></button><a class="btn ghost" href="/music/">All music</a></div>
-      </div>
-      <div class="albums" data-albums="4" style="grid-template-columns:1fr 1fr"></div>
+<section class="sec band deep" aria-labelledby="music-h">
+  <div class="wrap split wide-right">
+    <div>
+      <h2 id="music-h">Four albums. Twelve singles.</h2>
+      <p class="lede" style="margin:20px 0 28px">Drum and bass, hip-hop, downtempo and cinematic soundtracks, released since 2021. Press play and the player follows you from page to page.</p>
+      <div class="btn-row"><button class="btn" data-play-all data-label="Shuffle everything">{ICON['play']}<span class="lab">Shuffle everything</span></button><a class="btn ghost" href="/music/">All music</a></div>
     </div>
+    <div class="covers two" data-covers="4" data-reveal></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec" aria-labelledby="games-h" style="padding-bottom:0">
+  <div class="wrap"><div class="head">
+    <h2 id="games-h">Seven games, made in house.</h2>
+    <p class="lede">Two games out now, one in beta, an award-winning voice game and more in the workshop. Every one designed, coded, drawn and scored in house.</p>
+  </div></div>
+</section>
+<section class="bleed" data-accent="final-stand" aria-labelledby="fs-h">
+  {pic(fs['hero'][0], fs['hero'][3], 1600, 740, webp=fs['hero'][1], sizes="100vw")}
   <div class="wrap">
-    {sec_head("The founders", "Two founders. <span class=holo-text>Two companies.</span> One studio.")}
+    <div class="chapter-meta">{chip(fs['status'])}<span class="label" style="color:var(--ink-2)">Hero defense for one to five players</span></div>
+    <h2 id="fs-h">Final Stand: Heart of the Grove</h2>
+    <p class="lede" style="margin:16px 0 26px;color:var(--ink)">{fs['paras'][0]}</p>
+    <div class="btn-row"><a class="btn" href="/games/?wl=final-stand#waitlist">Join the beta</a><a class="btn ghost" href="/finalstand/">About the game</a></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap worlds">{world_cards}</div>
+</section>
+
+<section class="sec flush" aria-labelledby="now-h">
+  <div class="wrap split top">
+    <div><h2 id="now-h">Play them today.</h2><p class="lede" style="margin-top:16px">Two games are in the stores now. The rest have waitlists: pick the ones you want and we will tell you when they open.</p></div>
+    <ul class="index-list">
+      <li><div class="row"><img class="ic" src="/assets/icon-192.png" alt="" width="64" height="64"><div><b>Slicing Life</b><span class="sub">Cut the shape, dodge the hazards, 100 levels deep.</span><div style="margin-top:12px">{store_badges("slicing-life")}</div></div><span></span></div></li>
+      <li><div class="row"><img class="ic" src="/assets/studio/img/games/springbound/icon.png" alt="" width="64" height="64"><div><b>Springbound</b><span class="sub">Aim, launch, land and keep climbing.</span><div style="margin-top:12px">{store_badges("springbound")}</div></div><span></span></div></li>
+      <li><a href="/games/#waitlist"><img class="ic" src="/assets/studio/img/games/final-stand/app-icon.png" alt="" width="64" height="64"><span><b>Join a waitlist</b><span class="sub">Final Stand beta, the Elemental Arena puck, Little Secrets, Pose Runner and K.R.A.I.</span></span>{ICON['arrow'].replace('<svg', '<svg class="arr"')}</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec band raised" aria-labelledby="founders-h">
+  <div class="wrap">
+    <div class="head"><h2 id="founders-h">Two founders, one studio.</h2><p>Each also runs a company of his own.</p></div>
     <div class="founders">
-      <a class="founder glass edge holo" href="/about/#xidik" data-tilt="5" data-reveal>
-        <div class="ring"><img src="/assets/ig/img/people/xidik.jpg" alt="Khidayotullo Salakhitdinov" style="object-position:50% 22%"></div>
-        <div class="fi"><span class="kicker">Co-founder</span><h3>Khidayotullo Salakhitdinov</h3>
-          <div class="roles"><span class="chip">Founder &amp; CEO, PharmKulen</span><span class="chip">Games &amp; engineering</span></div>
-          <p>Builds the studio's games end to end, from prototype to store page. Built Elemental Arena, the Robotics &amp; Physical AI track winner at Agentic AI Build Week 2026.</p>
-          <div class="mini"><span><b>2026</b>ASEAN Outstanding Visionary Leader</span><span><b>2026</b>Best Startup, PharmKulen</span></div>
-          <span class="more">Read more {ICON['arrow']}</span></div>
-      </a>
-      <a class="founder glass edge holo" href="/about/#slava" data-tilt="5" data-reveal style="--i:1">
-        <div class="ring"><img src="{SLAVA_PHOTO}" alt="Viacheslav Zhovtenko" style="object-position:40% 35%"></div>
-        <div class="fi"><span class="kicker">Co-founder</span><h3>Viacheslav Zhovtenko</h3>
-          <div class="roles"><span class="chip">Founder &amp; CEO, MiyZapis</span><span class="chip">Music &amp; characters</span></div>
-          <p>Wrote all of the studio's music, every album and single since 2021, helps design and animate our characters, and is building K.R.A.I.</p>
-          <div class="mini"><span><b>54</b>tracks released</span><span><b>4</b>albums</span></div>
-          <span class="more">Read more {ICON['arrow']}</span></div>
-      </a>
+      <article class="founder" data-reveal>
+        <div class="portrait">{pic("/assets/ig/img/people/xidik.jpg", "Khidayotullo Salakhitdinov", 900, 1157, webp=[("/assets/ig/img/people/xidik-720.webp", 720)], sizes="220px")}</div>
+        <div><h3>Khidayotullo Salakhitdinov</h3><p class="role">Co-founder · Games and engineering · Founder and CEO, PharmKulen</p>
+          <p>Builds the studio's games end to end, from prototype to store page. Built Elemental Arena, the Robotics &amp; Physical AI track winner at Agentic AI Build Week 2026, and Final Stand on his own.</p>
+          <a class="arrow-link" href="/about/#xidik">Read more {ICON['arrow']}</a></div>
+      </article>
+      <article class="founder" data-reveal>
+        <div class="portrait">{pic("/assets/ig/img/people/slava.jpg", "Viacheslav Zhovtenko", 900, 900, webp=[("/assets/ig/img/people/slava-720.webp", 720)], sizes="220px", pos="40% 35%")}</div>
+        <div><h3>Viacheslav Zhovtenko</h3><p class="role">Co-founder · Music and characters · Founder and CEO, MiyZapis</p>
+          <p>Wrote all of the studio's music, every album and single since 2021, helps design and animate the characters, and is building K.R.A.I.</p>
+          <a class="arrow-link" href="/about/#slava">Read more {ICON['arrow']}</a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="glass edge" style="padding:clamp(30px,5vw,70px);text-align:center;overflow:hidden" data-reveal="zoom">
-      <span class="kicker">Get in touch</span>
-      <h2 class="h-lg" style="margin:18px 0" data-split>Have a game, a track or a story for us?</h2>
-      <p class="lede" style="margin:0 auto 30px">Publishing, press, partnerships, music licensing or player support. We read every message.</p>
-      <a class="btn" href="/contact/">Contact us {ICON['arrow']}</a>
-    </div>
+<section class="sec band plum" aria-labelledby="touch-h">
+  <div class="wrap split">
+    <h2 id="touch-h">Have a game, a track or a story for us?</h2>
+    <div><p class="lede" style="margin-bottom:24px">Publishing, press, partnerships, music licensing or player support. We read every message.</p><a class="btn" href="/contact/">Write to us {ICON['arrow']}</a></div>
   </div>
 </section>"""
-    return layout("/", "Incognito Generation | Independent games and music", "Incognito Generation is an independent game and music studio: Final Stand, Elemental Arena, Slicing Life, Springbound, K.R.A.I and four albums of original music.", body)
+    return layout("/", "Incognito Generation | Independent music and games", "Incognito Generation is an independent music and game studio: four albums and twelve singles since 2021, and the games Final Stand, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner.", body, "home",
+                  head='\n<link rel="preload" as="image" type="image/webp" href="/assets/studio/img/games/final-stand/key-art-900.webp">')
 
-KRAI = {
-    "imgs": [("/assets/ig/img/krai/kyiv-central-square.webp", "Isometric art of Kyiv's central square in 2126"), ("/assets/ig/img/krai/krai-motherland-key-art.webp", "K.R.A.I key art: a monumental figure with a tryzub shield"), ("/assets/ig/img/krai/combat-ui.webp", "Hex-grid tactical combat"),
-             ("/assets/ig/img/krai/mine-arena.webp", "A torch-lit mine arena"), ("/assets/ig/img/krai/operative-and-mutants.webp", "An operative facing mutants"), ("/assets/ig/img/krai/kyiv-university-district.webp", "Kyiv's university district")],
-    "icon": "", "title": "K.R.A.I", "tag": "Tactical MMORPG. Kyiv, 2126.",
-    "paras": ["After an artificial-intelligence uprising, Kyiv survives behind its walls, rebuilt by its people. You are an operative: pack a kit, pick a route and a level of risk, fight mutants in short turn-based battles on a hex grid, and try to bring your loot home.",
-              "You plan your actions, then watch them play out, so you shoot where an enemy will be. Injuries to arms, legs and head change what you can do. Six professional factions share one economy of trade, crafting and conflict. Developed by Viacheslav Zhovtenko."],
-    "facts": '<div class="facts"><div class="fact"><b>Hex</b><span>predictive turn-based combat</span></div><div class="fact"><b>6</b><span>professional factions</span></div><div class="fact"><b>20-40</b><span>minute expeditions</span></div></div>',
-    "platforms": '<p class="platforms"><strong>Platform:</strong> PC browser first. <strong>Status:</strong> in development, playtest not open to the public.</p>',
-    "btns": '<a class="btn" href="/games/?wl=krai#waitlist">Join the waitlist</a>',
-}
+
+# ------------------------------------------------------------------ games
+def chapter(sid, flip):
+    g = G.GAMES[sid]
+    btns = g["buttons"]
+    if sid in G.STORES:
+        btns = store_badges(sid) + g["buttons"]
+    text = f"""<div class="chapter" data-accent="{sid}">
+      <div class="chapter-meta">{chip(g['status'])}</div>
+      <h2 id="{sid}-h">{esc(g['title'])}</h2>
+      <p class="tag">{g['tag']}</p>
+      <div class="prose">{"".join(f"<p>{p}</p>" for p in g['paras'])}</div>
+      {facts(g['facts']) if g['facts'] else '<div style="height:20px"></div>'}
+      <p class="platforms">{g['platforms']}</p>
+      <div class="btn-row">{btns}</div>
+    </div>"""
+    media = g["media"]()
+    return f"""
+<section class="sec" id="{sid}" data-accent="{sid}" aria-labelledby="{sid}-h">
+  <div class="wrap split {"flip" if flip else ""} {g.get('split', '')}">
+    <div data-reveal="plate">{media}</div>
+    {text}
+  </div>
+</section>"""
+
 
 def page_games():
-    g = legacy_games()
-    g["elemental-arena"]["btns"] = f'<a class="btn" href="/arena/">Explore Elemental Arena {ICON["arrow"]}</a>' + g["elemental-arena"]["btns"].replace('class="btn"', 'class="btn ghost"')
-    order = ["final-stand", "elemental-arena", "slicing-life", "springbound", "krai", "little-secrets", "pose-runner"]
-    g["krai"] = KRAI
-    secs = "".join(game_section(s, g[s], i) for i, s in enumerate(order))
-    lw = re.search(r'<section class="game" id="little-wanderers".*?</section>', (LEG / "games.html").read_text(), re.S).group(0)
-    lw_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<svg.*?</svg>", "", lw, flags=re.S))).strip()
+    fs, kr = G.GAMES["final-stand"], G.GAMES["krai"]
+    idx = "".join(f'<li><a href="#{s}" style="grid-template-columns:1fr auto"><span><b>{esc(G.GAMES[s]["short"])}</b><span class="sub">{esc(G.GAMES[s]["line"])}</span></span>{chip(G.GAMES[s]["status"])}</a></li>' for i, s in enumerate(G.ORDER))
+    champs = "".join(f'<figure>{pic(u, a, 480, 640)}<figcaption><b>{n}</b><span>{d}</span></figcaption></figure>'.replace("<img ", '<img class="r-3x4" style="border-radius:8px;width:100%;object-fit:cover" ', 1) for n, d, u, a in G.CHAMPIONS)
+    fs_btns = fs["buttons"]
     body = f"""
-<section class="hero" style="min-height:70svh">
-  <div class="wrap">
-    <span class="kicker" data-reveal>The games</span>
-    <h1 class="h-xl" data-split>Seven worlds, <span class="holo-text">one studio.</span></h1>
-    <p class="lede" data-reveal style="--i:3;margin-top:24px">From one-thumb arcade games to five-player hero defense, a voice-battle game and a tactical MMORPG set in Kyiv. Here is everything we have out, in beta and in the workshop.</p>
-    <div class="btn-row" data-reveal style="--i:4;margin-top:30px">{"".join(f'<a class="btn ghost sm" href="#{s}">{esc(g[s]["title"].split(":")[0])}</a>' for s in order)}</div>
+<section class="hero">
+  <div class="wrap split top">
+    <div>
+      <h1 data-load style="--d:0">Seven games, one studio.</h1>
+      <p class="lede" data-load style="--d:1">From one-thumb arcade games to five-player hero defense, a voice-battle game and a tactical MMORPG set in Kyiv. Here is everything that is out, in beta and in the workshop.</p>
+    </div>
+    <ol class="index-list" data-load style="--d:2;list-style:none">{idx}</ol>
   </div>
 </section>
-{secs}
-<section class="sec" id="waitlist"><div class="wrap row2" style="align-items:start">
-  <div>{sec_head("Waitlist", "Be first <span class=holo-text>to play.</span>", "Pick the games you want and we'll email you when there's a beta, a playtest or a launch. For games that are already out, grab them from the stores below.")}
-    <div class="glass" style="padding:24px;display:grid;gap:18px" data-reveal>
-      <div><b style="font-family:var(--display);font-size:24px;text-transform:uppercase">Slicing Life</b><p class="muted" style="font-size:14px;margin-bottom:10px">Out now on iOS and Android</p>{store_badges("slicing-life")}</div>
-      <div><b style="font-family:var(--display);font-size:24px;text-transform:uppercase">Springbound</b><p class="muted" style="font-size:14px;margin-bottom:10px">Out now on iOS, Android coming</p>{store_badges("springbound")}</div>
-    </div></div>
-  {waitlist_form()}
-</div></section>
-<section class="sec" id="little-wanderers" style="padding-top:0">
-  <div class="wrap"><div class="glass edge" style="padding:40px" data-reveal>
-    <span class="kicker">Where it started</span>
-    <h2 class="h-md" style="margin:14px 0">Little Wanderers Flights</h2>
-    <p class="lede">Our first game, released on the App Store and Google Play, with a single of the same name.</p>
-    <div class="btn-row" style="margin-top:24px"><a class="btn" href="https://www.youtube.com/watch?v=cWHMvQbmDWI" target="_blank" rel="noopener">{ICON['play']} Watch the trailer</a><a class="btn ghost" href="/music/">Hear the theme</a></div>
-  </div></div>
-</section>"""
-    return layout("/games/", "Games", "Final Stand: Heart of the Grove, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner, the games of Incognito Generation.", body)
 
+<section class="bleed" id="final-stand" data-accent="final-stand" aria-labelledby="final-stand-h">
+  {pic(fs['hero'][0], fs['hero'][3], 1600, 740, webp=fs['hero'][1], sizes="100vw")}
+  <div class="wrap"><div class="chapter-meta">{chip(fs['status'])}</div><h2 id="final-stand-h">{esc(fs['title'])}</h2><p class="tag" style="font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,1rem + .8vw,1.625rem);color:var(--accent);margin-top:10px">{fs['tag']}</p></div>
+</section>
+<section class="sec" data-accent="final-stand" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap split top">
+    <div class="chapter">
+      <div class="prose">{"".join(f"<p>{p}</p>" for p in fs['paras'])}</div>
+      {facts(fs['facts'])}
+      <p class="platforms">{fs['platforms']}</p>
+      <div class="btn-row">{fs_btns}</div>
+    </div>
+    <div><p class="label" style="margin-bottom:14px">Four of the champions</p><div class="champions">{champs}</div></div>
+  </div>
+</section>
+{chapter("elemental-arena", False)}
+<div class="band deep">{chapter("slicing-life", True)}</div>
+{chapter("springbound", False)}
+
+<section class="bleed" id="krai" data-accent="krai" aria-labelledby="krai-h">
+  {pic(kr['hero'][0], kr['hero'][3], 1920, 1080, webp=kr['hero'][1], sizes="100vw")}
+  <div class="wrap"><div class="chapter-meta">{chip(kr['status'])}</div><h2 id="krai-h">K.R.A.I</h2><p class="tag" style="font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,1rem + .8vw,1.625rem);color:var(--accent);margin-top:10px">{kr['tag']}</p></div>
+</section>
+<section class="sec" data-accent="krai" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap split top">
+    <div class="chapter">
+      <div class="prose">{"".join(f"<p>{p}</p>" for p in kr['paras'])}</div>
+      {facts(kr['facts'])}
+      <p class="platforms">{kr['platforms']}</p>
+      <div class="btn-row">{kr['buttons']}</div>
+    </div>
+    <div>{kr['media']()}</div>
+  </div>
+</section>
+<div class="band raised">{chapter("little-secrets", True)}</div>
+{chapter("pose-runner", False)}
+
+<section class="sec band deep" id="waitlist" aria-labelledby="wl-h">
+  <div class="wrap split top">
+    <div>
+      <h2 id="wl-h">Be first to play.</h2>
+      <p class="lede" style="margin:18px 0 32px">Pick the games you want and we will email you when there is a beta, a playtest or a launch. Games that are already out are in the stores.</p>
+      <ul class="index-list">
+        <li><div class="row"><img class="ic" src="/assets/icon-192.png" alt="" width="64" height="64" loading="lazy"><div><b>Slicing Life</b><span class="sub">Out now on iOS and Android</span><div style="margin-top:12px">{store_badges("slicing-life")}</div></div><span></span></div></li>
+        <li><div class="row"><img class="ic" src="/assets/studio/img/games/springbound/icon.png" alt="" width="64" height="64" loading="lazy"><div><b>Springbound</b><span class="sub">Out now on iOS, Android coming</span><div style="margin-top:12px">{store_badges("springbound")}</div></div><span></span></div></li>
+      </ul>
+    </div>
+    {waitlist_form()}
+  </div>
+</section>
+
+<section class="sec tight" id="little-wanderers" aria-labelledby="lw-h">
+  <div class="wrap split">
+    <div><p class="label">Where the games started</p><h2 id="lw-h" style="margin-top:10px">Little Wanderers Flights</h2></div>
+    <div><p class="lede" style="margin-bottom:24px">Our first game, released on the App Store and Google Play, with a single of the same name.</p>
+      <div class="btn-row"><a class="btn" href="https://www.youtube.com/watch?v=cWHMvQbmDWI" target="_blank" rel="noopener">{ICON['play']} Watch the trailer</a><a class="btn ghost" href="/music/">Hear the theme</a></div></div>
+  </div>
+</section>"""
+    return layout("/games/", "Games", "Final Stand: Heart of the Grove, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner, the games of Incognito Generation.", body, "games")
+
+
+# ------------------------------------------------------------------ music
 def page_music():
     extra = json.dumps([{"id": "ItKTgqQkeDc", "title": "Samurai Spirit", "sub": "Album visuals"}, {"id": "e5Jkt2dqhY0", "title": "Inauguration", "sub": "Album visuals"},
                         {"id": "G5MlsY0Uens", "title": "Innocent Daydream", "sub": "Official music video"}, {"id": "YCFTOT42Il8", "title": "Tyna Sinni", "sub": "Official music video"},
@@ -353,30 +388,35 @@ def page_music():
                         {"id": "cWHMvQbmDWI", "title": "Little Wanderers Flights", "sub": "Game trailer"}])
     body = f"""
 <script>window.IG_EXTRA_VIDEOS={extra}</script>
-<section class="hero" style="min-height:80svh">
+<section class="hero" style="background:radial-gradient(110% 80% at 80% 10%, var(--midnight) 0%, transparent 60%)">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker" data-reveal>Music by Incognito Generation</span>
-      <h1 class="h-xl" data-split>Press play. <span class="holo-text">Keep browsing.</span></h1>
-      <p class="lede" data-reveal style="--i:3;margin:24px 0 30px">Four albums and a shelf of singles since 2021, all written and produced by Slava: drum and bass, hip-hop, downtempo and cinematic soundtracks. The player stays with you on every page, and the whole site pulses to the beat.</p>
-      <div class="btn-row" data-reveal style="--i:4"><button class="btn" data-play-all data-label="Shuffle everything">{ICON['play']}<span class="lab">Shuffle everything</span></button><a class="btn ghost" href="{STUDIO['apple']}" target="_blank" rel="noopener">{ICON['apple']} Apple Music</a><a class="btn ghost" href="{STUDIO['youtube']}" target="_blank" rel="noopener">{ICON['youtube']} YouTube</a></div>
+      <h1 data-load style="--d:0">Press play.<br>Keep browsing.</h1>
+      <p class="lede" data-load style="--d:1">Four albums and twelve singles since 2021, all written and produced by Slava: drum and bass, hip-hop, downtempo and cinematic soundtracks. The player stays with you on every page.</p>
+      <div class="btn-row" data-load style="--d:2"><button class="btn" data-play-all data-label="Shuffle everything">{ICON['play']}<span class="lab">Shuffle everything</span></button><a class="btn ghost" href="{STUDIO['apple']}" target="_blank" rel="noopener">{ICON['apple']} Apple Music</a><a class="btn ghost" href="{STUDIO['youtube']}" target="_blank" rel="noopener">{ICON['youtube']} YouTube</a></div>
+      <p class="statline" data-load style="--d:3;margin-top:36px"><span><b>4</b>albums</span><span><b data-count-tracks>54</b>tracks</span><span><b>30+</b>videos</span><span><b>2021</b>first release</span></p>
     </div>
-    <div class="stats" style="grid-template-columns:1fr 1fr">
-      <div class="stat glass holo" data-reveal style="--i:1"><b data-count="4">4</b><span>albums</span></div>
-      <div class="stat glass holo" data-reveal style="--i:2"><b data-count="54">54</b><span>tracks on streaming services</span></div>
-      <div class="stat glass holo" data-reveal style="--i:3"><b data-count="30" data-suffix="+">30+</b><span>music videos on YouTube</span></div>
-      <div class="stat glass holo" data-reveal style="--i:4"><b>2021</b><span>first release, Inauguration</span></div>
-    </div>
+    <div data-load="fade" style="--d:2;display:grid;place-items:center">{record("now", "min(460px, 82vw)")}</div>
   </div>
 </section>
-<section class="sec" style="padding-top:0"><div class="wrap">{sec_head("Albums and singles", "Pick a record.", "Click any cover to play its 30-second previews. Open the full-screen player from the disc in the corner.", "h-lg")}<div class="albums" data-albums></div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">{sec_head("Every track", "The full catalogue.", "", "h-md")}<div class="glass" style="padding:14px"><ol class="tracks" data-tracks></ol></div></div></section>
-<section class="sec" id="videos" style="padding-top:0"><div class="wrap">{sec_head("Music videos", "Watch them, then scroll on.", "Start a video and keep scrolling: it pops out into a picture-in-picture window so you can browse while it plays.", "h-md")}<div class="videos" data-videos></div></div></section>"""
-    return layout("/music/", "Music", "Albums, singles and music videos by Incognito Generation. Play the whole catalogue right here.", body)
+<section class="sec band deep" aria-labelledby="albums-h">
+  <div class="wrap"><div class="head"><h2 id="albums-h">Albums</h2><p>Click a cover to hear its 30-second previews. The disc in the corner opens the full-screen player.</p></div><div class="albums-list" data-albums></div></div>
+</section>
+<section class="sec" aria-labelledby="singles-h">
+  <div class="wrap"><div class="head"><h2 id="singles-h">Singles</h2></div><div class="singles" data-singles></div></div>
+</section>
+<section class="sec flush" id="videos" aria-labelledby="videos-h">
+  <div class="wrap"><div class="head"><h2 id="videos-h">Music videos</h2><p>Start a video and keep scrolling: it moves to the corner so you can browse while it plays.</p></div>
+    <div class="videos" data-videos="6"></div>
+    <div style="margin-top:28px"><button class="btn ghost" data-more-videos hidden>{ICON['down']}<span>Show all videos</span></button></div>
+  </div>
+</section>"""
+    return layout("/music/", "Music", "Albums, singles and music videos by Incognito Generation. Play the whole catalogue right here.", body, "music")
 
+
+# ------------------------------------------------------------------ about
 ACH = [
     ("2026", "ASEAN Outstanding Visionary Leader Award", "Presented by G 1% Cambodia."),
-    ("2026", "Winner, Robotics & Physical AI track", "Agentic AI Build Week 2026, Ho Chi Minh City, the largest buildathon held in ASEAN (3,000+ builders, 400+ projects), with Elemental Arena. Covered by Nhân Dân and VietnamPlus."),
     ("2026", "Best Startup 2026", "PharmKulen, at the Cambodia Entrepreneur Showcase by Khmer Enterprise and 2080 Ventures."),
     ("2026", "Supernova Pitch Competition semi-finalist", "PharmKulen at GITEX AI Asia, Singapore."),
     ("2026", "Echelon Asia Summit", "Pitched PharmKulen at Echelon Asia Summit 2026."),
@@ -384,138 +424,356 @@ ACH = [
     ("Earlier", "First game shipped", "Little Wanderers Flights released on the App Store and Google Play."),
 ]
 
+
 def page_about():
-    tl = "".join(f'<div class="tl glass holo" data-reveal style="--i:{i}" data-tilt="3"><em>{y}</em><b>{esc(t)}</b><span>{esc(d)}</span></div>' for i, (y, t, d) in enumerate(ACH))
-    slava_av = f'<img src="{SLAVA_PHOTO}" alt="Viacheslav Zhovtenko">' if SLAVA_PHOTO else '<div class="mono holo-text">VZ</div>'
+    tl = "".join(f'<li><em>{y}</em><div><b>{esc(t)}</b><span>{esc(d)}</span></div></li>' for y, t, d in ACH)
     body = f"""
-<section class="hero" style="min-height:76svh">
+<section class="hero">
   <div class="wrap">
-    <span class="kicker" data-reveal>About the studio</span>
-    <h1 class="h-xl" data-split>Two founders. <span class="holo-text">Games, music,</span> and companies of their own.</h1>
-    <p class="lede" data-reveal style="--i:3;margin-top:26px">Incognito Generation started with music: Inauguration came out in 2021, followed by Samurai Spirit, Macabre Life, Koi No Hajimari and a run of singles. Then came the games. Little Wanderers Flights was the first. Today the studio has two games in stores, a hero-defense game in beta, an award-winning voice game and more in the workshop. Everything is made in house: design, code, art, animation and sound.</p>
+    <h1 data-load style="--d:0;max-width:18ch">Two founders. Games, music, and companies of their own.</h1>
+    <p class="lede" data-load style="--d:1;max-width:66ch">Incognito Generation started with music: Inauguration came out in 2021, followed by Samurai Spirit, Macabre Life, Koi No Hajimari and a run of singles. Then came the games. Little Wanderers Flights was the first. Today the studio has two games in stores, a hero-defense game in beta, an award-winning voice game and more in the workshop. Everything is made in house: design, code, art, animation and sound.</p>
+    <p class="statline" data-load style="--d:2;margin-top:36px"><span><b>7</b>games out, in beta or in development</span><span><b>4</b>albums</span><span><b>54</b>tracks</span><span><b>2021</b>first release</span></p>
   </div>
 </section>
-<section class="sec" style="padding-top:0"><div class="wrap stats">
-  <div class="stat glass holo" data-reveal><b data-count="7">7</b><span>games out, in beta or in development</span></div>
-  <div class="stat glass holo" data-reveal style="--i:1"><b data-count="4">4</b><span>albums released</span></div>
-  <div class="stat glass holo" data-reveal style="--i:2"><b data-count="54">54</b><span>tracks on streaming services</span></div>
-  <div class="stat glass holo" data-reveal style="--i:3"><b>2021</b><span>first release</span></div>
-</div></section>
 
-<section class="sec" id="xidik" style="padding-top:0"><div class="wrap">
-  <div class="person glass edge" data-reveal>
-    <div class="avatar holo" data-tilt="8"><img src="/assets/ig/img/people/xidik.jpg" alt="Khidayotullo Salakhitdinov"></div>
+<section class="sec band raised" id="xidik" aria-labelledby="xidik-h">
+  <div class="wrap person">
+    <div class="portrait" data-reveal="plate">{pic("/assets/ig/img/people/xidik.jpg", "Khidayotullo Salakhitdinov", 900, 1157, webp=[("/assets/ig/img/people/xidik-720.webp", 720)], sizes="(max-width: 860px) 360px, 380px")}</div>
     <div>
-      <span class="kicker">Co-founder</span>
-      <h2 class="h-lg" style="margin:12px 0 6px">Khidayotullo Salakhitdinov</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.08em;text-transform:uppercase">Co-founder, Incognito Generation · Founder & CEO, PharmKulen</p>
-      <p style="margin-top:18px;color:var(--ink2)">Known as Xidik. Co-founded Incognito Generation and builds its games end to end, from the first prototype and gameplay code to art direction and the store page. He built Elemental Arena, the voice-battle game that won the Robotics & Physical AI track at Agentic AI Build Week 2026.</p>
-      <p style="margin-top:12px;color:var(--ink2)">He is also the founder and CEO of <a href="/ventures/#pharmkulen" style="text-decoration:underline">PharmKulen</a>, Cambodia's medicine search and pharmacy management platform. A software engineer (Computer Software Engineering, Wuhan University) who has lived in Cambodia for more than 18 years, he works in English, Russian, Uzbek and Chinese and is based in Phnom Penh.</p>
+      <h2 id="xidik-h">Khidayotullo Salakhitdinov</h2>
+      <p class="role">Co-founder, Incognito Generation · Founder and CEO, PharmKulen</p>
+      <div class="prose">
+        <p>Known as Xidik. Co-founded Incognito Generation and builds its games end to end, from the first prototype and gameplay code to art direction and the store page. He built Elemental Arena, the voice-battle game that won the Robotics &amp; Physical AI track at Agentic AI Build Week 2026, and is building Final Stand on his own.</p>
+        <p>He is also the founder and CEO of <a href="/ventures/#pharmkulen">PharmKulen</a>, Cambodia's medicine search and pharmacy management platform. A software engineer (Computer Software Engineering, Wuhan University) who has lived in Cambodia for more than 18 years, he works in English, Russian, Uzbek and Chinese and is based in Phnom Penh.</p>
+      </div>
       {socials(XIDIK, "Khidayotullo Salakhitdinov")}
     </div>
   </div>
-  <div style="margin-top:40px">
-    <span class="kicker" data-reveal>Achievements</span>
-    <div class="timeline" style="margin-top:24px">{tl}</div>
-  </div>
-</div></section>
+</section>
 
-<section class="sec" id="slava" style="padding-top:0"><div class="wrap">
-  <div class="person glass edge" data-reveal>
-    <div class="avatar holo" data-tilt="8">{slava_av}</div>
-    <div>
-      <span class="kicker">Co-founder</span>
-      <h2 class="h-lg" style="margin:12px 0 6px">Viacheslav Zhovtenko</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.08em;text-transform:uppercase">Co-founder, Incognito Generation · Founder & CEO, MiyZapis</p>
-      <p style="margin-top:18px;color:var(--ink2)">Known as Slava. Co-founded Incognito Generation and wrote all of its music, every album and single since Inauguration in 2021. He also helps design and animate the studio's characters. Originally from Ukraine, he studied International Economy and Trade at Wuhan University.</p>
-      <p style="margin-top:12px;color:var(--ink2)">He is the founder and CEO of <a href="/ventures/#miyzapis" style="text-decoration:underline">MiyZapis</a>, a booking marketplace and business platform for appointment-based services, and is developing <a href="/games/#krai" style="text-decoration:underline">K.R.A.I</a>, a tactical MMORPG set in Kyiv in 2126.</p>
-      <ul class="list"><li>Composer and producer of all Incognito Generation music</li><li>Character design and animation</li><li>Founder and CEO of MiyZapis</li><li>Creator of K.R.A.I, in development</li></ul>
-      {socials(SLAVA, "Viacheslav Zhovtenko")}
-    </div>
-  </div>
-</div></section>"""
-    return layout("/about/", "About", "Incognito Generation was founded by Khidayotullo Salakhitdinov (founder and CEO of PharmKulen) and Viacheslav Zhovtenko (founder and CEO of MiyZapis).", body)
-
-def page_ventures():
-    body = f"""
-<section class="hero" style="min-height:70svh">
+<section class="sec" aria-labelledby="ach-h">
   <div class="wrap">
-    <span class="kicker" data-reveal>Ventures</span>
-    <h1 class="h-xl" data-split>Beyond games: <span class="holo-text">the founders' companies.</span></h1>
-    <p class="lede" data-reveal style="--i:3;margin-top:24px">Each founder also runs a company of his own. Same habit as the studio: design it, build it, ship it.</p>
+    <h2 id="ach-h" style="margin-bottom:28px">Recognition</h2>
+    <div class="feature-award" data-reveal>
+      <span class="yr">1st</span>
+      <div><h3>Winner, Robotics &amp; Physical AI track</h3><p class="prose" style="margin-top:10px">Agentic AI Build Week 2026, Ho Chi Minh City, the largest buildathon held in ASEAN (3,000+ builders, 400+ projects), with Elemental Arena. Covered by Nhân Dân and VietnamPlus.</p></div>
+    </div>
+    <ol class="timeline">{tl}</ol>
   </div>
 </section>
 
-<section class="sec" id="miyzapis" style="padding-top:0"><div class="wrap row2">
-  <div class="pip" data-reveal="zoom">
-    <div class="main frame holo" data-tilt="5"><img src="/assets/ig/img/miyzapis/landing-desktop.webp" alt="The MiyZapis home page" loading="lazy"><span class="chip live">Live</span></div>
-    <div class="inset tall frame holo" data-depth=".6"><img src="/assets/ig/img/miyzapis/landing-mobile.webp" alt="MiyZapis on a phone" loading="lazy"></div>
-  </div>
-  <div data-reveal style="--i:1">
-    <img src="/assets/ig/img/miyzapis/miyzapis_logo.png" alt="" width="64" height="64" style="border-radius:16px;margin-bottom:18px">
-    <span class="kicker">Founded by Viacheslav Zhovtenko</span>
-    <h2 class="h-md" style="margin:12px 0" data-split>MiyZapis</h2>
-    <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase">Book a specialist in one conversation</p>
-    <p style="margin-top:14px;color:var(--ink2)">A booking marketplace and business platform for appointment-based services. Customers search for a specialist, or simply describe what they need to an AI concierge that checks live availability and books. Specialists and salons run their whole day on the same system: calendar, clients, loyalty, staff, stock, payroll and accounting.</p>
-    <ul class="list"><li>Marketplace with live availability from real calendars</li><li>AI concierge that searches, checks and books in Ukrainian, English or Russian</li><li>Loyalty, gift cards and memberships</li><li>CRM, HR, payroll, inventory and accounting for salons</li><li>Web app, mobile app and Telegram mini-app</li></ul>
-    <div class="btn-row"><a class="btn" href="https://miyzapis.com" target="_blank" rel="noopener">Visit miyzapis.com {ICON['arrow']}</a></div>
-  </div>
-</div></section>
-
-<section class="sec" id="pharmkulen" style="padding-top:0"><div class="wrap row2 rev">
-  <div class="pip" data-reveal="zoom">
-    <div class="main frame holo" data-tilt="5"><img src="/assets/ig/img/pharmkulen/search.jpg" alt="PharmKulen medicine search results" loading="lazy"><span class="chip live">Live in Cambodia</span></div>
-    <div class="inset frame holo" data-depth=".6"><img src="/assets/ig/img/pharmkulen/ai.jpg" alt="PharmKulen AI sales and inventory coach" loading="lazy"></div>
-  </div>
-  <div data-reveal style="--i:1">
-    <img src="/assets/ig/img/pharmkulen/logo.png" alt="PharmKulen" style="height:54px;width:auto;margin-bottom:18px;background:#fff;padding:8px 14px;border-radius:14px">
-    <span class="kicker">Founded by Khidayotullo Salakhitdinov</span>
-    <h2 class="h-md" style="margin:12px 0" data-split>PharmKulen</h2>
-    <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase">Find any medicine at a licensed pharmacy near you</p>
-    <p style="margin-top:14px;color:var(--ink2)">Cambodia's medicine search and pharmacy management platform. Patients type or photograph a medicine, in Khmer or English, and see which licensed pharmacies nearby have it in stock and at what price, then reserve it and pay by KHQR. Pharmacies run inventory, point of sale, expiry alerts and AI sales analytics on PharmKulen, and their live shelf data powers the search.</p>
-    <div class="facts"><div class="fact"><b>49</b><span>pharmacies digitised</span></div><div class="fact"><b>31,000+</b><span>medicines catalogued</span></div><div class="fact"><b>6</b><span>languages</span></div></div>
-    <div class="btn-row" style="margin-bottom:18px"><span class="chip">Best Startup 2026</span><span class="chip">GITEX AI Asia Supernova semi-finalist</span><span class="chip">NVIDIA Inception</span><span class="chip">Plug and Play Cambodia</span></div>
-    <div class="btn-row"><a class="btn" href="https://pharmkulen.com" target="_blank" rel="noopener">Visit pharmkulen.com {ICON['arrow']}</a></div>
-  </div>
-</div></section>"""
-    return layout("/ventures/", "Ventures", "MiyZapis, founded by Viacheslav Zhovtenko, and PharmKulen, founded by Khidayotullo Salakhitdinov: the companies of the Incognito Generation founders.", body)
-
-def page_contact():
-    leg = (LEG / "contact.html").read_text()
-    form = re.search(r'<form class="contact.*?</form>', leg, re.S).group(0)
-    form = form.replace('class="contact reveal"', 'class="form glass edge" data-reveal')
-    body = f"""
-<section class="hero" style="min-height:auto;padding-top:160px">
-  <div class="wrap row2" style="align-items:start">
+<section class="sec band raised" id="slava" aria-labelledby="slava-h">
+  <div class="wrap person flip">
+    <div class="portrait" data-reveal="plate">{pic("/assets/ig/img/people/slava.jpg", "Viacheslav Zhovtenko", 900, 900, webp=[("/assets/ig/img/people/slava-720.webp", 720)], sizes="(max-width: 860px) 360px, 380px", pos="40% 35%")}</div>
     <div>
-      <span class="kicker" data-reveal>Contact</span>
-      <h1 class="h-xl" data-split>Say <span class="holo-text">hello.</span></h1>
-      <p class="lede" data-reveal style="--i:3;margin:24px 0 30px">Press, publishing, partnerships, music licensing or a question about one of our games. Write to us and a person will reply.</p>
-      <div style="display:grid;gap:14px" data-reveal style="--i:4">
-        <a class="glass holo" style="padding:20px 22px;display:flex;gap:16px;align-items:center" href="mailto:info@incognitogeneration.com" data-tilt="4"><span style="width:26px">{ICON['mail']}</span><span><b>info@incognitogeneration.com</b><br><span class="muted">Email us directly</span></span></a>
-        <a class="glass holo" style="padding:20px 22px;display:flex;gap:16px;align-items:center" href="/press/" data-tilt="4"><span style="width:26px">{ICON['arrow']}</span><span><b>Press kit</b><br><span class="muted">Fact sheet, logos, key art and screenshots</span></span></a>
-        <a class="glass holo" style="padding:20px 22px;display:flex;gap:16px;align-items:center" href="/finalstand/" data-tilt="4"><span style="width:26px">{ICON['arrow']}</span><span><b>Final Stand support</b><br><span class="muted">Help, privacy and account deletion</span></span></a>
-        <a class="glass holo" style="padding:20px 22px;display:flex;gap:16px;align-items:center" href="/slicing-life/" data-tilt="4"><span style="width:26px">{ICON['arrow']}</span><span><b>Slicing Life support</b><br><span class="muted">Help and privacy for Slicing Life</span></span></a>
+      <h2 id="slava-h">Viacheslav Zhovtenko</h2>
+      <p class="role">Co-founder, Incognito Generation · Founder and CEO, MiyZapis</p>
+      <div class="prose">
+        <p>Known as Slava. Co-founded Incognito Generation and wrote all of its music, every album and single since Inauguration in 2021. He also helps design and animate the studio's characters. Originally from Ukraine, he studied International Economy and Trade at Wuhan University.</p>
+        <p>He is the founder and CEO of <a href="/ventures/#miyzapis">MiyZapis</a>, a booking marketplace and business platform for appointment-based services, and is developing <a href="/games/#krai">K.R.A.I</a>, a tactical MMORPG set in Kyiv in 2126.</p>
       </div>
+      <ul class="ticks"><li>Composer and producer of all Incognito Generation music</li><li>Character design and animation</li><li>Founder and CEO of MiyZapis</li><li>Creator of K.R.A.I, in development</li></ul>
+      {socials(SLAVA, "Viacheslav Zhovtenko")}
     </div>
-    {form}
   </div>
 </section>"""
-    return layout("/contact/", "Contact", "Contact Incognito Generation: press, publishing, partnerships, music licensing and player support.", body)
+    return layout("/about/", "About", "Incognito Generation was founded by Khidayotullo Salakhitdinov (founder and CEO of PharmKulen) and Viacheslav Zhovtenko (founder and CEO of MiyZapis).", body, "about")
 
+
+# ------------------------------------------------------------------ ventures
+def page_ventures():
+    body = f"""
+<section class="hero">
+  <div class="wrap">
+    <h1 data-load style="--d:0">Beyond games: the founders' companies.</h1>
+    <p class="lede" data-load style="--d:1">Each founder also runs a company of his own. Same habit as the studio: design it, build it, ship it.</p>
+  </div>
+</section>
+
+<section class="sec flush" id="miyzapis" aria-labelledby="mz-h">
+  <div class="wrap split wide-left">
+    <div class="duo" data-reveal="plate">
+      {browser("/assets/ig/img/miyzapis/landing-desktop.webp", "The MiyZapis home page", "miyzapis.com")}
+      <div class="phone">{pic("/assets/ig/img/miyzapis/landing-mobile.webp", "MiyZapis on a phone", 780, 1688)}</div>
+    </div>
+    <div>
+      <span class="logo-chip"><img src="/assets/ig/img/miyzapis/miyzapis_logo.png" alt="MiyZapis" width="36" height="36" loading="lazy"></span>
+      <div class="chapter-meta"><span class="chip live">Live</span><span class="muted" style="font-size:var(--fs-small)">Founded by Viacheslav Zhovtenko</span></div>
+      <h2 id="mz-h">MiyZapis</h2>
+      <p class="it" style="font-size:1.5rem;color:var(--violet);margin:6px 0 16px">Book a specialist in one conversation</p>
+      <p class="prose">A booking marketplace and business platform for appointment-based services. Customers search for a specialist, or simply describe what they need to an AI concierge that checks live availability and books. Specialists and salons run their whole day on the same system: calendar, clients, loyalty, staff, stock, payroll and accounting.</p>
+      <ul class="ticks"><li>Marketplace with live availability from real calendars</li><li>AI concierge that searches, checks and books in Ukrainian, English or Russian</li><li>Loyalty, gift cards and memberships</li><li>CRM, HR, payroll, inventory and accounting for salons</li><li>Web app, mobile app and Telegram mini-app</li></ul>
+      <div class="btn-row"><a class="btn" href="https://miyzapis.com" target="_blank" rel="noopener">Visit miyzapis.com {ICON['arrow']}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band raised" id="pharmkulen" aria-labelledby="pk-h">
+  <div class="wrap split wide-left flip">
+    <div data-reveal="plate">
+      {browser("/assets/ig/img/pharmkulen/search.jpg", "PharmKulen medicine search results", "pharmkulen.com", webp=[("/assets/ig/img/pharmkulen/search-1440.webp", 1440)], w=1440, h=810, cls="r169")}
+      <div class="shots" style="--n:2">{browser("/assets/ig/img/pharmkulen/ai.jpg", "PharmKulen AI sales and inventory coach", "pharmkulen.com", webp=[("/assets/ig/img/pharmkulen/ai-1440.webp", 1440)], w=1440, h=810, cls="r169")}{browser("/assets/ig/img/pharmkulen/map.jpg", "PharmKulen pharmacy map", "pharmkulen.com", webp=[("/assets/ig/img/pharmkulen/map-1440.webp", 1440)], w=1440, h=810, cls="r169")}</div>
+    </div>
+    <div>
+      <span class="logo-chip"><img src="/assets/ig/img/pharmkulen/logo.png" alt="PharmKulen" width="93" height="36" loading="lazy"></span>
+      <div class="chapter-meta"><span class="chip live">Live in Cambodia</span><span class="muted" style="font-size:var(--fs-small)">Founded by Khidayotullo Salakhitdinov</span></div>
+      <h2 id="pk-h">PharmKulen</h2>
+      <p class="it" style="font-size:1.5rem;color:var(--violet);margin:6px 0 16px">Find any medicine at a licensed pharmacy near you</p>
+      <p class="prose">Cambodia's medicine search and pharmacy management platform. Patients type or photograph a medicine, in Khmer or English, and see which licensed pharmacies nearby have it in stock and at what price, then reserve it and pay by KHQR. Pharmacies run inventory, point of sale, expiry alerts and AI sales analytics on PharmKulen, and their live shelf data powers the search.</p>
+      {facts([("49", "pharmacies digitised"), ("31,000+", "medicines catalogued"), ("6", "languages")])}
+      <p class="platforms">Best Startup 2026 · GITEX AI Asia Supernova semi-finalist · NVIDIA Inception · Plug and Play Cambodia</p>
+      <div class="btn-row"><a class="btn" href="https://pharmkulen.com" target="_blank" rel="noopener">Visit pharmkulen.com {ICON['arrow']}</a></div>
+    </div>
+  </div>
+</section>"""
+    return layout("/ventures/", "Ventures", "MiyZapis, founded by Viacheslav Zhovtenko, and PharmKulen, founded by Khidayotullo Salakhitdinov: the companies of the Incognito Generation founders.", body, "ventures")
+
+
+# ------------------------------------------------------------------ contact
+def page_contact():
+    form = f"""<form class="form panel" data-contact data-to="info@incognitogeneration.com" novalidate>
+  <div class="two">
+    <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err"><span class="err" id="c-name-err">Please tell us your name.</span></div>
+    <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err"><span class="err" id="c-email-err">We need a valid email address to reply.</span></div>
+  </div>
+  <div class="field"><label for="c-topic">What is it about?</label><select id="c-topic" name="topic"><option>General</option><option>Press and media</option><option>Publishing and partnerships</option><option>Music licensing</option><option>Beta access</option><option>Player support</option></select></div>
+  <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required aria-describedby="c-msg-help c-msg-err"></textarea><span class="help" id="c-msg-help">For player support, include the game, your device and what happened.</span><span class="err" id="c-msg-err">Please write a message.</span></div>
+  <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div><button class="btn" type="submit">Send message</button></div>
+  <div class="form-status" role="status" tabindex="-1"></div>
+</form>"""
+    rows = [("mailto:info@incognitogeneration.com", "info@incognitogeneration.com", "Email us directly"), ("/press/", "Press kit", "Fact sheet, logos, key art and screenshots"),
+            ("/finalstand/support.html", "Final Stand support", "Help, privacy and account deletion"), ("/slicing-life/#help", "Slicing Life support", "Help and privacy for Slicing Life")]
+    links = "".join(f'<li><a href="{h}"><span class="label" aria-hidden="true">{"@" if h.startswith("mailto") else "→"}</span><span><b>{t}</b><span class="sub">{s}</span></span>{ICON["arrow"].replace("<svg", "<svg class=arr")}</a></li>' for h, t, s in rows)
+    body = f"""
+<section class="hero" style="padding-bottom:clamp(72px,9vw,140px)">
+  <div class="wrap split top">
+    <div>
+      <h1 data-load style="--d:0">Say hello.</h1>
+      <p class="lede" data-load style="--d:1;margin-bottom:36px">Press, publishing, partnerships, music licensing or a question about one of our games. Write to us and a person will reply.</p>
+      <ul class="index-list" data-load style="--d:2">{links}</ul>
+    </div>
+    <div data-load style="--d:2">{form}</div>
+  </div>
+</section>"""
+    return layout("/contact/", "Contact", "Contact Incognito Generation: press, publishing, partnerships, music licensing and player support.", body, "contact")
+
+
+# ------------------------------------------------------------------ Final Stand family
+FS_PAGES = [("Overview", "/finalstand/", "index"), ("Privacy", "/finalstand/privacy.html", "privacy"), ("Terms", "/finalstand/terms.html", "terms"), ("Support", "/finalstand/support.html", "support"), ("Delete data", "/finalstand/delete-data.html", "delete-data")]
+
+
+def fs_subnav(cur):
+    links = "".join(f'<a href="{h}"{" aria-current=page" if k == cur else ""}>{n}</a>' for n, h, k in FS_PAGES)
+    return f'\n<nav class="subnav" data-accent="final-stand" aria-label="Final Stand"><div class="wrap"><b>Final Stand</b>{links}</div></nav>'
+
+
+def legal(name):
+    t = (SRC / "legal" / f"{name}.html").read_text()
+    title = re.search(r"<!-- title: (.*?) -->", t).group(1)
+    desc = re.search(r"<!-- desc: (.*?) -->", t).group(1)
+    body = re.sub(r"<!-- (title|desc): .*? -->\n?", "", t)
+    # markup only: point the extensionless links at the .html files (both URLs keep working on GitHub Pages)
+    body = re.sub(r'href="/finalstand/(privacy|terms|support|delete-data)([#"])', r'href="/finalstand/\1.html\2', body)
+    return title, desc, body
+
+
+def page_fs_legal(name):
+    title, desc, body = legal(name)
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    toc = "".join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", h)}</a></li>' for i, h in heads)
+    toc_html = f'<aside class="toc" aria-label="On this page"><p class="label" style="margin-bottom:10px">On this page</p><ol>{toc}</ol></aside>' if heads else "<div></div>"
+    page = f"""
+<section class="sec" style="padding-top:calc(var(--nav-h) + 52px + clamp(32px,5vw,64px))">
+  <div class="wrap doc">
+    {toc_html}
+    <article class="legal-body">{body}</article>
+  </div>
+</section>"""
+    path = f"/finalstand/{name}.html"
+    return layout(path, title.replace(" · Final Stand: Heart of the Grove", "") + " · Final Stand", desc, page, f"finalstand-{name}", subnav=fs_subnav(name), accent="final-stand")
+
+
+def page_fs_index():
+    title, desc, body = legal("index")
+    body = re.sub(r"<h1>.*?</h1>\s*", "", body)
+    fs = G.GAMES["final-stand"]
+    champs = "".join(f'<figure>{pic(u, a, 480, 640)}<figcaption><b>{n}</b><span>{d}</span></figcaption></figure>'.replace("<img ", '<img style="border-radius:8px;width:100%;aspect-ratio:3/4;object-fit:cover" ', 1) for n, d, u, a in G.CHAMPIONS)
+    page = f"""
+<section class="bleed tall" aria-labelledby="fs-h">
+  {pic(fs['hero'][0], fs['hero'][3], 1600, 740, webp=fs['hero'][1], sizes="100vw", lazy=False, high=True)}
+  <div class="wrap">
+    <div class="chapter-meta" data-load style="--d:0">{chip(fs['status'])}<span class="label" style="color:var(--ink-2)">iPhone, iPad, Android, macOS and Windows</span></div>
+    <h1 id="fs-h" data-load style="--d:1;max-width:14ch">Final Stand: Heart of the Grove</h1>
+    <p class="tag" data-load style="--d:2;font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,1rem + .8vw,1.75rem);color:var(--accent);margin:14px 0 26px">{fs['tag']}</p>
+    <div class="btn-row" data-load style="--d:3">{fs['buttons'].replace('<a class="btn ghost" href="/finalstand/">Support and privacy</a>', '<a class="btn ghost" href="#support">Support and privacy</a>')}</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split top">
+    <div class="chapter">
+      <h2 style="margin-bottom:20px">Hold the line.</h2>
+      <div class="prose">{"".join(f"<p>{p}</p>" for p in fs['paras'])}</div>
+      {facts(fs['facts'])}
+      <p class="platforms">{fs['platforms']}</p>
+    </div>
+    <div><p class="label" style="margin-bottom:14px">Four of the champions</p><div class="champions">{champs}</div></div>
+  </div>
+</section>
+<section class="sec band raised" id="support" aria-labelledby="sup-h">
+  <div class="wrap narrow">
+    <h2 id="sup-h">Player support and legal</h2>
+    <div class="legal-body" style="margin-top:20px">{body}</div>
+  </div>
+</section>"""
+    return layout("/finalstand/", "Final Stand: Heart of the Grove", desc, page, "finalstand", subnav=fs_subnav("index"), accent="final-stand")
+
+
+# ------------------------------------------------------------------ Slicing Life + press
+SL_SHOTS = [("/assets/screens/1_title.jpg", "Title screen: the Slicing Life logo over a pixel-art night skyline."),
+            ("/assets/screens/2_play.jpg", "Level 58 in play: a cyan outline shape with hazards inside and a runner on the edge."),
+            ("/assets/screens/3_clear.jpg", "Level clear card showing score, stars and the next-level button."),
+            ("/assets/screens/4_chars.jpg", "Character roster: sixteen pixel-art runners, some unlocked, some priced in stars."),
+            ("/assets/screens/5_levels.jpg", "Level select grid across the ten acts of the campaign."),
+            ("/assets/screens/6_ranks.jpg", "Leaderboard screen with the podium and ranked players.")]
+SL_OG = {"img": f"{DOMAIN}/assets/feature-1024x500.png", "w": 1024, "h": 500, "alt": "Slicing Life key art"}
+
+
+def sl_subnav(cur):
+    items = [("Game", "/slicing-life/", "game"), ("Trailer", "/slicing-life/#trailer", ""), ("Features", "/slicing-life/#features", ""), ("Screens", "/slicing-life/#shots", ""), ("Help", "/slicing-life/#help", ""), ("Press kit", "/press/", "press")]
+    links = "".join(f'<a href="{h}"{" aria-current=page" if k and k == cur else ""}>{n}</a>' for n, h, k in items)
+    return f'\n<nav class="subnav" data-accent="slicing-life" aria-label="Slicing Life"><div class="wrap"><b>Slicing Life</b>{links}</div></nav>'
+
+
+def shots_rail():
+    return '<div class="rail" tabindex="0" role="group" aria-label="Screenshots, scroll sideways">' + "".join(f'<div class="phone">{pic(u, a, 645, 1398)}</div>' for u, a in SL_SHOTS) + "</div>"
+
+
+def page_slicing_life():
+    body = f"""
+<section class="hero" style="padding-top:calc(var(--nav-h) + 52px + clamp(40px,6vw,88px));background:radial-gradient(90% 70% at 75% 20%, oklch(0.24 0.08 230) 0%, transparent 65%)">
+  <div class="wrap split">
+    <div>
+      <img src="/assets/icon-512.png" alt="Slicing Life app icon" width="96" height="96" style="border-radius:22px;margin-bottom:24px" data-load fetchpriority="high">
+      <h1 class="pixel-mark" data-load style="--d:1">Slicing Life</h1>
+      <p class="tag" data-load style="--d:2;font-family:var(--display);font-style:italic;font-size:clamp(1.375rem,1rem + 1vw,2rem);color:var(--accent);margin:18px 0 14px">Cut the shape. Dodge the rest.</p>
+      <p class="lede" data-load style="--d:3;margin-bottom:28px">Run the edge, dive across the middle, and slice off everything you do not need. Time it wrong and the hazards you were dodging take the run instead.</p>
+      <div data-load style="--d:4">{store_badges("slicing-life")}<p class="platforms" style="margin-top:14px">Free to download on iOS and Android, with two optional one-time purchases.</p></div>
+    </div>
+    <div class="trailer-phone" id="trailer" data-trailer data-load="fade" style="--d:2;display:grid;justify-items:center">
+      <div class="phone" style="--w:min(320px,72vw)"><video muted loop playsinline preload="none" poster="/assets/slicing-life/trailer-poster.jpg" width="540" height="1170" data-loop="/assets/slicing-life/trailer-loop.mp4" data-full="/assets/slicing-life/trailer-540.mp4" aria-label="Slicing Life gameplay trailer"></video></div>
+      <button class="btn play-trailer" type="button">{ICON['play']} Play the trailer with sound</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec band deep" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="head"><h2 id="features-h">Built as a curve, not a list</h2><p>Every level is a step up from the one before it: no filler, no spikes you cannot read.</p></div>
+    <div class="feature-nums">
+      <div data-reveal><span class="n">100</span><div><h3>Levels, ten acts</h3><p>Act one teaches you the field one hazard at a time. By act ten you are threading a shrinking target between ten kinds of hazard: movers, patrollers, spinning blades, magnets, shooters, pulsars, timed lasers, hunters and barriers no dive can cross.</p></div></div>
+      <div data-reveal><span class="n">16</span><div><h3>Runners, sixteen powers</h3><p>Start as MASK and earn the rest. BLAZE dives quicker, PYRE burns shots off its own line, WRAITH walks through border patrols. Five elites change a run outright: AEGIS starts shielded, CRYO freezes the field, CHRONO drags it into slow motion.</p></div></div>
+      <div data-reveal><span class="n">1×</span><div><h3>Daily challenge</h3><p>Every day the whole world gets the same shape, the same hazards and the same rules: Classic, MASK, one life, six cuts, no pickups. The score is checked by our server, so the daily board is the one nobody can talk their way onto.</p></div></div>
+      <div data-reveal><span class="n">∞</span><div><h3>Endless</h3><p>When the campaign runs out, the waves do not. Endless picks up past level 100 and keeps climbing for as long as you can hold on, with its own leaderboard on each of the three difficulties.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="shots" aria-labelledby="shots-h">
+  <div class="wrap"><div class="head"><h2 id="shots-h">Portrait, one thumb</h2><p>No tutorials to sit through. Pick it up for a level, put it down mid-act.</p></div>{shots_rail()}</div>
+</section>
+
+<section class="sec flush" id="help" aria-labelledby="help-h">
+  <div class="wrap split top">
+    <div><h2 id="help-h">Help, privacy and press</h2><p class="lede" style="margin-top:16px">Player support and the privacy policy live with the game's server. Everything for press is one page and one zip.</p></div>
+    <ul class="index-list">
+      <li><a href="{SL_SUPPORT}" rel="noopener"><span class="label" aria-hidden="true">?</span><span><b>Player support</b><span class="sub">Help with Slicing Life</span></span>{ICON['arrow'].replace('<svg', '<svg class="arr"')}</a></li>
+      <li><a href="{SL_PRIVACY}" rel="noopener"><span class="label" aria-hidden="true">§</span><span><b>Privacy policy</b><span class="sub">No personal data collected; a device id is used for leaderboards and purchases</span></span>{ICON['arrow'].replace('<svg', '<svg class="arr"')}</a></li>
+      <li><a href="/press/"><span class="label" aria-hidden="true">→</span><span><b>Press kit</b><span class="sub">Fact sheet, art and screenshots</span></span>{ICON['arrow'].replace('<svg', '<svg class="arr"')}</a></li>
+      <li><a href="/assets/presskit.zip" download><span class="label" aria-hidden="true">↓</span><span><b>Download presskit.zip</b><span class="sub">Icon, screenshots, key art and fact sheet</span></span>{ICON['down'].replace('<svg', '<svg class="arr"')}</a></li>
+    </ul>
+  </div>
+</section>"""
+    return layout("/slicing-life/", "Slicing Life: Cut the shape. Dodge the rest.", "Slicing Life is a pixel-art arcade slicer: 100 hand-tuned levels, 16 runners with their own powers, 10 hazards to dodge, a daily challenge and an endless mode. On iOS and Android.", body, "slicing-life",
+                  subnav=sl_subnav("game"), accent="slicing-life", og=SL_OG)
+
+
+def page_press():
+    sheet = [("Title", "Slicing Life"), ("Developer", "Incognito Generation"), ("Publisher", "Incognito Generation (self-published)"),
+             ("Release date", "iOS: August 2026 (v1.0). Current version 1.4.0."),
+             ("Platforms", "iOS (App Store, live) · Android (Google Play, closed testing; production mid-September 2026)"),
+             ("Price", "Free to download. Two one-time purchases: $0.99 remove ads, $2.99 character bundle. No subscriptions, no energy timers, no paywalled levels."),
+             ("Genre", "Arcade / puzzle (area-claiming, Qix lineage)"), ("Controls", "One thumb, portrait. Drag to run the edge, drag inward to cut."),
+             ("Modes", "100-level campaign across ten acts · Endless · Daily Challenge (server-scored) · Practice · three difficulties, each with its own stars and leaderboards"),
+             ("Bundle ID", "<code>com.incognitogeneration.slicinglife</code>"), ("Languages", "English"),
+             ("App Store", '<a href="https://apps.apple.com/app/id6805911559" rel="noopener">apps.apple.com/app/id6805911559</a>'),
+             ("Google Play", '<a href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" rel="noopener">play.google.com: closed testing</a>'),
+             ("Privacy", f'<a href="{SL_PRIVACY}" rel="noopener">Privacy policy</a>: no personal data collected; device id used for leaderboards and entitlements.')]
+    dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in sheet)
+    body = f"""
+<section class="hero" style="padding-top:calc(var(--nav-h) + 52px + clamp(40px,6vw,88px))">
+  <div class="wrap split">
+    <div>
+      <p class="label" data-load>Press kit</p>
+      <h1 class="pixel-mark" data-load style="--d:1;margin-top:14px">Slicing Life</h1>
+      <p class="tag" data-load style="--d:2;font-family:var(--display);font-style:italic;font-size:clamp(1.375rem,1rem + 1vw,2rem);color:var(--accent);margin:18px 0 28px">Cut the shape. Dodge the rest.</p>
+      <div class="btn-row" data-load style="--d:3"><a class="btn" href="/assets/presskit.zip" download>{ICON['down']} Download presskit.zip</a><a class="btn ghost" href="https://apps.apple.com/app/id6805911559" rel="noopener">App Store</a></div>
+    </div>
+    <div class="plate r-16x9" data-load="fade" style="--d:2">{pic("/assets/feature-1024x500.png", "Slicing Life key art", 1024, 500, webp=[("/assets/feature-1024x500-1024.webp", 1024)], sizes="(max-width: 900px) 92vw, 560px", lazy=False)}</div>
+  </div>
+</section>
+<section class="sec band deep" aria-labelledby="pitch-h">
+  <div class="wrap split top">
+    <h2 id="pitch-h">The pitch</h2>
+    <p class="lede">Slicing Life is a pixel-art arcade slicer for one thumb. You run the edge of a shape, dive across the middle to cut a piece off, and keep going until only the target sliver is left, while ten kinds of hazard try to catch your line mid-dive. The campaign is 100 hand-tuned levels across ten acts, taught one hazard and one silhouette at a time; sixteen runners each change how a run plays rather than how it looks; a server-scored Daily Challenge gives everyone the same shape and the same six cuts once a day; and Endless picks up past level 100 for as long as you can hold on. Free to download, portrait, offline-friendly, no energy timers and no paywalled levels.</p>
+  </div>
+</section>
+<section class="sec" aria-labelledby="why-h">
+  <div class="wrap split top">
+    <h2 id="why-h">Why it is different</h2>
+    <ul class="index-list">
+      <li><div class="row" style="grid-template-columns:1fr"><span><b>The Qix lineage, rebuilt for a thumb.</b><span class="sub">Area-claiming is a 1981 idea almost nobody ships any more; this is that loop on a phone, in portrait, with a modern difficulty curve behind it.</span></span></div></li>
+      <li><div class="row" style="grid-template-columns:1fr"><span><b>Sixteen runners with real powers.</b><span class="sub">Not skins. AEGIS starts every run shielded, CRYO freezes the hazards, CHRONO drags them into slow motion, WRAITH walks straight through border patrols.</span></span></div></li>
+      <li><div class="row" style="grid-template-columns:1fr"><span><b>A server-scored daily challenge.</b><span class="sub">One shared puzzle a day (Classic, MASK, one life, six cuts, no pickups), validated server-side, so the daily board is the one board nobody can talk their way onto.</span></span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="sec band raised" id="facts" aria-labelledby="facts-h">
+  <div class="wrap split top"><h2 id="facts-h">Fact sheet</h2><dl class="sheet">{dl}</dl></div>
+</section>
+<section class="sec" id="assets" aria-labelledby="assets-h">
+  <div class="wrap">
+    <div class="head"><h2 id="assets-h">Assets</h2><p>The zip carries the app icon at 512×512, all six iPhone screenshots at full 1290×2796, the key art, this fact sheet as <code>presskit.txt</code> and the store description as <code>description.txt</code>. Everything may be used in coverage of the game.</p></div>
+    <div class="btn-row" style="margin-bottom:32px"><a class="btn" href="/assets/presskit.zip" download>{ICON['down']} Download presskit.zip</a><a class="btn ghost" href="/assets/trailer.mp4" download>Trailer (MP4, 26 s)</a></div>
+    {shots_rail()}
+  </div>
+</section>
+<section class="sec flush" id="contact" aria-labelledby="contact-h">
+  <div class="wrap split top">
+    <h2 id="contact-h">Contact</h2>
+    <div class="prose"><p>Review codes, interviews and anything else: <a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a>. We answer press mail the same day where we can.</p>
+      <p>Video and devlogs: <a href="https://www.youtube.com/@incognitogeneration" rel="noopener">youtube.com/@incognitogeneration</a> · Player support: <a href="{SL_SUPPORT}" rel="noopener">support page</a>.</p></div>
+  </div>
+</section>"""
+    return layout("/press/", "Slicing Life press kit", "Slicing Life press kit: fact sheet, key art, screenshots and trailer for the pixel-art arcade slicer by Incognito Generation.", body, "press",
+                  subnav=sl_subnav("press"), accent="slicing-life", og=SL_OG)
+
+
+# ------------------------------------------------------------------ build
 PAGES = {"index.html": page_home, "games/index.html": page_games, "music/index.html": page_music, "about/index.html": page_about,
-         "ventures/index.html": page_ventures, "contact/index.html": page_contact}
+         "ventures/index.html": page_ventures, "contact/index.html": page_contact,
+         "slicing-life/index.html": page_slicing_life, "press/index.html": page_press,
+         "finalstand/index.html": page_fs_index}
+for _n in ["privacy", "terms", "support", "delete-data"]:
+    PAGES[f"finalstand/{_n}.html"] = (lambda n: lambda: page_fs_legal(n))(_n)
 
 if __name__ == "__main__":
-    import sys
-    sys.path.insert(0, str(ROOT / "_src"))
-    try:
-        import arena
-        PAGES["arena/index.html"] = lambda: layout("/arena/", "Elemental Arena", arena.DESC, arena.body(ICON, sec_head), arena.HEAD)
-    except ImportError:
-        print("arena.py missing, skipping /arena/")
+    import arena
+    PAGES["arena/index.html"] = lambda: layout("/arena/", "Elemental Arena", arena.DESC, arena.body(ICON, pic, chip, facts, browser), "arena", accent="elemental-arena")
     for f, fn in PAGES.items():
+        out = fn()
+        assert "—" not in re.sub(r"<!--.*?-->", "", out), f"em dash in {f}"
         p = ROOT / f
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(fn())
+        p.write_text(out)
         print("wrote", f)

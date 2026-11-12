@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About | Incognito Generation</title>
 <meta name="description" content="Incognito Generation was founded by Khidayotullo Salakhitdinov (founder and CEO of PharmKulen) and Viacheslav Zhovtenko (founder and CEO of MiyZapis).">
-<meta name="theme-color" content="#06060b">
+<meta name="ig-layout" content="3">
+<meta name="theme-color" content="#0c0b15">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://incognitogeneration.com/about/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Incognito Generation">
@@ -13,82 +15,87 @@
 <meta property="og:description" content="Incognito Generation was founded by Khidayotullo Salakhitdinov (founder and CEO of PharmKulen) and Viacheslav Zhovtenko (founder and CEO of MiyZapis).">
 <meta property="og:url" content="https://incognitogeneration.com/about/">
 <meta property="og:image" content="https://incognitogeneration.com/assets/studio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Incognito Generation: independent music and game studio">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://incognitogeneration.com/assets/studio/img/og.jpg">
 <link rel="icon" href="/assets/studio/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/studio/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/studio/fonts/BarlowCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/ig/fonts/BonaNova-700-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/ig/fonts/GolosText-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://is1-ssl.mzstatic.com">
 <link rel="stylesheet" href="/assets/ig/ig.css">
 <script src="/assets/ig/player.js" defer></script>
 <script src="/assets/ig/ig.js" defer></script>
 </head>
-<body>
+<body data-page="about">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><div class="bar glass">
+<header class="nav"><div class="wrap bar">
   <a class="brand" href="/" aria-label="Incognito Generation home"><img src="/assets/studio/img/emblem.png" alt="" width="30" height="30"><span>Incognito Generation</span></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
-  <ul id="nav-links"><li><a href="/games/">Games</a></li><li><a href="/arena/">Arena</a></li><li><a href="/music/">Music</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
-</div></div></header>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+  <ul id="nav-links"><li><a href="/music/">Music</a></li><li><a href="/games/">Games</a></li><li><a href="/arena/">Arena</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+</div></header>
 <main id="main">
 
-<section class="hero" style="min-height:76svh">
+<section class="hero">
   <div class="wrap">
-    <span class="kicker" data-reveal>About the studio</span>
-    <h1 class="h-xl" data-split>Two founders. <span class="holo-text">Games, music,</span> and companies of their own.</h1>
-    <p class="lede" data-reveal style="--i:3;margin-top:26px">Incognito Generation started with music: Inauguration came out in 2021, followed by Samurai Spirit, Macabre Life, Koi No Hajimari and a run of singles. Then came the games. Little Wanderers Flights was the first. Today the studio has two games in stores, a hero-defense game in beta, an award-winning voice game and more in the workshop. Everything is made in house: design, code, art, animation and sound.</p>
+    <h1 data-load style="--d:0;max-width:18ch">Two founders. Games, music, and companies of their own.</h1>
+    <p class="lede" data-load style="--d:1;max-width:66ch">Incognito Generation started with music: Inauguration came out in 2021, followed by Samurai Spirit, Macabre Life, Koi No Hajimari and a run of singles. Then came the games. Little Wanderers Flights was the first. Today the studio has two games in stores, a hero-defense game in beta, an award-winning voice game and more in the workshop. Everything is made in house: design, code, art, animation and sound.</p>
+    <p class="statline" data-load style="--d:2;margin-top:36px"><span><b>7</b>games out, in beta or in development</span><span><b>4</b>albums</span><span><b>54</b>tracks</span><span><b>2021</b>first release</span></p>
   </div>
 </section>
-<section class="sec" style="padding-top:0"><div class="wrap stats">
-  <div class="stat glass holo" data-reveal><b data-count="7">7</b><span>games out, in beta or in development</span></div>
-  <div class="stat glass holo" data-reveal style="--i:1"><b data-count="4">4</b><span>albums released</span></div>
-  <div class="stat glass holo" data-reveal style="--i:2"><b data-count="54">54</b><span>tracks on streaming services</span></div>
-  <div class="stat glass holo" data-reveal style="--i:3"><b>2021</b><span>first release</span></div>
-</div></section>
 
-<section class="sec" id="xidik" style="padding-top:0"><div class="wrap">
-  <div class="person glass edge" data-reveal>
-    <div class="avatar holo" data-tilt="8"><img src="/assets/ig/img/people/xidik.jpg" alt="Khidayotullo Salakhitdinov"></div>
+<section class="sec band raised" id="xidik" aria-labelledby="xidik-h">
+  <div class="wrap person">
+    <div class="portrait" data-reveal="plate"><picture><source type="image/webp" srcset="/assets/ig/img/people/xidik-720.webp 720w" sizes="(max-width: 860px) 360px, 380px"><img src="/assets/ig/img/people/xidik.jpg" alt="Khidayotullo Salakhitdinov" width="900" height="1157" loading="lazy" decoding="async"></picture></div>
     <div>
-      <span class="kicker">Co-founder</span>
-      <h2 class="h-lg" style="margin:12px 0 6px">Khidayotullo Salakhitdinov</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.08em;text-transform:uppercase">Co-founder, Incognito Generation · Founder & CEO, PharmKulen</p>
-      <p style="margin-top:18px;color:var(--ink2)">Known as Xidik. Co-founded Incognito Generation and builds its games end to end, from the first prototype and gameplay code to art direction and the store page. He built Elemental Arena, the voice-battle game that won the Robotics & Physical AI track at Agentic AI Build Week 2026.</p>
-      <p style="margin-top:12px;color:var(--ink2)">He is also the founder and CEO of <a href="/ventures/#pharmkulen" style="text-decoration:underline">PharmKulen</a>, Cambodia's medicine search and pharmacy management platform. A software engineer (Computer Software Engineering, Wuhan University) who has lived in Cambodia for more than 18 years, he works in English, Russian, Uzbek and Chinese and is based in Phnom Penh.</p>
-      <div class="socials"><a href="https://www.linkedin.com/in/xidik" target="_blank" rel="noopener" aria-label="Khidayotullo Salakhitdinov on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a></div>
+      <h2 id="xidik-h">Khidayotullo Salakhitdinov</h2>
+      <p class="role">Co-founder, Incognito Generation · Founder and CEO, PharmKulen</p>
+      <div class="prose">
+        <p>Known as Xidik. Co-founded Incognito Generation and builds its games end to end, from the first prototype and gameplay code to art direction and the store page. He built Elemental Arena, the voice-battle game that won the Robotics &amp; Physical AI track at Agentic AI Build Week 2026, and is building Final Stand on his own.</p>
+        <p>He is also the founder and CEO of <a href="/ventures/#pharmkulen">PharmKulen</a>, Cambodia's medicine search and pharmacy management platform. A software engineer (Computer Software Engineering, Wuhan University) who has lived in Cambodia for more than 18 years, he works in English, Russian, Uzbek and Chinese and is based in Phnom Penh.</p>
+      </div>
+      <div class="socials"><a href="https://www.linkedin.com/in/xidik" target="_blank" rel="noopener" aria-label="Khidayotullo Salakhitdinov on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a></div>
     </div>
   </div>
-  <div style="margin-top:40px">
-    <span class="kicker" data-reveal>Achievements</span>
-    <div class="timeline" style="margin-top:24px"><div class="tl glass holo" data-reveal style="--i:0" data-tilt="3"><em>2026</em><b>ASEAN Outstanding Visionary Leader Award</b><span>Presented by G 1% Cambodia.</span></div><div class="tl glass holo" data-reveal style="--i:1" data-tilt="3"><em>2026</em><b>Winner, Robotics &amp; Physical AI track</b><span>Agentic AI Build Week 2026, Ho Chi Minh City, the largest buildathon held in ASEAN (3,000+ builders, 400+ projects), with Elemental Arena. Covered by Nhân Dân and VietnamPlus.</span></div><div class="tl glass holo" data-reveal style="--i:2" data-tilt="3"><em>2026</em><b>Best Startup 2026</b><span>PharmKulen, at the Cambodia Entrepreneur Showcase by Khmer Enterprise and 2080 Ventures.</span></div><div class="tl glass holo" data-reveal style="--i:3" data-tilt="3"><em>2026</em><b>Supernova Pitch Competition semi-finalist</b><span>PharmKulen at GITEX AI Asia, Singapore.</span></div><div class="tl glass holo" data-reveal style="--i:4" data-tilt="3"><em>2026</em><b>Echelon Asia Summit</b><span>Pitched PharmKulen at Echelon Asia Summit 2026.</span></div><div class="tl glass holo" data-reveal style="--i:5" data-tilt="3"><em>2026</em><b>NVIDIA Inception, Plug and Play, Claude for Startups</b><span>PharmKulen joined NVIDIA Inception, the Plug and Play Cambodia accelerator and Anthropic&#x27;s Claude for Startups programme.</span></div><div class="tl glass holo" data-reveal style="--i:6" data-tilt="3"><em>Earlier</em><b>First game shipped</b><span>Little Wanderers Flights released on the App Store and Google Play.</span></div></div>
-  </div>
-</div></section>
+</section>
 
-<section class="sec" id="slava" style="padding-top:0"><div class="wrap">
-  <div class="person glass edge" data-reveal>
-    <div class="avatar holo" data-tilt="8"><img src="/assets/ig/img/people/slava.jpg" alt="Viacheslav Zhovtenko"></div>
+<section class="sec" aria-labelledby="ach-h">
+  <div class="wrap">
+    <h2 id="ach-h" style="margin-bottom:28px">Recognition</h2>
+    <div class="feature-award" data-reveal>
+      <span class="yr">1st</span>
+      <div><h3>Winner, Robotics &amp; Physical AI track</h3><p class="prose" style="margin-top:10px">Agentic AI Build Week 2026, Ho Chi Minh City, the largest buildathon held in ASEAN (3,000+ builders, 400+ projects), with Elemental Arena. Covered by Nhân Dân and VietnamPlus.</p></div>
+    </div>
+    <ol class="timeline"><li><em>2026</em><div><b>ASEAN Outstanding Visionary Leader Award</b><span>Presented by G 1% Cambodia.</span></div></li><li><em>2026</em><div><b>Best Startup 2026</b><span>PharmKulen, at the Cambodia Entrepreneur Showcase by Khmer Enterprise and 2080 Ventures.</span></div></li><li><em>2026</em><div><b>Supernova Pitch Competition semi-finalist</b><span>PharmKulen at GITEX AI Asia, Singapore.</span></div></li><li><em>2026</em><div><b>Echelon Asia Summit</b><span>Pitched PharmKulen at Echelon Asia Summit 2026.</span></div></li><li><em>2026</em><div><b>NVIDIA Inception, Plug and Play, Claude for Startups</b><span>PharmKulen joined NVIDIA Inception, the Plug and Play Cambodia accelerator and Anthropic&#x27;s Claude for Startups programme.</span></div></li><li><em>Earlier</em><div><b>First game shipped</b><span>Little Wanderers Flights released on the App Store and Google Play.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="sec band raised" id="slava" aria-labelledby="slava-h">
+  <div class="wrap person flip">
+    <div class="portrait" data-reveal="plate"><picture><source type="image/webp" srcset="/assets/ig/img/people/slava-720.webp 720w" sizes="(max-width: 860px) 360px, 380px"><img src="/assets/ig/img/people/slava.jpg" alt="Viacheslav Zhovtenko" width="900" height="900" loading="lazy" decoding="async" style="object-position:40% 35%"></picture></div>
     <div>
-      <span class="kicker">Co-founder</span>
-      <h2 class="h-lg" style="margin:12px 0 6px">Viacheslav Zhovtenko</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.08em;text-transform:uppercase">Co-founder, Incognito Generation · Founder & CEO, MiyZapis</p>
-      <p style="margin-top:18px;color:var(--ink2)">Known as Slava. Co-founded Incognito Generation and wrote all of its music, every album and single since Inauguration in 2021. He also helps design and animate the studio's characters. Originally from Ukraine, he studied International Economy and Trade at Wuhan University.</p>
-      <p style="margin-top:12px;color:var(--ink2)">He is the founder and CEO of <a href="/ventures/#miyzapis" style="text-decoration:underline">MiyZapis</a>, a booking marketplace and business platform for appointment-based services, and is developing <a href="/games/#krai" style="text-decoration:underline">K.R.A.I</a>, a tactical MMORPG set in Kyiv in 2126.</p>
-      <ul class="list"><li>Composer and producer of all Incognito Generation music</li><li>Character design and animation</li><li>Founder and CEO of MiyZapis</li><li>Creator of K.R.A.I, in development</li></ul>
-      <div class="socials"><a href="https://www.linkedin.com/in/viacheslav-zhovtenko-b3830b163/" target="_blank" rel="noopener" aria-label="Viacheslav Zhovtenko on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a></div>
+      <h2 id="slava-h">Viacheslav Zhovtenko</h2>
+      <p class="role">Co-founder, Incognito Generation · Founder and CEO, MiyZapis</p>
+      <div class="prose">
+        <p>Known as Slava. Co-founded Incognito Generation and wrote all of its music, every album and single since Inauguration in 2021. He also helps design and animate the studio's characters. Originally from Ukraine, he studied International Economy and Trade at Wuhan University.</p>
+        <p>He is the founder and CEO of <a href="/ventures/#miyzapis">MiyZapis</a>, a booking marketplace and business platform for appointment-based services, and is developing <a href="/games/#krai">K.R.A.I</a>, a tactical MMORPG set in Kyiv in 2126.</p>
+      </div>
+      <ul class="ticks"><li>Composer and producer of all Incognito Generation music</li><li>Character design and animation</li><li>Founder and CEO of MiyZapis</li><li>Creator of K.R.A.I, in development</li></ul>
+      <div class="socials"><a href="https://www.linkedin.com/in/viacheslav-zhovtenko-b3830b163/" target="_blank" rel="noopener" aria-label="Viacheslav Zhovtenko on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a></div>
     </div>
   </div>
-</div></section>
+</section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="word" aria-hidden="true">Incognito Generation</div>
+    <a class="mark" href="/" aria-label="Incognito Generation home"><img src="/assets/studio/img/emblem.png" alt="" width="104" height="104" loading="lazy"><span class="word">Incognito Generation</span></a>
+    <p class="tagline">An independent music and game studio from Phnom Penh. Music since 2021, games ever since. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
     <div class="cols">
-      <div><a class="brand" href="/"><img src="/assets/studio/img/emblem.png" alt="" width="30" height="30"><span>Incognito Generation</span></a>
-        <p class="muted" style="margin-top:14px;max-width:34ch">An independent game and music studio, founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
-        <p style="margin-top:10px"><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></p>
-        <div class="socials"><a href="https://www.youtube.com/@incognitogeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a href="https://music.apple.com/us/artist/incognito-generation/1588064683" target="_blank" rel="noopener" aria-label="Incognito Generation on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg></a><a href="https://x.com/incoggeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div></div>
-      <div><h4>Games</h4><ul><li><a href="/games/#final-stand">Final Stand</a></li><li><a href="/arena/">Elemental Arena</a></li><li><a href="/games/#slicing-life">Slicing Life</a></li><li><a href="/games/#springbound">Springbound</a></li><li><a href="/games/#little-secrets">Little Secrets</a></li><li><a href="/games/#pose-runner">Pose Runner</a></li><li><a href="/games/#krai">K.R.A.I</a></li></ul></div>
+      <div><h4>Write to us</h4><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul><div class="socials"><a href="https://www.youtube.com/@incognitogeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a href="https://music.apple.com/us/artist/incognito-generation/1588064683" target="_blank" rel="noopener" aria-label="Incognito Generation on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg></a><a href="https://x.com/incoggeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div></div>
       <div><h4>Music</h4><ul><li><a href="/music/">Albums and singles</a></li><li><a href="/music/#videos">Music videos</a></li><li><a href="https://music.apple.com/us/artist/incognito-generation/1588064683" target="_blank" rel="noopener">Apple Music</a></li><li><a href="https://www.youtube.com/@incognitogeneration" target="_blank" rel="noopener">YouTube</a></li></ul></div>
-      <div><h4>Studio</h4><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/contact/">Contact</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/">Final Stand support</a></li></ul></div>
+      <div><h4>Games</h4><ul><li><a href="/finalstand/">Final Stand</a></li><li><a href="/arena/">Elemental Arena</a></li><li><a href="/slicing-life/">Slicing Life</a></li><li><a href="/games/#springbound">Springbound</a></li><li><a href="/games/#krai">K.R.A.I</a></li><li><a href="/games/#little-secrets">Little Secrets</a></li><li><a href="/games/#pose-runner">Pose Runner</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/support.html">Final Stand support</a></li><li><a href="/slicing-life/#help">Slicing Life support</a></li></ul></div>
     </div>
     <p class="legal">&copy; 2026 Incognito Generation. All games, music and artwork are the property of Incognito Generation and their respective creators.</p>
   </div>

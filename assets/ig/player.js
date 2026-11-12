@@ -1,7 +1,8 @@
-/* Incognito Generation v2: music player.
-   Apple Music 30s previews, dock + full-screen Now Playing, WebAudio
-   visualizers that also drive the site's beat glow, Media Session,
-   keyboard shortcuts, state kept across in-place navigation and reloads. */
+/* Incognito Generation v3: music player.
+   Apple Music 30s previews, dock + full-screen Now Playing, Media Session,
+   keyboard shortcuts, state kept across in-place navigation and reloads.
+   The analyser drives one thing: the groove ring around every visible record (the site's signature motion).
+   Nothing animates while the music is paused. */
 (() => {
   "use strict";
   const IG = (window.IG = window.IG || {});
@@ -48,7 +49,7 @@
   let dock, np;
   function build() {
     dock = document.createElement("div");
-    dock.className = "dock glass edge"; dock.setAttribute("role", "region"); dock.setAttribute("aria-label", "Music player");
+    dock.className = "dock"; dock.setAttribute("role", "region"); dock.setAttribute("aria-label", "Music player");
     dock.innerHTML = `
       <button class="disc" aria-label="Open now playing"><img alt=""></button>
       <div class="meta"><div class="t"></div><div class="prog" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b></div></div>
@@ -65,9 +66,9 @@
     np.innerHTML = `
       <div class="backdrop"></div>
       <button class="ib close" data-a="close" aria-label="Close">${I.close}</button>
-      <div class="vinyl"><canvas class="ring" width="900" height="900" aria-hidden="true"></canvas><div class="rec"></div><div class="label"><img alt=""></div></div>
+      <div class="record"><canvas class="record-ring" width="720" height="720" aria-hidden="true"></canvas><div class="record-disc"><div class="record-label"><img class="art" alt=""></div></div></div>
       <div class="info">
-        <span class="kicker">Now playing</span>
+        <span class="label">Now playing</span>
         <h2 class="np-t"></h2><p class="sub np-s"></p>
         <div class="prog" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b></div>
         <div class="time"><span class="np-c">0:00</span><span class="np-d">0:30</span></div>
@@ -111,7 +112,8 @@
   }
   function open(on) {
     np.classList.toggle("open", on); document.documentElement.style.overflow = on ? "hidden" : "";
-    if (on) { renderQueue(); $("[data-a=close]", np).focus(); }
+    if (on) { renderQueue(); $("[data-a=close]", np).focus(); } else $(".dock .disc")?.focus();
+    loop();
   }
   function renderQueue() {
     const q = $(".queue", np); if (!flat.length) return;
@@ -152,21 +154,23 @@
     dock.classList.add("on"); document.documentElement.style.setProperty("--player-h", innerWidth < 640 ? "92px" : "100px");
     $(".disc img", dock).src = art;
     $(".meta .t", dock).innerHTML = `${esc(t.title)}<small>${esc(t.release.title)}</small>`;
-    $(".label img", np).src = t.release.art; $(".backdrop", np).style.backgroundImage = `url("${t.release.art}")`;
+    $(".record-label img", np).src = t.release.art;
     $(".np-t", np).textContent = t.title; $(".np-s", np).textContent = `${t.release.title} · ${t.release.year} · Incognito Generation`;
     $(".np-full", np).href = t.yt ? `https://www.youtube.com/watch?v=${t.yt}` : t.apple; $(".np-apple", np).href = t.apple;
     sync();
   }
   function sync() {
-    const on = !audio.paused;
+    const on = !audio.paused, t = flat[cur];
     dock.classList.toggle("playing", on); np.classList.toggle("playing", on);
+    document.documentElement.classList.toggle("is-playing", on && !RM);
+    $$("img[data-now-art]").forEach((im) => { if (t) { im.src = t.release.art.replace("600x600", "400x400"); im.classList.add("art"); im.alt = t.release.title + " cover art"; } });
     $$("[data-a=toggle]").forEach((b) => { b.innerHTML = on ? I.pause : I.play; b.setAttribute("aria-label", on ? "Pause" : "Play"); });
     $$("[data-a=shuffle]").forEach((b) => { b.classList.toggle("on", shuffle); b.setAttribute("aria-pressed", shuffle); });
     $$("[data-a=repeat]").forEach((b) => { b.classList.toggle("on", repeat); b.setAttribute("aria-pressed", repeat); });
-    const t = flat[cur];
     $$("[data-preview]").forEach((el) => el.classList.toggle("on", !!t && el.dataset.preview === t.preview && on));
     $$("[data-release]").forEach((el) => el.classList.toggle("playing", !!t && String(t.release.id) === el.dataset.release && on));
     $$("[data-play-all]").forEach((b) => { const lab = $(".lab", b); if (lab) lab.textContent = on ? "Pause" : (b.dataset.label || "Play our music"); });
+    loop();
   }
   function media(t) {
     if (!("mediaSession" in navigator)) return;
@@ -179,53 +183,65 @@
     IG.catalogue().then(() => { const i = flat.findIndex((t) => t.preview === s.p); if (i < 0) return; shuffle = s.shuffle; repeat = s.repeat; playIndex(i, s.t || 0, false); });
   }
 
-  /* visualizers: dock bars, now-playing ring, global beat */
+  /* visualizers: dock bars + the groove ring around each visible record. Runs only while playing. */
+  let raf = 0;
+  function loop() { if (!raf && !RM && np && (!audio.paused || np.classList.contains("open"))) raf = requestAnimationFrame(draw); }
+  function ring(c, vals) {
+    const x = c.getContext("2d"), w = c.width, cx = w / 2, r0 = w * .43, n = 120;
+    x.clearRect(0, 0, w, w); x.lineCap = "round"; x.lineWidth = w / 260;
+    for (let i = 0; i < n; i++) {
+      const v = vals ? vals[Math.floor((i < n / 2 ? i : n - i) * .9)] / 255 : 0, a = i / n * Math.PI * 2 - Math.PI / 2, len = w * (.006 + v * .05);
+      x.strokeStyle = `hsla(${255 + v * 25}, ${60 + v * 30}%, ${55 + v * 25}%, ${(.3 + v * .7).toFixed(2)})`;
+      x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cx + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * (r0 + len), cx + Math.sin(a) * (r0 + len)); x.stroke();
+    }
+  }
   function draw() {
-    let beat = 0;
-    if (an && !audio.paused) { an.getByteFrequencyData(data); for (let i = 0; i < 12; i++) beat += data[i]; beat = Math.max(0, beat / (12 * 255) - .35) * 1.6; }
-    IG.beat = IG.beat ? IG.beat * .8 + beat * .2 : beat;
-    document.documentElement.style.setProperty("--beat", IG.beat.toFixed(3));
+    raf = 0;
+    const live = an && !audio.paused;
+    if (live) an.getByteFrequencyData(data);
     const v = $("canvas.viz", dock);
     if (v && dock.classList.contains("on")) {
-      const x = v.getContext("2d"), n = 24, w = v.width / n; x.clearRect(0, 0, v.width, v.height);
-      const g = x.createLinearGradient(0, 0, v.width, 0); g.addColorStop(0, "#6ff3ff"); g.addColorStop(.5, "#a98bff"); g.addColorStop(1, "#ff6fd8"); x.fillStyle = g;
-      for (let i = 0; i < n; i++) { const val = an && !audio.paused ? data[Math.floor(i * 2.5)] / 255 : .06; const h = Math.max(4, val * v.height); x.beginPath(); x.roundRect(i * w + 2, (v.height - h) / 2, w - 4, h, 3); x.fill(); }
+      const x = v.getContext("2d"), n = 20, w = v.width / n; x.clearRect(0, 0, v.width, v.height); x.fillStyle = "#a99bff";
+      for (let i = 0; i < n; i++) { const val = live ? data[Math.floor(i * 2.5)] / 255 : .06; const h = Math.max(4, val * v.height); x.beginPath(); x.roundRect(i * w + 2, (v.height - h) / 2, w - 4, h, 3); x.fill(); }
     }
-    if (np.classList.contains("open")) {
-      const c = $("canvas.ring", np), x = c.getContext("2d"), cx = c.width / 2, r0 = c.width * .36, n = 96;
-      x.clearRect(0, 0, c.width, c.height);
-      for (let i = 0; i < n; i++) {
-        const val = an && !audio.paused ? data[Math.floor((i < n / 2 ? i : n - i) * 1.2)] / 255 : .05, a = i / n * Math.PI * 2 - Math.PI / 2, len = 8 + val * c.width * .11;
-        x.strokeStyle = `hsl(${190 + i / n * 140},100%,${60 + val * 20}%)`; x.lineWidth = 5; x.lineCap = "round"; x.shadowBlur = 14; x.shadowColor = x.strokeStyle;
-        x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cx + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * (r0 + len), cx + Math.sin(a) * (r0 + len)); x.stroke();
-      }
-    }
-    requestAnimationFrame(draw);
+    $$("canvas.record-ring").forEach((c) => { const r = c.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.width) ring(c, live ? data : null); });
+    if (!audio.paused || np.classList.contains("open")) raf = requestAnimationFrame(draw);
+    else $$("canvas.record-ring").forEach((c) => ring(c, null));
   }
 
   /* page renderers (called by ig.js on every page swap) */
-  const trackRow = (t, i) => `<li class="trk" data-preview="${esc(t.preview)}" data-i="${i}" tabindex="0"><span class="n">${t.n}</span><span class="t">${esc(t.title)}<small>${esc(t.release.title)}</small></span><span class="d">${fmtMs(t.ms)}</span>${t.yt ? `<a href="https://www.youtube.com/watch?v=${t.yt}" target="_blank" rel="noopener">Video</a>` : "<span></span>"}</li>`;
-  const albumCard = (r) => `<article class="album glass holo" data-release="${r.id}" data-tilt="10"><div class="art"><img src="${r.art.replace("600x600", "400x400")}" alt="${esc(r.title)} cover art" loading="lazy"><button class="play" data-play-release="${r.id}" aria-label="Play ${esc(r.title)}">${I.play}</button></div><h3>${esc(r.title)}</h3><p>${r.single ? "Single" : "Album"} · ${r.year} · ${r.tracks.length} track${r.tracks.length > 1 ? "s" : ""}</p></article>`;
+  const trackRow = (t, i, withRel) => `<li class="trk" data-preview="${esc(t.preview)}" data-i="${i}" tabindex="0"><span class="n">${t.n}</span><span class="t">${esc(t.title)}${withRel ? `<small>${esc(t.release.title)}</small>` : ""}</span><span class="d">${fmtMs(t.ms)}</span>${t.yt ? `<a href="https://www.youtube.com/watch?v=${t.yt}" target="_blank" rel="noopener" aria-label="Video: ${esc(t.title)}">Video</a>` : "<span></span>"}</li>`;
+  const artUrl = (r, px) => r.art.replace("600x600", `${px}x${px}`);
+  const cover = (r, px) => `<div class="cover" data-release="${r.id}"><div class="art"><img src="${artUrl(r, px)}" alt="${esc(r.title)} cover art" width="${px}" height="${px}" loading="lazy" decoding="async"><button class="play" data-play-release="${r.id}" aria-label="Play ${esc(r.title)}">${I.play}</button></div><b>${esc(r.title)}</b><small class="tnum">${r.single ? "Single" : "Album"} · ${r.year}${r.single ? "" : ` · ${r.tracks.length} tracks`}</small></div>`;
+  const album = (r) => {
+    const rows = flat.map((t, i) => t.release === r ? trackRow(t, i, false) : "").join("");
+    return `<article class="album">${cover(r, 400)}<div><h3>${esc(r.title)}</h3><p class="meta tnum">${r.year} · ${esc(r.genre || "")} · ${r.tracks.length} tracks</p><div class="btn-row"><button class="btn sm" data-play-release="${r.id}">${I.play}<span>Play the album</span></button><a class="btn ghost sm" href="${r.apple}" target="_blank" rel="noopener">Apple Music</a></div><details><summary>Tracklist</summary><ol class="tracks">${rows}</ol></details></div></article>`;
+  };
   IG.pageInit = (root) => {
     IG.catalogue().then((d) => {
-      $$("[data-albums]", root).forEach((el) => { const lim = +el.dataset.albums || 99; el.innerHTML = d.releases.slice(0, lim).map(albumCard).join(""); });
-      $$("[data-tracks]", root).forEach((el) => { const lim = +el.dataset.tracks || 999; el.innerHTML = flat.slice(0, lim).map((t, i) => trackRow(t, i)).join(""); });
+      const albums = d.releases.filter((r) => !r.single), singles = d.releases.filter((r) => r.single);
+      $$("[data-covers]", root).forEach((el) => { el.innerHTML = albums.slice(0, +el.dataset.covers || 4).map((r) => cover(r, 400)).join(""); });
+      $$("[data-albums]", root).forEach((el) => { el.innerHTML = albums.map(album).join(""); });
+      $$("[data-singles]", root).forEach((el) => { el.innerHTML = singles.map((r) => cover(r, 300)).join(""); });
       $$("[data-videos]", root).forEach((el) => {
-        const seen = new Set(), vids = [];
+        const seen = new Set(), vids = [], show = +el.dataset.videos || 99;
         flat.forEach((t) => { if (t.yt && !seen.has(t.yt)) { seen.add(t.yt); vids.push({ id: t.yt, title: t.title, sub: t.release.title }); } });
         (window.IG_EXTRA_VIDEOS || []).forEach((v) => !seen.has(v.id) && vids.push(v));
-        el.innerHTML = vids.slice(0, +el.dataset.videos || 99).map((v) => `<div class="vid"><div class="box"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><button data-yt="${v.id}" aria-label="Play video: ${esc(v.title)}"><span>${I.play}</span></button></div><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.sub)}</span></div></div>`).join("");
+        el.innerHTML = vids.map((v, i) => `<div class="vid"${i >= show ? " hidden" : ""}><div class="box"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><button data-yt="${v.id}" aria-label="Play video: ${esc(v.title)}"><span>${I.play}</span></button></div><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.sub)}</span></div></div>`).join("");
+        const more = el.parentElement.querySelector("[data-more-videos]");
+        if (more) { more.hidden = vids.length <= show; const s = more.querySelector("span"); if (s) s.textContent = `Show all ${vids.length} videos`; }
       });
-      $$("[data-count-tracks]", root).forEach((el) => (el.dataset.count = flat.length));
+      $$("[data-count-tracks]", root).forEach((el) => (el.textContent = flat.length));
       sync();
       if (window.IGpost) window.IGpost(root);
     });
+    $$("canvas.record-ring", root).forEach((c) => ring(c, null));
   };
   document.addEventListener("click", (e) => {
     const r = e.target.closest("[data-play-release]"); if (r) { e.preventDefault(); IG.playRelease(r.dataset.playRelease); return; }
     const a = e.target.closest("[data-play-all]"); if (a) { e.preventDefault(); cur >= 0 ? toggle() : IG.shuffleAll(); return; }
     const t = e.target.closest(".trk[data-preview]"); if (t && !e.target.closest("a")) IG.playPreview(t.dataset.preview);
-    const al = e.target.closest(".album[data-release]"); if (al && !e.target.closest("button")) IG.playRelease(al.dataset.release);
+    const al = e.target.closest(".cover[data-release]"); if (al && !e.target.closest("button, a")) IG.playRelease(al.dataset.release);
   });
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea, select, [contenteditable]")) return;
@@ -235,5 +251,5 @@
     if (e.code === "Space" && !e.target.closest("button, a")) { e.preventDefault(); toggle(); }
     if (e.key === "MediaTrackNext") next(true);
   });
-  document.addEventListener("DOMContentLoaded", () => { build(); restore(); if (!RM) requestAnimationFrame(draw); });
+  document.addEventListener("DOMContentLoaded", () => { build(); restore(); });
 })();

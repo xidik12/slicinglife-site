@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Games | Incognito Generation</title>
 <meta name="description" content="Final Stand: Heart of the Grove, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner, the games of Incognito Generation.">
-<meta name="theme-color" content="#06060b">
+<meta name="ig-layout" content="3">
+<meta name="theme-color" content="#0c0b15">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://incognitogeneration.com/games/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Incognito Generation">
@@ -13,181 +15,157 @@
 <meta property="og:description" content="Final Stand: Heart of the Grove, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner, the games of Incognito Generation.">
 <meta property="og:url" content="https://incognitogeneration.com/games/">
 <meta property="og:image" content="https://incognitogeneration.com/assets/studio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Incognito Generation: independent music and game studio">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://incognitogeneration.com/assets/studio/img/og.jpg">
 <link rel="icon" href="/assets/studio/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/studio/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/studio/fonts/BarlowCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/ig/fonts/BonaNova-700-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/ig/fonts/GolosText-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://is1-ssl.mzstatic.com">
 <link rel="stylesheet" href="/assets/ig/ig.css">
 <script src="/assets/ig/player.js" defer></script>
 <script src="/assets/ig/ig.js" defer></script>
 </head>
-<body>
+<body data-page="games">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><div class="bar glass">
+<header class="nav"><div class="wrap bar">
   <a class="brand" href="/" aria-label="Incognito Generation home"><img src="/assets/studio/img/emblem.png" alt="" width="30" height="30"><span>Incognito Generation</span></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
-  <ul id="nav-links"><li><a href="/games/">Games</a></li><li><a href="/arena/">Arena</a></li><li><a href="/music/">Music</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
-</div></div></header>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+  <ul id="nav-links"><li><a href="/music/">Music</a></li><li><a href="/games/">Games</a></li><li><a href="/arena/">Arena</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+</div></header>
 <main id="main">
 
-<section class="hero" style="min-height:70svh">
-  <div class="wrap">
-    <span class="kicker" data-reveal>The games</span>
-    <h1 class="h-xl" data-split>Seven worlds, <span class="holo-text">one studio.</span></h1>
-    <p class="lede" data-reveal style="--i:3;margin-top:24px">From one-thumb arcade games to five-player hero defense, a voice-battle game and a tactical MMORPG set in Kyiv. Here is everything we have out, in beta and in the workshop.</p>
-    <div class="btn-row" data-reveal style="--i:4;margin-top:30px"><a class="btn ghost sm" href="#final-stand">Final Stand</a><a class="btn ghost sm" href="#elemental-arena">Elemental Arena</a><a class="btn ghost sm" href="#slicing-life">Slicing Life</a><a class="btn ghost sm" href="#springbound">Springbound</a><a class="btn ghost sm" href="#krai">K.R.A.I</a><a class="btn ghost sm" href="#little-secrets">Little Secrets</a><a class="btn ghost sm" href="#pose-runner">Pose Runner</a></div>
+<section class="hero">
+  <div class="wrap split top">
+    <div>
+      <h1 data-load style="--d:0">Seven games, one studio.</h1>
+      <p class="lede" data-load style="--d:1">From one-thumb arcade games to five-player hero defense, a voice-battle game and a tactical MMORPG set in Kyiv. Here is everything that is out, in beta and in the workshop.</p>
+    </div>
+    <ol class="index-list" data-load style="--d:2;list-style:none"><li><a href="#final-stand" style="grid-template-columns:1fr auto"><span><b>Final Stand</b><span class="sub">Hero defense for one to five players.</span></span><span class="chip beta">In beta</span></a></li><li><a href="#elemental-arena" style="grid-template-columns:1fr auto"><span><b>Elemental Arena</b><span class="sub">Raise an elemental beast and battle by voice.</span></span><span class="chip live">Award winner</span></a></li><li><a href="#slicing-life" style="grid-template-columns:1fr auto"><span><b>Slicing Life</b><span class="sub">Cut the shape. Dodge the rest.</span></span><span class="chip live">Out now</span></a></li><li><a href="#springbound" style="grid-template-columns:1fr auto"><span><b>Springbound</b><span class="sub">Aim, launch, land, climb.</span></span><span class="chip live">Out now</span></a></li><li><a href="#krai" style="grid-template-columns:1fr auto"><span><b>K.R.A.I</b><span class="sub">Tactical MMORPG. Kyiv, 2126.</span></span><span class="chip dev">In development</span></a></li><li><a href="#little-secrets" style="grid-template-columns:1fr auto"><span><b>Little Secrets</b><span class="sub">A hidden-object mystery across 120 hand-built rooms.</span></span><span class="chip dev">In development</span></a></li><li><a href="#pose-runner" style="grid-template-columns:1fr auto"><span><b>Pose Runner</b><span class="sub">A TV runner you play with your whole body.</span></span><span class="chip dev">In development</span></a></li></ol>
   </div>
 </section>
 
-<section class="sec" id="final-stand" aria-labelledby="final-stand-h">
-  <div class="wrap row2 ">
-    <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="/assets/studio/img/games/final-stand/key-art.jpg" alt="Final Stand key art: heroes before the glowing ancient tree" loading="lazy"><span class="chip beta">In beta</span></div>
-        <div class="inset frame holo tall" data-depth=".5"><img src="/assets/studio/img/games/final-stand/hero-nyxara.jpg" alt="Nyxara, a hooded blade dancer" loading="lazy"></div><div class="inset tl frame holo tall" data-depth=".9" style="width:22%"><img src="/assets/studio/img/games/final-stand/hero-groth.jpg" alt="Groth, a minotaur warrior" loading="lazy"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:70px" data-reveal><div class="frame holo" style="aspect-ratio:9/16"><img src="/assets/studio/img/games/final-stand/hero-lunara.jpg" alt="Lunara, a moonlit archer" loading="lazy"></div><div class="frame holo" style="aspect-ratio:9/16"><img src="/assets/studio/img/games/final-stand/hero-dreadmaw.jpg" alt="Dreadmaw, an armored brute" loading="lazy"></div></div>
+<section class="bleed" id="final-stand" data-accent="final-stand" aria-labelledby="final-stand-h">
+  <picture><source type="image/webp" srcset="/assets/studio/img/games/final-stand/key-art-900.webp 900w, /assets/studio/img/games/final-stand/key-art-1600.webp 1600w" sizes="100vw"><img src="/assets/studio/img/games/final-stand/key-art.jpg" alt="Final Stand key art: heroes before the glowing ancient tree" width="1600" height="740" loading="lazy" decoding="async"></picture>
+  <div class="wrap"><div class="chapter-meta"><span class="chip beta">In beta</span></div><h2 id="final-stand-h">Final Stand: Heart of the Grove</h2><p class="tag" style="font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,1rem + .8vw,1.625rem);color:var(--accent);margin-top:10px">Hero defense for one to five players</p></div>
+</section>
+<section class="sec" data-accent="final-stand" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap split top">
+    <div class="chapter">
+      <div class="prose"><p>An ancient tree is the last thing standing between the grove and the dark. Pick a champion, master four skills, build your gear between waves and hold the line against bosses and commanders. Play solo, defend together with friends or face another team in versus.</p></div>
+      <div class="facts"><div><b>2-5</b><span>players in online co-op</span></div><div><b>5v5</b><span>team versus, same waves</span></div><div><b>4</b><span>solo difficulty tiers</span></div></div>
+      <p class="platforms"><strong>Platforms:</strong> iOS, Android, Windows and Mac. <strong>Status:</strong> in beta testing.</p>
+      <div class="btn-row"><a class="btn" href="/games/?wl=final-stand#waitlist">Join the beta</a><a class="btn ghost" href="/finalstand/">Support and privacy</a></div>
     </div>
-    <div data-reveal style="--i:1">
-      <img src="/assets/studio/img/games/final-stand/app-icon.png" alt="" width="64" height="64" style="border-radius:16px;margin-bottom:18px;box-shadow:0 10px 30px -10px #000">
-      <h2 class="h-md" id="final-stand-h" data-split>Final Stand: Heart of the Grove</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">Hero defense for one to five players</p>
-      <p style='margin-top:14px;color:var(--ink2)'>An ancient tree is the last thing standing between the grove and the dark. Pick a champion, master four skills, build your gear between waves and hold the line against bosses and commanders. Play solo, defend together with friends or face another team in versus.</p>
-      <div class="facts"><div class="fact"><b>2-5</b><span>players in online co-op</span></div><div class="fact"><b>5v5</b><span>team versus, same waves</span></div><div class="fact"><b>4</b><span>solo difficulty tiers</span></div></div>
-      <div style="color:var(--ink2);margin:6px 0 24px"><p class="platforms"><strong>Platforms:</strong> iOS, Android, Windows and Mac. <strong>Status:</strong> in beta testing.</p></div>
-      <div class="btn-row"><a class="btn" href="/games/?wl=final-stand#waitlist" rel="noopener">Join the beta</a><a class="btn ghost" href="/finalstand/" rel="noopener">Support and privacy</a></div>
+    <div><p class="label" style="margin-bottom:14px">Four of the champions</p><div class="champions"><figure><img class="r-3x4" style="border-radius:8px;width:100%;object-fit:cover" src="/assets/studio/img/games/final-stand/hero-nyxara.jpg" alt="Nyxara, a hooded blade dancer" width="480" height="640" loading="lazy" decoding="async"><figcaption><b>Nyxara</b><span>Hooded blade dancer</span></figcaption></figure><figure><img class="r-3x4" style="border-radius:8px;width:100%;object-fit:cover" src="/assets/studio/img/games/final-stand/hero-groth.jpg" alt="Groth, a minotaur warrior" width="480" height="640" loading="lazy" decoding="async"><figcaption><b>Groth</b><span>Minotaur warrior</span></figcaption></figure><figure><img class="r-3x4" style="border-radius:8px;width:100%;object-fit:cover" src="/assets/studio/img/games/final-stand/hero-lunara.jpg" alt="Lunara, a moonlit archer" width="480" height="640" loading="lazy" decoding="async"><figcaption><b>Lunara</b><span>Moonlit archer</span></figcaption></figure><figure><img class="r-3x4" style="border-radius:8px;width:100%;object-fit:cover" src="/assets/studio/img/games/final-stand/hero-dreadmaw.jpg" alt="Dreadmaw, an armored brute" width="480" height="640" loading="lazy" decoding="async"><figcaption><b>Dreadmaw</b><span>Armored brute</span></figcaption></figure></div></div>
+  </div>
+</section>
+
+<section class="sec" id="elemental-arena" data-accent="elemental-arena" aria-labelledby="elemental-arena-h">
+  <div class="wrap split  wide-left">
+    <div data-reveal="plate"><div class="browser "><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>arena.incognitogeneration.com</span></div><img src="/assets/ig/img/arena/landing-top-1440.webp" alt="The Elemental Arena home page: a creature that talks, feels and remembers" width="1440" height="900" loading="lazy" decoding="async"></div></div>
+    <div class="chapter" data-accent="elemental-arena">
+      <div class="chapter-meta"><span class="chip live">Award winner</span></div>
+      <h2 id="elemental-arena-h">Elemental Arena</h2>
+      <p class="tag">Elemental creatures that fight by your voice</p>
+      <div class="prose"><p>Create an elemental beast, then battle it by talking: say your plan, and an AI strategist and narrator call each round out loud. It runs on a palm-sized voice gadget with its own screen, mic and speaker, and in a web browser with no hardware at all.</p><p>Elemental Arena won the Robotics and Physical AI track at Agentic AI Build Week 2026 in Ho Chi Minh City.</p></div>
+      <div class="facts"><div><b>7</b><span>elements, from fire to poison</span></div><div><b>25</b><span>beast species</span></div><div><b>1st</b><span>Robotics and Physical AI track</span></div></div>
+      <p class="platforms"><strong>Platforms:</strong> voice puck and web browser. <strong>Status:</strong> private beta.</p>
+      <div class="btn-row"><a class="btn" href="/arena/">Explore Elemental Arena <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn ghost" href="/games/?wl=elemental-arena#waitlist">Request beta access</a></div>
     </div>
   </div>
 </section>
-<section class="sec" id="elemental-arena" aria-labelledby="elemental-arena-h">
-  <div class="wrap row2 rev">
-    <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="/assets/studio/img/games/elemental-arena/key-art-creatures.jpg" alt="Four elemental beasts on black" loading="lazy"><span class="chip live">Award winner</span></div>
-        <div class="inset frame holo " data-depth=".5"><img src="/assets/studio/img/games/elemental-arena/creature-fire-dragon.jpg" alt="A fire dragon" loading="lazy"></div><div class="inset tl frame holo " data-depth=".9" style="width:34%"><img src="/assets/studio/img/games/elemental-arena/creature-earth-golem.jpg" alt="An earth golem" loading="lazy"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:70px" data-reveal><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/studio/img/games/elemental-arena/creature-lightning-raven.jpg" alt="A lightning raven" loading="lazy"></div></div>
+<div class="band deep">
+<section class="sec" id="slicing-life" data-accent="slicing-life" aria-labelledby="slicing-life-h">
+  <div class="wrap split flip ">
+    <div data-reveal="plate"><div class="stage" data-accent="slicing-life"><div class="phones"><div class="phone "><img src="/assets/screens/1_title.jpg" alt="Title screen over a pixel-art night skyline" width="645" height="1398" loading="lazy" decoding="async"></div><div class="phone "><img src="/assets/screens/2_play.jpg" alt="A level in play" width="645" height="1398" loading="lazy" decoding="async"></div><div class="phone "><img src="/assets/screens/4_chars.jpg" alt="The runner roster" width="645" height="1398" loading="lazy" decoding="async"></div></div></div></div>
+    <div class="chapter" data-accent="slicing-life">
+      <div class="chapter-meta"><span class="chip live">Out now</span></div>
+      <h2 id="slicing-life-h">Slicing Life</h2>
+      <p class="tag">Cut the shape. Dodge the rest.</p>
+      <div class="prose"><p>Run the edge, dive across the middle and slice off everything you do not need. Time it wrong and the hazards you were dodging take the run instead. A daily challenge puts the whole world on the same level, and endless mode keeps climbing past level 100.</p></div>
+      <div class="facts"><div><b>100</b><span>hand-tuned levels in ten acts</span></div><div><b>16</b><span>runners with their own powers</span></div><div><b>10</b><span>kinds of hazard to dodge</span></div></div>
+      <p class="platforms"><strong>Platforms:</strong> iOS and Android. <strong>Price:</strong> free to download.</p>
+      <div class="btn-row"><div class="stores"><a class="store" href="https://apps.apple.com/app/id6805911559" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6 3.6 3.6 3.9-2.2c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M13.4 12 3.6 21.8c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#EA4335" d="M3.6 2.2c.4-.2.9-.2 1.2 0L17 8.4 13.4 12z"/></svg><span><small>Get it on</small>Google Play</span></a></div><a class="btn ghost sm" href="/slicing-life/">Game page</a></div>
     </div>
-    <div data-reveal style="--i:1">
-      
-      <h2 class="h-md" id="elemental-arena-h" data-split>Elemental Arena</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">Elemental creatures that fight by your voice</p>
-      <p style='margin-top:14px;color:var(--ink2)'>Create an elemental beast, then battle it by talking: say your plan, and an AI strategist and narrator call each round out loud. It runs on a palm-sized voice gadget with its own screen, mic and speaker, and in a web browser with no hardware at all.</p><p style='margin-top:14px;color:var(--ink2)'>Elemental Arena won the Robotics and Physical AI track at Agentic AI Build Week 2026 in Ho Chi Minh City.</p>
-      <div class="facts"><div class="fact"><b>7</b><span>elements, from fire to poison</span></div><div class="fact"><b>25</b><span>beast species</span></div><div class="fact"><b>1st</b><span>Robotics and Physical AI track</span></div></div>
-      <div style="color:var(--ink2);margin:6px 0 24px"><p class="platforms"><strong>Platforms:</strong> voice puck and web browser. <strong>Status:</strong> private beta.</p></div>
-      <div class="btn-row"><a class="btn" href="/arena/">Explore Elemental Arena <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn ghost" href="/games/?wl=elemental-arena#waitlist" rel="noopener">Request beta access</a></div>
+  </div>
+</section></div>
+
+<section class="sec" id="springbound" data-accent="springbound" aria-labelledby="springbound-h">
+  <div class="wrap split  ">
+    <div data-reveal="plate"><div class="stage" data-accent="springbound"><div class="phones"><div class="phone sb"><img src="/assets/studio/img/games/springbound/shot-01-launch.jpg" alt="Aiming a launch" width="414" height="900" loading="lazy" decoding="async"></div><div class="phone sb"><img src="/assets/studio/img/games/springbound/shot-02-journey.jpg" alt="Climbing the garden" width="414" height="900" loading="lazy" decoding="async"></div><div class="phone sb"><img src="/assets/studio/img/games/springbound/shot-03-collection.jpg" alt="Collection screen" width="414" height="900" loading="lazy" decoding="async"></div></div></div></div>
+    <div class="chapter" data-accent="springbound">
+      <div class="chapter-meta"><span class="chip live">Out now</span></div>
+      <h2 id="springbound-h">Springbound</h2>
+      <p class="tag">Leap through a luminous endless garden</p>
+      <div class="prose"><p>A one-thumb platformer about timing. Aim your spring, launch, land clean on the next platform and see how far up the garden you can climb before a miss sends you back to the start.</p></div>
+      <div style="height:20px"></div>
+      <p class="platforms"><strong>Platforms:</strong> iOS now, Android coming. <strong>Price:</strong> free to download.</p>
+      <div class="btn-row"><div class="stores"><a class="store" href="https://apps.apple.com/app/id6809342595" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a></div></div>
     </div>
   </div>
 </section>
-<section class="sec" id="slicing-life" aria-labelledby="slicing-life-h">
-  <div class="wrap row2 ">
-    <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="/assets/feature-1024x500.png" alt="Slicing Life key art" loading="lazy"><span class="chip live">Out now</span></div>
-        <div class="inset frame holo " data-depth=".5"><img src="/assets/screens/1_title.jpg" alt="Title screen over a pixel-art night skyline" loading="lazy"></div><div class="inset tl frame holo " data-depth=".9" style="width:34%"><img src="/assets/screens/2_play.jpg" alt="A level in play" loading="lazy"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:70px" data-reveal><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/screens/4_chars.jpg" alt="The runner roster" loading="lazy"></div><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/screens/6_ranks.jpg" alt="Leaderboard" loading="lazy"></div></div>
-    </div>
-    <div data-reveal style="--i:1">
-      <img src="/assets/icon-192.png" alt="" width="64" height="64" style="border-radius:16px;margin-bottom:18px;box-shadow:0 10px 30px -10px #000">
-      <h2 class="h-md" id="slicing-life-h" data-split>Slicing Life</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">Cut the shape. Dodge the rest.</p>
-      <p style='margin-top:14px;color:var(--ink2)'>Run the edge, dive across the middle and slice off everything you do not need. Time it wrong and the hazards you were dodging take the run instead. A daily challenge puts the whole world on the same level, and endless mode keeps climbing past level 100.</p>
-      <div class="facts"><div class="fact"><b>100</b><span>hand-tuned levels in ten acts</span></div><div class="fact"><b>16</b><span>runners with their own powers</span></div><div class="fact"><b>10</b><span>kinds of hazard to dodge</span></div></div>
-      <div style="color:var(--ink2);margin:6px 0 24px"><p class="platforms"><strong>Platforms:</strong> iOS and Android. <strong>Price:</strong> free.</p></div>
-      <div class="btn-row"><div class="stores"><a class="store" href="https://apps.apple.com/app/id6805911559" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6 3.6 3.6 3.9-2.2c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M13.4 12 3.6 21.8c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#EA4335" d="M3.6 2.2c.4-.2.9-.2 1.2 0L17 8.4 13.4 12z"/></svg><span><small>Get it on</small>Google Play</span></a></div><a class="btn ghost sm" href="/slicing-life/">Game page</a></div>
-    </div>
-  </div>
+
+<section class="bleed" id="krai" data-accent="krai" aria-labelledby="krai-h">
+  <picture><source type="image/webp" srcset="/assets/ig/img/krai/kyiv-central-square-900.webp 900w, /assets/ig/img/krai/kyiv-central-square-1600.webp 1600w" sizes="100vw"><img src="/assets/ig/img/krai/kyiv-central-square.webp" alt="Isometric art of Kyiv&#x27;s central square in 2126" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+  <div class="wrap"><div class="chapter-meta"><span class="chip dev">In development</span></div><h2 id="krai-h">K.R.A.I</h2><p class="tag" style="font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,1rem + .8vw,1.625rem);color:var(--accent);margin-top:10px">Tactical MMORPG. Kyiv, 2126.</p></div>
 </section>
-<section class="sec" id="springbound" aria-labelledby="springbound-h">
-  <div class="wrap row2 rev">
-    <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="/assets/studio/img/games/springbound/hero-feature-graphic.jpg" alt="Springbound logo art in a pixel-art garden" loading="lazy"><span class="chip live">Out now</span></div>
-        <div class="inset frame holo tall" data-depth=".5"><img src="/assets/studio/img/games/springbound/shot-01-launch.jpg" alt="Aiming a launch" loading="lazy"></div><div class="inset tl frame holo tall" data-depth=".9" style="width:22%"><img src="/assets/studio/img/games/springbound/shot-02-journey.jpg" alt="Climbing the garden" loading="lazy"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:70px" data-reveal><div class="frame holo" style="aspect-ratio:9/16"><img src="/assets/studio/img/games/springbound/shot-03-collection.jpg" alt="Collection screen" loading="lazy"></div><div class="frame holo" style="aspect-ratio:9/16"><img src="/assets/studio/img/games/springbound/shot-04-home.jpg" alt="Home screen" loading="lazy"></div></div>
-    </div>
-    <div data-reveal style="--i:1">
-      <img src="/assets/studio/img/games/springbound/icon.png" alt="" width="64" height="64" style="border-radius:16px;margin-bottom:18px;box-shadow:0 10px 30px -10px #000">
-      <h2 class="h-md" id="springbound-h" data-split>Springbound</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">Leap through a luminous endless garden</p>
-      <p style='margin-top:14px;color:var(--ink2)'>A one-thumb platformer about timing. Aim your spring, launch, land clean on the next platform and see how far up the garden you can climb before a miss sends you back to the start.</p>
-      
-      <div style="color:var(--ink2);margin:6px 0 24px"><p class="platforms"><strong>Platforms:</strong> iOS now, Android coming. <strong>Price:</strong> free.</p></div>
-      <div class="btn-row"><div class="stores"><a class="store" href="https://apps.apple.com/app/id6809342595" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a></div></div>
-    </div>
-  </div>
-</section>
-<section class="sec" id="krai" aria-labelledby="krai-h">
-  <div class="wrap row2 ">
-    <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="/assets/ig/img/krai/kyiv-central-square.webp" alt="Isometric art of Kyiv&#x27;s central square in 2126" loading="lazy"><span class="chip dev">In development</span></div>
-        <div class="inset frame holo " data-depth=".5"><img src="/assets/ig/img/krai/krai-motherland-key-art.webp" alt="K.R.A.I key art: a monumental figure with a tryzub shield" loading="lazy"></div><div class="inset tl frame holo " data-depth=".9" style="width:34%"><img src="/assets/ig/img/krai/combat-ui.webp" alt="Hex-grid tactical combat" loading="lazy"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:70px" data-reveal><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/ig/img/krai/mine-arena.webp" alt="A torch-lit mine arena" loading="lazy"></div><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/ig/img/krai/operative-and-mutants.webp" alt="An operative facing mutants" loading="lazy"></div><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/ig/img/krai/kyiv-university-district.webp" alt="Kyiv&#x27;s university district" loading="lazy"></div></div>
-    </div>
-    <div data-reveal style="--i:1">
-      
-      <h2 class="h-md" id="krai-h" data-split>K.R.A.I</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">Tactical MMORPG. Kyiv, 2126.</p>
-      <p style='margin-top:14px;color:var(--ink2)'>After an artificial-intelligence uprising, Kyiv survives behind its walls, rebuilt by its people. You are an operative: pack a kit, pick a route and a level of risk, fight mutants in short turn-based battles on a hex grid, and try to bring your loot home.</p><p style='margin-top:14px;color:var(--ink2)'>You plan your actions, then watch them play out, so you shoot where an enemy will be. Injuries to arms, legs and head change what you can do. Six professional factions share one economy of trade, crafting and conflict. Developed by Viacheslav Zhovtenko.</p>
-      <div class="facts"><div class="fact"><b>Hex</b><span>predictive turn-based combat</span></div><div class="fact"><b>6</b><span>professional factions</span></div><div class="fact"><b>20-40</b><span>minute expeditions</span></div></div>
-      <div style="color:var(--ink2);margin:6px 0 24px"><p class="platforms"><strong>Platform:</strong> PC browser first. <strong>Status:</strong> in development, playtest not open to the public.</p></div>
+<section class="sec" data-accent="krai" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap split top">
+    <div class="chapter">
+      <div class="prose"><p>After an artificial-intelligence uprising, Kyiv survives behind its walls, rebuilt by its people. You are an operative: pack a kit, pick a route and a level of risk, fight mutants in short turn-based battles on a hex grid, and try to bring your loot home.</p><p>You plan your actions, then watch them play out, so you shoot where an enemy will be. Injuries to arms, legs and head change what you can do. Six professional factions share one economy of trade, crafting and conflict. Developed by Viacheslav Zhovtenko.</p></div>
+      <div class="facts"><div><b>Hex</b><span>predictive turn-based combat</span></div><div><b>6</b><span>professional factions</span></div><div><b>20-40</b><span>minute expeditions</span></div></div>
+      <p class="platforms"><strong>Platform:</strong> PC browser first. <strong>Status:</strong> in development, playtest not open to the public.</p>
       <div class="btn-row"><a class="btn" href="/games/?wl=krai#waitlist">Join the waitlist</a></div>
     </div>
+    <div><div class="browser "><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>K.R.A.I prototype</span></div><picture><source type="image/webp" srcset="/assets/ig/img/krai/combat-ui-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 640px"><img src="/assets/ig/img/krai/combat-ui.webp" alt="Hex-grid tactical combat in the K.R.A.I prototype" width="1920" height="812" loading="lazy" decoding="async"></picture></div><div class="shots" style="--n:3"><figure class="plate grade r-16x9"><img src="/assets/ig/img/krai/mine-arena-1280.webp" alt="A torch-lit mine arena" width="1280" height="720" loading="lazy" decoding="async"></figure><figure class="plate grade r-16x9"><img src="/assets/ig/img/krai/operative-and-mutants.webp" alt="An operative facing mutants" width="1774" height="887" loading="lazy" decoding="async"></figure><figure class="plate grade r-16x9"><img src="/assets/ig/img/krai/kyiv-university-district-1280.webp" alt="Kyiv&#x27;s university district" width="1280" height="720" loading="lazy" decoding="async"></figure></div></div>
   </div>
 </section>
-<section class="sec" id="little-secrets" aria-labelledby="little-secrets-h">
-  <div class="wrap row2 rev">
+<div class="band raised">
+<section class="sec" id="little-secrets" data-accent="little-secrets" aria-labelledby="little-secrets-h">
+  <div class="wrap split flip ">
+    <div data-reveal="plate"><figure class="plate grade r-3x2"><picture><source type="image/webp" srcset="/assets/studio/img/games/little-secrets/hero-library-900.webp 900w, /assets/studio/img/games/little-secrets/hero-library-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px"><img src="/assets/studio/img/games/little-secrets/hero-library.jpg" alt="A double-height library room in Little Secrets" width="1600" height="1066" loading="lazy" decoding="async"></picture></figure><div class="shots" style="--n:3"><figure class="plate r-3x2"><picture><source type="image/webp" srcset="/assets/studio/img/games/little-secrets/shot-playing-900.webp 900w" sizes="(max-width: 640px) 46vw, 200px"><img src="/assets/studio/img/games/little-secrets/shot-playing.jpg" alt="Searching the Grand Reading Gallery" width="900" height="562" loading="lazy" decoding="async"></picture></figure><figure class="plate r-3x2"><picture><source type="image/webp" srcset="/assets/studio/img/games/little-secrets/shot-conservatory-900.webp 900w" sizes="(max-width: 640px) 46vw, 200px"><img src="/assets/studio/img/games/little-secrets/shot-conservatory.jpg" alt="The iron conservatory" width="900" height="600" loading="lazy" decoding="async"></picture></figure><figure class="plate r-3x2"><picture><source type="image/webp" srcset="/assets/studio/img/games/little-secrets/shot-theatre-900.webp 900w" sizes="(max-width: 640px) 46vw, 200px"><img src="/assets/studio/img/games/little-secrets/shot-theatre.jpg" alt="The theatre balcony" width="900" height="600" loading="lazy" decoding="async"></picture></figure></div></div>
+    <div class="chapter" data-accent="little-secrets">
+      <div class="chapter-meta"><span class="chip dev">In development</span></div>
+      <h2 id="little-secrets-h">Little Secrets</h2>
+      <p class="tag">A hidden-object mystery</p>
+      <div class="prose"><p>Stand in one room at a time, turn, zoom and search. Every room hides its own checklist of evidence among the clutter of someone's life, from a double-height library and an iron conservatory to an observatory dome, a theatre balcony and a train carriage.</p></div>
+      <div class="facts"><div><b>120</b><span>rooms in twelve collections</span></div><div><b>720</b><span>hidden finds to uncover</span></div><div><b>80</b><span>kinds of object to spot</span></div></div>
+      <p class="platforms"><strong>Platforms:</strong> iOS, Android and Mac. <strong>Status:</strong> in development.</p>
+      <div class="btn-row"><a class="btn" href="/games/?wl=little-secrets#waitlist">Get notified</a></div>
+    </div>
+  </div>
+</section></div>
+
+<section class="sec" id="pose-runner" data-accent="pose-runner" aria-labelledby="pose-runner-h">
+  <div class="wrap split  ">
+    <div data-reveal="plate"><div class="tv"><picture><source type="image/webp" srcset="/assets/studio/img/games/pose-runner/gameplay-neon-tokyo-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 560px"><img src="/assets/studio/img/games/pose-runner/gameplay-neon-tokyo.jpg" alt="In-game: Neon Tokyo, cherry blossoms and lane blockers" width="1200" height="750" loading="lazy" decoding="async"></picture></div><div class="shots" style="--n:3"><figure class="plate r-16x10"><picture><source type="image/webp" srcset="/assets/studio/img/games/pose-runner/gameplay-phnom-penh-streets-1200.webp 1200w" sizes="(max-width: 640px) 46vw, 200px"><img src="/assets/studio/img/games/pose-runner/gameplay-phnom-penh-streets.jpg" alt="In-game: Phnom Penh Streets, dodging a fire obstacle" width="1200" height="750" loading="lazy" decoding="async"></picture></figure><figure class="plate r-16x10"><picture><source type="image/webp" srcset="/assets/studio/img/games/pose-runner/gameplay-jungle-ruins-1200.webp 1200w" sizes="(max-width: 640px) 46vw, 200px"><img src="/assets/studio/img/games/pose-runner/gameplay-jungle-ruins.jpg" alt="In-game: Jungle Ruins, temple statues and a monkey" width="1200" height="750" loading="lazy" decoding="async"></picture></figure><figure class="plate r-16x10"><picture><source type="image/webp" srcset="/assets/studio/img/games/pose-runner/gameplay-arctic-sprint-1200.webp 1200w" sizes="(max-width: 640px) 46vw, 200px"><img src="/assets/studio/img/games/pose-runner/gameplay-arctic-sprint.jpg" alt="In-game: Arctic Sprint, snowy cabins and pines" width="1200" height="750" loading="lazy" decoding="async"></picture></figure></div></div>
+    <div class="chapter" data-accent="pose-runner">
+      <div class="chapter-meta"><span class="chip dev">In development</span></div>
+      <h2 id="pose-runner-h">Pose Runner</h2>
+      <p class="tag">Your body is the controller</p>
+      <div class="prose"><p>A family runner on the big screen, controlled by a phone camera. Run on the spot, jump, duck, punch and lean to dodge obstacles together. Body tracking happens on the phone, so video never leaves it. Scan a code and up to four players are in.</p></div>
+      <div class="facts"><div><b>4</b><span>players at once</span></div><div><b>5</b><span>moves read from your body</span></div><div><b>3</b><span>modes: solo, co-op, versus</span></div></div>
+      <p class="platforms"><strong>Platforms:</strong> TV or laptop browser with a phone as the controller, Android TV. <strong>Status:</strong> in development.</p>
+      <div class="btn-row"><a class="btn" href="/games/?wl=pose-runner#waitlist">Get notified</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band deep" id="waitlist" aria-labelledby="wl-h">
+  <div class="wrap split top">
     <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="/assets/studio/img/games/little-secrets/hero-library.jpg" alt="A double-height library room in Little Secrets" loading="lazy"><span class="chip dev">In development</span></div>
-        <div class="inset frame holo " data-depth=".5"><img src="/assets/studio/img/games/little-secrets/shot-playing.jpg" alt="Searching the Grand Reading Gallery" loading="lazy"></div><div class="inset tl frame holo " data-depth=".9" style="width:34%"><img src="/assets/studio/img/games/little-secrets/shot-conservatory.jpg" alt="The iron conservatory" loading="lazy"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:70px" data-reveal><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/studio/img/games/little-secrets/shot-theatre.jpg" alt="The theatre balcony" loading="lazy"></div></div>
+      <h2 id="wl-h">Be first to play.</h2>
+      <p class="lede" style="margin:18px 0 32px">Pick the games you want and we will email you when there is a beta, a playtest or a launch. Games that are already out are in the stores.</p>
+      <ul class="index-list">
+        <li><div class="row"><img class="ic" src="/assets/icon-192.png" alt="" width="64" height="64" loading="lazy"><div><b>Slicing Life</b><span class="sub">Out now on iOS and Android</span><div style="margin-top:12px"><div class="stores"><a class="store" href="https://apps.apple.com/app/id6805911559" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6 3.6 3.6 3.9-2.2c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M13.4 12 3.6 21.8c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#EA4335" d="M3.6 2.2c.4-.2.9-.2 1.2 0L17 8.4 13.4 12z"/></svg><span><small>Get it on</small>Google Play</span></a></div></div></div><span></span></div></li>
+        <li><div class="row"><img class="ic" src="/assets/studio/img/games/springbound/icon.png" alt="" width="64" height="64" loading="lazy"><div><b>Springbound</b><span class="sub">Out now on iOS, Android coming</span><div style="margin-top:12px"><div class="stores"><a class="store" href="https://apps.apple.com/app/id6809342595" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a></div></div></div><span></span></div></li>
+      </ul>
     </div>
-    <div data-reveal style="--i:1">
-      <img src="/assets/studio/img/games/little-secrets/icon.png" alt="" width="64" height="64" style="border-radius:16px;margin-bottom:18px;box-shadow:0 10px 30px -10px #000">
-      <h2 class="h-md" id="little-secrets-h" data-split>Little Secrets</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">A hidden-object mystery</p>
-      <p style='margin-top:14px;color:var(--ink2)'>Stand in one room at a time, turn, zoom and search. Every room hides its own checklist of evidence among the clutter of someone's life, from a double-height library and an iron conservatory to an observatory dome, a theatre balcony and a train carriage.</p>
-      <div class="facts"><div class="fact"><b>120</b><span>rooms in twelve collections</span></div><div class="fact"><b>720</b><span>hidden finds to uncover</span></div><div class="fact"><b>80</b><span>kinds of object to spot</span></div></div>
-      <div style="color:var(--ink2);margin:6px 0 24px"><p class="platforms"><strong>Platforms:</strong> iOS, Android and Mac. <strong>Status:</strong> in development.</p></div>
-      <div class="btn-row"><a class="btn" href="/games/?wl=little-secrets#waitlist" rel="noopener">Get notified</a></div>
-    </div>
-  </div>
-</section>
-<section class="sec" id="pose-runner" aria-labelledby="pose-runner-h">
-  <div class="wrap row2 ">
-    <div>
-      <div class="pip" data-reveal="zoom">
-        <div class="main frame holo" data-tilt="5"><img src="/assets/studio/img/games/pose-runner/key-art-concept-finish-line.jpg" alt="Concept art: a cartoon finish line with a dragon mascot" loading="lazy"><span class="chip dev">In development</span></div>
-        <div class="inset frame holo " data-depth=".5"><img src="/assets/studio/img/games/pose-runner/concept-jungle.jpg" alt="Concept art: jungle course" loading="lazy"></div><div class="inset tl frame holo " data-depth=".9" style="width:34%"><img src="/assets/studio/img/games/pose-runner/concept-neon-city.jpg" alt="Concept art: neon city course" loading="lazy"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:70px" data-reveal><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/studio/img/games/pose-runner/gameplay-phnom-penh-streets.jpg" alt="In-game: Phnom Penh Streets, dodging a fire obstacle" loading="lazy"></div><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/studio/img/games/pose-runner/gameplay-jungle-ruins.jpg" alt="In-game: Jungle Ruins, temple statues and a monkey" loading="lazy"></div><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/studio/img/games/pose-runner/gameplay-neon-tokyo.jpg" alt="In-game: Neon Tokyo, cherry blossoms and lane blockers" loading="lazy"></div><div class="frame holo" style="aspect-ratio:16/10"><img src="/assets/studio/img/games/pose-runner/gameplay-arctic-sprint.jpg" alt="In-game: Arctic Sprint, snowy cabins and pines" loading="lazy"></div></div>
-    </div>
-    <div data-reveal style="--i:1">
-      
-      <h2 class="h-md" id="pose-runner-h" data-split>Pose Runner</h2>
-      <p class="holo-text" style="font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">Your body is the controller</p>
-      <p style='margin-top:14px;color:var(--ink2)'>A family runner on the big screen, controlled by a phone camera. Run on the spot, jump, duck, punch and lean to dodge obstacles together. Body tracking happens on the phone, so video never leaves it. Scan a code and up to four players are in.</p>
-      <div class="facts"><div class="fact"><b>4</b><span>players at once</span></div><div class="fact"><b>5</b><span>moves read from your body</span></div><div class="fact"><b>3</b><span>modes: solo, co-op, versus</span></div></div>
-      <div style="color:var(--ink2);margin:6px 0 24px"><p class="platforms"><strong>Platforms:</strong> TV or laptop browser with a phone as the controller, Android TV. <strong>Status:</strong> in development.</p></div>
-      <div class="btn-row"><a class="btn" href="/games/?wl=pose-runner#waitlist" rel="noopener">Get notified</a></div>
-    </div>
-  </div>
-</section>
-<section class="sec" id="waitlist"><div class="wrap row2" style="align-items:start">
-  <div><div class="sec-head"><span class="kicker" data-reveal>Waitlist</span><h2 class="h-lg" data-split>Be first <span class=holo-text>to play.</span></h2><p class=lede data-reveal style=--i:2>Pick the games you want and we'll email you when there's a beta, a playtest or a launch. For games that are already out, grab them from the stores below.</p></div>
-    <div class="glass" style="padding:24px;display:grid;gap:18px" data-reveal>
-      <div><b style="font-family:var(--display);font-size:24px;text-transform:uppercase">Slicing Life</b><p class="muted" style="font-size:14px;margin-bottom:10px">Out now on iOS and Android</p><div class="stores"><a class="store" href="https://apps.apple.com/app/id6805911559" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6 3.6 3.6 3.9-2.2c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M13.4 12 3.6 21.8c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#EA4335" d="M3.6 2.2c.4-.2.9-.2 1.2 0L17 8.4 13.4 12z"/></svg><span><small>Get it on</small>Google Play</span></a></div></div>
-      <div><b style="font-family:var(--display);font-size:24px;text-transform:uppercase">Springbound</b><p class="muted" style="font-size:14px;margin-bottom:10px">Out now on iOS, Android coming</p><div class="stores"><a class="store" href="https://apps.apple.com/app/id6809342595" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg><span><small>Download on the</small>App Store</span></a></div></div>
-    </div></div>
-  <form class="form glass edge" data-waitlist data-to="info@incognitogeneration.com" novalidate data-reveal>
-  <div class="field games-field"><label>Which games?</label><div class="picks"><label class="pick"><input type="checkbox" name="games" value="final-stand" data-title="Final Stand"><span><img src="/assets/studio/img/games/final-stand/app-icon.png" alt="" loading="lazy"><b>Final Stand<small>Beta access</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="elemental-arena" data-title="Elemental Arena"><span><img src="/assets/ig/img/arena/beasts-gifs/beast1_idle.gif" alt="" loading="lazy"><b>Elemental Arena<small>Voice puck launch</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="little-secrets" data-title="Little Secrets"><span><img src="/assets/studio/img/games/little-secrets/icon.png" alt="" loading="lazy"><b>Little Secrets<small>Launch news</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="pose-runner" data-title="Pose Runner"><span><img src="/assets/studio/img/games/pose-runner/concept-neon-city.jpg" alt="" loading="lazy"><b>Pose Runner<small>Launch news</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="krai" data-title="K.R.A.I"><span><img src="/assets/ig/img/krai/krai-motherland-key-art.webp" alt="" loading="lazy"><b>K.R.A.I<small>Playtest invite</small></b></span></label></div><span class="err">Pick at least one game.</span></div>
+    <form class="form panel" data-waitlist data-to="info@incognitogeneration.com" novalidate>
+  <div class="field games-field"><span class="legend">Which games?</span><div class="picks"><label class="pick"><input type="checkbox" name="games" value="final-stand" data-title="Final Stand"><span><img src="/assets/studio/img/games/final-stand/app-icon.png" alt="" width="44" height="44" loading="lazy"><b>Final Stand<small>Beta access</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="elemental-arena" data-title="Elemental Arena"><span><img src="/assets/ig/img/arena/companion-emotions/47-happy.webp" alt="" width="44" height="44" loading="lazy"><b>Elemental Arena<small>Voice puck launch</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="little-secrets" data-title="Little Secrets"><span><img src="/assets/studio/img/games/little-secrets/icon.png" alt="" width="44" height="44" loading="lazy"><b>Little Secrets<small>Launch news</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="pose-runner" data-title="Pose Runner"><span><img src="/assets/studio/img/games/pose-runner/gameplay-neon-tokyo-1200.webp" alt="" width="44" height="44" loading="lazy"><b>Pose Runner<small>Launch news</small></b></span></label><label class="pick"><input type="checkbox" name="games" value="krai" data-title="K.R.A.I"><span><img src="/assets/ig/img/krai/krai-motherland-key-art.webp" alt="" width="44" height="44" loading="lazy"><b>K.R.A.I<small>Playtest invite</small></b></span></label></div><span class="err">Pick at least one game.</span></div>
   <div class="two">
     <div class="field"><label for="wl-email">Email</label><input id="wl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><span class="err">We need a valid email address.</span></div>
     <div class="field"><label for="wl-name">Name <span class="muted">(optional)</span></label><input id="wl-name" name="name" autocomplete="name"></div>
@@ -195,30 +173,29 @@
   <div class="field"><label for="wl-platform">Where do you play?</label><select id="wl-platform" name="platform"><option>Any</option><option>iPhone or iPad</option><option>Android</option><option>Windows PC</option><option>Mac</option><option>Browser</option></select></div>
   <input class="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="btn-row"><button class="btn" type="submit">Join the waitlist</button></div>
-  <p class="muted" style="font-size:13px">We only email you about the games you pick. Unsubscribe any time by replying.</p>
+  <p class="muted" style="font-size:var(--fs-label)">We only email you about the games you pick. Unsubscribe any time by replying.</p>
   <div class="form-status" role="status" tabindex="-1"></div>
 </form>
-</div></section>
-<section class="sec" id="little-wanderers" style="padding-top:0">
-  <div class="wrap"><div class="glass edge" style="padding:40px" data-reveal>
-    <span class="kicker">Where it started</span>
-    <h2 class="h-md" style="margin:14px 0">Little Wanderers Flights</h2>
-    <p class="lede">Our first game, released on the App Store and Google Play, with a single of the same name.</p>
-    <div class="btn-row" style="margin-top:24px"><a class="btn" href="https://www.youtube.com/watch?v=cWHMvQbmDWI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg> Watch the trailer</a><a class="btn ghost" href="/music/">Hear the theme</a></div>
-  </div></div>
+  </div>
+</section>
+
+<section class="sec tight" id="little-wanderers" aria-labelledby="lw-h">
+  <div class="wrap split">
+    <div><p class="label">Where the games started</p><h2 id="lw-h" style="margin-top:10px">Little Wanderers Flights</h2></div>
+    <div><p class="lede" style="margin-bottom:24px">Our first game, released on the App Store and Google Play, with a single of the same name.</p>
+      <div class="btn-row"><a class="btn" href="https://www.youtube.com/watch?v=cWHMvQbmDWI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg> Watch the trailer</a><a class="btn ghost" href="/music/">Hear the theme</a></div></div>
+  </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="word" aria-hidden="true">Incognito Generation</div>
+    <a class="mark" href="/" aria-label="Incognito Generation home"><img src="/assets/studio/img/emblem.png" alt="" width="104" height="104" loading="lazy"><span class="word">Incognito Generation</span></a>
+    <p class="tagline">An independent music and game studio from Phnom Penh. Music since 2021, games ever since. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
     <div class="cols">
-      <div><a class="brand" href="/"><img src="/assets/studio/img/emblem.png" alt="" width="30" height="30"><span>Incognito Generation</span></a>
-        <p class="muted" style="margin-top:14px;max-width:34ch">An independent game and music studio, founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
-        <p style="margin-top:10px"><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></p>
-        <div class="socials"><a href="https://www.youtube.com/@incognitogeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a href="https://music.apple.com/us/artist/incognito-generation/1588064683" target="_blank" rel="noopener" aria-label="Incognito Generation on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg></a><a href="https://x.com/incoggeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div></div>
-      <div><h4>Games</h4><ul><li><a href="/games/#final-stand">Final Stand</a></li><li><a href="/arena/">Elemental Arena</a></li><li><a href="/games/#slicing-life">Slicing Life</a></li><li><a href="/games/#springbound">Springbound</a></li><li><a href="/games/#little-secrets">Little Secrets</a></li><li><a href="/games/#pose-runner">Pose Runner</a></li><li><a href="/games/#krai">K.R.A.I</a></li></ul></div>
+      <div><h4>Write to us</h4><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul><div class="socials"><a href="https://www.youtube.com/@incognitogeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a href="https://music.apple.com/us/artist/incognito-generation/1588064683" target="_blank" rel="noopener" aria-label="Incognito Generation on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.7 0-1.9-.83-3.1-.8-1.6.02-3 .93-3.8 2.36-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.05 1.6-.75 3-.75s1.8.75 3 .73c1.3-.02 2.1-1.14 2.8-2.27.9-1.3 1.3-2.6 1.3-2.65-.03-.01-2.5-.95-2.5-3.77zM14.2 5.9c.64-.78 1.07-1.85.95-2.9-.92.04-2.03.6-2.7 1.38-.6.68-1.12 1.77-.98 2.82 1.03.08 2.08-.52 2.73-1.3z"/></svg></a><a href="https://x.com/incoggeneration" target="_blank" rel="noopener" aria-label="Incognito Generation on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div></div>
       <div><h4>Music</h4><ul><li><a href="/music/">Albums and singles</a></li><li><a href="/music/#videos">Music videos</a></li><li><a href="https://music.apple.com/us/artist/incognito-generation/1588064683" target="_blank" rel="noopener">Apple Music</a></li><li><a href="https://www.youtube.com/@incognitogeneration" target="_blank" rel="noopener">YouTube</a></li></ul></div>
-      <div><h4>Studio</h4><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/contact/">Contact</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/">Final Stand support</a></li></ul></div>
+      <div><h4>Games</h4><ul><li><a href="/finalstand/">Final Stand</a></li><li><a href="/arena/">Elemental Arena</a></li><li><a href="/slicing-life/">Slicing Life</a></li><li><a href="/games/#springbound">Springbound</a></li><li><a href="/games/#krai">K.R.A.I</a></li><li><a href="/games/#little-secrets">Little Secrets</a></li><li><a href="/games/#pose-runner">Pose Runner</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/support.html">Final Stand support</a></li><li><a href="/slicing-life/#help">Slicing Life support</a></li></ul></div>
     </div>
     <p class="legal">&copy; 2026 Incognito Generation. All games, music and artwork are the property of Incognito Generation and their respective creators.</p>
   </div>
