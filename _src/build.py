@@ -176,7 +176,8 @@ def browser(src, alt, url, webp=None, w=1440, h=900, cls="", lazy=True):
 
 # ------------------------------------------------------------------ home
 def page_home():
-    worlds = [("final-stand", "/assets/studio/img/games/final-stand/key-art.jpg", [("/assets/studio/img/games/final-stand/key-art-900.webp", 900), ("/assets/studio/img/games/final-stand/key-art-1600.webp", 1600)], "Final Stand: Heart of the Grove", "50% 50%"),
+    worlds = [("studio", "/assets/ig/img/hero/studio-key.jpg", [("/assets/ig/img/hero/studio-key-600.webp", 600), ("/assets/ig/img/hero/studio-key.webp", 1200)], "Music and games, made in house", "60% 50%"),
+              ("final-stand", "/assets/studio/img/games/final-stand/key-art.jpg", [("/assets/studio/img/games/final-stand/key-art-900.webp", 900), ("/assets/studio/img/games/final-stand/key-art-1600.webp", 1600)], "Final Stand: Heart of the Grove", "50% 50%"),
               ("krai", "/assets/ig/img/krai/kyiv-central-square-900.webp", None, "K.R.A.I: Kyiv, 2126", "60% 50%"),
               ("little-secrets", "/assets/studio/img/games/little-secrets/hero-library.jpg", [("/assets/studio/img/games/little-secrets/hero-library-900.webp", 900)], "Little Secrets: a hidden-object mystery", "50% 60%"),
               ("pose-runner", "/assets/studio/img/games/pose-runner/gameplay-neon-tokyo.jpg", [("/assets/studio/img/games/pose-runner/gameplay-neon-tokyo-1200.webp", 1200)], "Pose Runner: Neon Tokyo", "50% 50%")]
