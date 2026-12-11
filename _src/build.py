@@ -14,6 +14,21 @@ G.H = sys.modules[__name__]  # games.py media blocks call back into the helpers 
 esc = html.escape
 DOMAIN = "https://incognitogeneration.com"
 EMBLEM = "/assets/studio/img/emblem.png"
+# One policy for every page. Inline style attributes stay allowed (layout uses them); scripts are files only.
+# JSON-LD blocks are data, not script, so they need no script-src entry.
+CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https://*.mzstatic.com https://i.ytimg.com",
+    "font-src 'self'",
+    "media-src 'self' https://audio-ssl.itunes.apple.com",
+    "connect-src 'self' https://formsubmit.co",
+    "frame-src https://www.youtube-nocookie.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' https://formsubmit.co",
+])
 
 # ------------------------------------------------------------------ people + links
 XIDIK = {"linkedin": "https://www.linkedin.com/in/xidik", "instagram": "", "facebook": "", "x": ""}
@@ -85,6 +100,8 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
