@@ -143,10 +143,10 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
     <a class="mark" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM}" alt="" width="104" height="104" loading="lazy"><span class="word">Incognito Generation</span></a>
     <p class="tagline">An independent music and game studio from Phnom Penh. Music since 2021, games ever since. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
     <div class="cols">
-      <div><h4>Write to us</h4><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul>{socials(STUDIO, "Incognito Generation")}</div>
-      <div><h4>Music</h4><ul><li><a href="/music/">Albums and singles</a></li><li><a href="/music/#videos">Music videos</a></li><li><a href="{STUDIO['apple']}" target="_blank" rel="noopener">Apple Music</a></li><li><a href="{STUDIO['youtube']}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
-      <div><h4>Games</h4><ul>{foot_games}</ul></div>
-      <div><h4>Studio</h4><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/support.html">Final Stand support</a></li><li><a href="/slicing-life/#help">Slicing Life support</a></li></ul></div>
+      <div><h2 class="fh">Write to us</h2><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul>{socials(STUDIO, "Incognito Generation")}</div>
+      <div><h2 class="fh">Music</h2><ul><li><a href="/music/">Albums and singles</a></li><li><a href="/music/#videos">Music videos</a></li><li><a href="{STUDIO['apple']}" target="_blank" rel="noopener">Apple Music</a></li><li><a href="{STUDIO['youtube']}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+      <div><h2 class="fh">Games</h2><ul>{foot_games}</ul></div>
+      <div><h2 class="fh">Studio</h2><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/support.html">Final Stand support</a></li><li><a href="/slicing-life/#help">Slicing Life support</a></li></ul></div>
     </div>
     <p class="legal">&copy; 2026 Incognito Generation. All games, music and artwork are the property of Incognito Generation and their respective creators.</p>
   </div>

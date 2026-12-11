@@ -139,7 +139,11 @@
       const topic = new URLSearchParams(location.search).get("topic");
       if (topic && [...form.topic.options].some((o) => o.value === topic)) form.topic.value = topic;
       const check = (el) => { const ok = el.checkValidity() && el.value.trim() !== ""; el.closest(".field").classList.toggle("invalid", !ok); el.setAttribute("aria-invalid", !ok); return ok; };
-      $$("[required]", form).forEach((el) => el.addEventListener("blur", () => el.value && check(el)));
+      // errors clear while typing, so the layout is settled before the Send click (a blur-time shift used to swallow that click)
+      $$("[required]", form).forEach((el) => {
+        el.addEventListener("input", () => el.closest(".field").classList.contains("invalid") && check(el));
+        el.addEventListener("blur", () => el.value && !el.closest(".field").classList.contains("invalid") && !el.checkValidity() && check(el));
+      });
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const bad = $$("[required]", form).filter((el) => !check(el));

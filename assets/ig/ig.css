@@ -125,7 +125,7 @@ p { text-wrap: pretty; }
 .store:hover { border-color: var(--ink-2); }
 .store svg { width: 24px; height: 24px; }
 .store span { display: grid; line-height: 1.1; font-size: 1.0625rem; font-weight: 600; }
-.store small { font-size: .6875rem; font-weight: 400; opacity: .8; }
+.store small { font-size: .75rem; font-weight: 400; opacity: .8; }
 
 /* ================================================================ nav */
 .nav { position: fixed; inset: 0 0 auto; z-index: var(--z-nav); height: var(--nav-h); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
@@ -550,7 +550,7 @@ canvas.viz { width: 96px; height: 32px; }
 .foot .mark .word { font-family: var(--display); font-weight: 700; font-size: clamp(2.25rem, 1rem + 5.2vw, 5.75rem); line-height: .95; letter-spacing: -.015em; color: var(--ink); }
 .foot .tagline { margin-top: 18px; color: var(--ink-2); max-width: 48ch; }
 .foot .cols { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 32px; margin-top: clamp(40px, 5vw, 64px); padding-top: 32px; border-top: 1px solid var(--line-soft); }
-.foot h4 { margin-bottom: 12px; }
+.foot .fh { font-family: var(--text); font-size: var(--fs-small); font-weight: 600; line-height: 1.4; letter-spacing: .01em; color: var(--muted); margin-bottom: 12px; text-wrap: initial; }
 .foot ul { list-style: none; display: grid; gap: 8px; }
 .foot a { color: var(--ink-2); font-size: var(--fs-small); transition: color .2s; }
 .foot a:hover { color: var(--ink); }

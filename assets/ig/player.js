@@ -55,7 +55,7 @@
     dock.className = "dock"; dock.setAttribute("role", "region"); dock.setAttribute("aria-label", "Music player");
     dock.innerHTML = `
       <button class="disc" aria-label="Open now playing"><img alt=""></button>
-      <div class="meta"><div class="t"></div><div class="prog" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b></div></div>
+      <div class="meta"><div class="t"></div><div class="prog" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-valuetext="0:00 of 0:30" tabindex="0"><i></i><b></b></div></div>
       <div class="ctl">
         <canvas class="viz" width="240" height="80" aria-hidden="true"></canvas>
         <button class="ib hide-sm" data-a="prev" aria-label="Previous">${I.prev}</button>
@@ -65,15 +65,15 @@
       </div>`;
     document.body.append(dock);
     np = document.createElement("div");
-    np.className = "np"; np.setAttribute("role", "dialog"); np.setAttribute("aria-modal", "true"); np.setAttribute("aria-label", "Now playing");
+    np.className = "np"; np.setAttribute("role", "dialog"); np.setAttribute("aria-modal", "true"); np.setAttribute("aria-labelledby", "np-title");
     np.innerHTML = `
       <div class="backdrop"></div>
       <button class="ib close" data-a="close" aria-label="Close">${I.close}</button>
       <div class="record"><canvas class="record-ring" width="720" height="720" aria-hidden="true"></canvas><div class="record-disc"><div class="record-label"><img class="art" alt=""></div></div></div>
       <div class="info">
         <span class="label">Now playing</span>
-        <h2 class="np-t"></h2><p class="sub np-s"></p>
-        <div class="prog" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b></div>
+        <h2 class="np-t" id="np-title">Nothing playing yet</h2><p class="sub np-s">Press play on any album or track.</p>
+        <div class="prog" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-valuetext="0:00 of 0:30" tabindex="0"><i></i><b></b></div>
         <div class="time"><span class="np-c">0:00</span><span class="np-d">0:30</span></div>
         <div class="bigctl">
           <button class="ib" data-a="shuffle" aria-label="Shuffle" aria-pressed="false">${I.shuffle}</button>
@@ -102,7 +102,15 @@
     bar.addEventListener("pointerdown", (e) => { drag = true; bar.setPointerCapture(e.pointerId); seek(e.clientX); });
     bar.addEventListener("pointermove", (e) => drag && seek(e.clientX));
     bar.addEventListener("pointerup", () => (drag = false));
-    bar.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") audio.currentTime += 5; if (e.key === "ArrowLeft") audio.currentTime -= 5; });
+    bar.addEventListener("keydown", (e) => {
+      if (!audio.duration) return;
+      const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 10, PageDown: -10 }[e.key];
+      if (k) audio.currentTime = Math.min(Math.max(audio.currentTime + k, 0), audio.duration);
+      else if (e.key === "Home") audio.currentTime = 0;
+      else if (e.key === "End") audio.currentTime = Math.max(audio.duration - 1, 0);
+      else return;
+      e.preventDefault(); progress();
+    });
   }
   function act(a) {
     if (a === "toggle") toggle();
@@ -113,10 +121,22 @@
     if (a === "shuffle") { shuffle = !shuffle; sync(); }
     if (a === "repeat") { repeat = !repeat; sync(); }
   }
+  let opener = null;
   function open(on) {
+    if (on === np.classList.contains("open")) return;
     np.classList.toggle("open", on); document.documentElement.style.overflow = on ? "hidden" : "";
-    if (on) { renderQueue(); $("[data-a=close]", np).focus(); } else $(".dock .disc")?.focus();
+    [...document.body.children].forEach((el) => { if (el !== np && el.tagName !== "SCRIPT") el.inert = on; });
+    if (on) { opener = document.activeElement; renderQueue(); $("[data-a=close]", np).focus(); }
+    else { const back = opener && document.contains(opener) && !opener.closest(".np") ? opener : $(".dock .disc"); opener = null; back?.focus(); }
     loop();
+  }
+  function trap(e) {
+    if (e.key !== "Tab" || !np.classList.contains("open")) return;
+    const f = $$('button, [href], input, [tabindex]:not([tabindex="-1"])', np).filter((el) => !el.disabled && el.getClientRects().length);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !np.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !np.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
   }
   function renderQueue() {
     const q = $(".queue", np); if (!flat.length) return;
@@ -144,12 +164,17 @@
   }
   audio.addEventListener("ended", () => next(false));
   ["play", "pause"].forEach((ev) => audio.addEventListener(ev, () => { sync(); save(); }));
-  audio.addEventListener("timeupdate", () => {
-    const p = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+  function progress() {
+    const d = audio.duration || 30, p = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
     $$(".prog b").forEach((b) => (b.style.width = p + "%"));
-    $(".np-c", np).textContent = fmt(audio.currentTime); $(".np-d", np).textContent = fmt(audio.duration || 30);
-    if (Math.round(audio.currentTime) % 3 === 0) save();
-  });
+    $$(".prog[role=slider]").forEach((s) => {
+      s.setAttribute("aria-valuemax", Math.round(d)); s.setAttribute("aria-valuenow", Math.round(audio.currentTime));
+      s.setAttribute("aria-valuetext", `${fmt(audio.currentTime)} of ${fmt(d)}`);
+    });
+    $(".np-c", np).textContent = fmt(audio.currentTime); $(".np-d", np).textContent = fmt(d);
+  }
+  audio.addEventListener("timeupdate", () => { progress(); if (Math.round(audio.currentTime) % 3 === 0) save(); });
+  audio.addEventListener("loadedmetadata", progress);
 
   function show() {
     const t = flat[cur]; if (!t) return;
@@ -247,11 +272,12 @@
     const al = e.target.closest(".cover[data-release]"); if (al && !e.target.closest("button, a")) IG.playRelease(al.dataset.release);
   });
   document.addEventListener("keydown", (e) => {
+    trap(e);
+    if (e.key === "Escape" && np?.classList.contains("open")) { open(false); return; }
     if (e.target.closest("input, textarea, select, [contenteditable]")) return;
-    if (e.key === "Escape" && np?.classList.contains("open")) open(false);
-    if (e.target.closest(".trk") && e.key === "Enter") e.target.click();
+    if (e.target.closest(".trk") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); return; }
     if (cur < 0) return;
-    if (e.code === "Space" && !e.target.closest("button, a")) { e.preventDefault(); toggle(); }
+    if (e.code === "Space" && e.target.closest(".dock .prog, .np .prog")) { e.preventDefault(); toggle(); }
     if (e.key === "MediaTrackNext") next(true);
   });
   document.addEventListener("DOMContentLoaded", () => { build(); restore(); });
