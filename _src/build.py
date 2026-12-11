@@ -89,7 +89,7 @@ NAV = [("Music", "/music/"), ("Games", "/games/"), ("Arena", "/arena/"), ("Ventu
 FONT_PRELOAD = ["/assets/ig/fonts/BonaNova-700-latin.woff2", "/assets/ig/fonts/GolosText-400-900-latin.woff2"]
 
 
-def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=None):
+def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=None, index=True):
     full = title if title.startswith("Incognito Generation") else f"{title} | Incognito Generation"
     nav = "".join(f'<li><a href="{h}">{n}</a></li>' for n, h in NAV)
     og = og or {"img": f"{DOMAIN}/assets/studio/img/og.jpg", "w": 1200, "h": 630, "alt": "Incognito Generation: independent music and game studio"}
@@ -108,7 +108,7 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
 <meta name="ig-layout" content="3">
 <meta name="theme-color" content="#0c0b15">
 <meta name="color-scheme" content="dark">
-<link rel="canonical" href="{DOMAIN}{path}">
+{f'<link rel="canonical" href="{DOMAIN}{path}">' if index else '<meta name="robots" content="noindex">'}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Incognito Generation">
 <meta property="og:title" content="{esc(full)}">
@@ -772,11 +772,40 @@ def page_press():
                   subnav=sl_subnav("press"), accent="slicing-life", og=SL_OG)
 
 
+# ------------------------------------------------------------------ 404 (GitHub Pages serves it for every missing path, so every URL in it is absolute)
+def page_404():
+    rows = [("/", "Home", "The studio, the games and the music"), ("/music/", "Music", "Four albums and twelve singles, playable right here"),
+            ("/games/", "Games", "Everything that is out, in beta and in the workshop"), ("/finalstand/support.html", "Final Stand support", "Help, privacy and account deletion")]
+    links = "".join(f'<li><a href="{h}"><span><b>{t}</b><span class="sub">{d}</span></span>{ICON["arrow"].replace("<svg", "<svg class=arr")}</a></li>' for h, t, d in rows)
+    body = f"""
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label" data-load>Error 404</p>
+      <h1 data-load style="--d:1;margin-top:12px">This page is off the record.</h1>
+      <p class="lede" data-load style="--d:2;margin:20px 0 32px">The link may be old, or the page moved when the studio site was rebuilt. Everything is still here, and the music keeps playing.</p>
+      <ul class="index-list" data-load style="--d:3">{links}</ul>
+    </div>
+    <div data-load="fade" style="--d:2;display:grid;place-items:center">{record("emblem", "min(360px, 72vw)")}</div>
+  </div>
+</section>"""
+    return layout("/404.html", "Page not found", "This page could not be found on incognitogeneration.com.", body, "notfound", index=False)
+
+
+def sitemap():
+    urls = []
+    for f in PAGES:
+        if f == "404.html":
+            continue
+        urls.append(DOMAIN + "/" + (f[:-len("index.html")] if f.endswith("index.html") else f))
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+
+
 # ------------------------------------------------------------------ build
 PAGES = {"index.html": page_home, "games/index.html": page_games, "music/index.html": page_music, "about/index.html": page_about,
          "ventures/index.html": page_ventures, "contact/index.html": page_contact,
          "slicing-life/index.html": page_slicing_life, "press/index.html": page_press,
-         "finalstand/index.html": page_fs_index}
+         "finalstand/index.html": page_fs_index, "404.html": page_404}
 for _n in ["privacy", "terms", "support", "delete-data"]:
     PAGES[f"finalstand/{_n}.html"] = (lambda n: lambda: page_fs_legal(n))(_n)
 
@@ -790,3 +819,5 @@ if __name__ == "__main__":
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(out)
         print("wrote", f)
+    (ROOT / "sitemap.xml").write_text(sitemap())
+    print("wrote sitemap.xml")
