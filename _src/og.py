@@ -35,3 +35,41 @@ d.text((72,200),"Incognito",font=bona,fill=(242,240,252)); d.text((72,292),"Gene
 d.text((76,420),"Independent music and game studio",font=golos,fill=(205,200,232))
 d.text((76,466),"Music since 2021, games ever since.",font=it,fill=(170,155,255))
 im.save("assets/studio/img/og.jpg",quality=88,optimize=True,progressive=True)
+
+
+# per-page cards (1200x630): the page's own art, cover-cropped, a night grade on the left and the title in the site's fonts
+import os
+os.makedirs("assets/studio/img/og", exist_ok=True)
+
+
+def card(src, out, title, sub, focus=(0.5, 0.5), band=False):
+    art = Image.open(src).convert("RGB")
+    if band:  # a wide strip (Elemental Arena creatures): full width along the bottom, title above it
+        art = art.crop((0, 8, art.width, art.height)); art = art.resize((W, round(art.height * W / art.width)), Image.LANCZOS)
+        c = Image.new("RGB", (W, H), (12, 11, 21)); c.paste(art, (0, H - art.height))
+    else:
+        s = max(W / art.width, H / art.height)
+        art = art.resize((round(art.width * s), round(art.height * s)), Image.LANCZOS)
+        x = round((art.width - W) * focus[0]); y = round((art.height - H) * focus[1])
+        c = art.crop((x, y, x + W, y + H))
+        shade = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(shade)
+        for i in range(W):
+            sd.line((i, 0, i, H), fill=int(230 * max(0, 1 - i / (W * 0.75)) ** 1.2))
+        c.paste((12, 11, 21), (0, 0), shade)
+    d = ImageDraw.Draw(c)
+    big = ImageFont.truetype(f"{S}/BonaNova-700-latin.ttf", 72); small = ImageFont.truetype(f"{S}/GolosText-400-900-latin.ttf", 28)
+    small.set_variation_by_axes([500])
+    y0 = (188 if band else 360) - 86 * (len(title) - 1)
+    for k, line in enumerate(title):
+        d.text((72, y0 + k * 86), line, font=big, fill=(242, 240, 252))
+    d.text((76, y0 + len(title) * 86 + 18), sub, font=small, fill=(205, 200, 232))
+    em = Image.open("assets/studio/img/emblem.png").convert("RGBA"); em.thumbnail((84, 84))
+    c.paste(em, (72, 64), em)
+    d.text((72 + em.width + 18, 64 + em.height // 2 - 16), "Incognito Generation", font=small, fill=(242, 240, 252))
+    c.save(f"assets/studio/img/og/{out}.jpg", quality=86, optimize=True, progressive=True)
+
+
+G = "assets/studio/img/games/"
+card(G + "final-stand/key-art.jpg", "final-stand", ["Final Stand:", "Heart of the Grove"], "Hero defense for one to five players", (0.62, 0.5))
+card(G + "final-stand/key-art.jpg", "games", ["Seven games,", "one studio."], "Music since 2021, games ever since", (0.62, 0.5))
+card(G + "elemental-arena/key-art-creatures.jpg", "elemental-arena", ["Elemental Arena"], "Elemental creatures that fight by your voice", band=True)

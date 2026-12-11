@@ -91,12 +91,14 @@ NAV = [("Music", "/music/"), ("Games", "/games/"), ("Arena", "/arena/"), ("Ventu
 FONT_PRELOAD = ["/assets/ig/fonts/BonaNova-700-latin.woff2", "/assets/ig/fonts/GolosText-400-900-latin.woff2"]
 
 
-def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=None, index=True):
+def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=None, index=True, ld=None):
     full = title if title.startswith("Incognito Generation") else f"{title} | Incognito Generation"
     nav = "".join(f'<li><a href="{h}">{n}</a></li>' for n, h in NAV)
     og = og or {"img": f"{DOMAIN}/assets/studio/img/og.jpg", "w": 1200, "h": 630, "alt": "Incognito Generation: independent music and game studio"}
     pre = "".join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONT_PRELOAD)
     acc = f' data-accent="{accent}"' if accent else ""
+    if ld:  # JSON-LD is a data block, not script: CSP script-src does not apply to it
+        head += '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
     foot_games = "".join(f'<li><a href="{G.GAMES[s]["href"]}">{esc(G.GAMES[s]["short"])}</a></li>' for s in G.ORDER)
     return f"""<!doctype html>
 <html lang="en">
@@ -156,6 +158,50 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
 </body>
 </html>
 """
+
+
+# ------------------------------------------------------------------ structured data (facts already on the site only)
+ORG = {"@type": "Organization", "@id": f"{DOMAIN}/#org", "name": "Incognito Generation", "url": f"{DOMAIN}/",
+       "logo": f"{DOMAIN}{EMBLEM}", "email": "info@incognitogeneration.com",
+       "description": "Independent music and game studio from Phnom Penh. Music since 2021, games ever since.",
+       "address": {"@type": "PostalAddress", "addressLocality": "Phnom Penh", "addressCountry": "KH"},
+       "founder": [{"@id": f"{DOMAIN}/about/#xidik"}, {"@id": f"{DOMAIN}/about/#slava"}],
+       "sameAs": [STUDIO["youtube"], STUDIO["apple"], STUDIO["x"]]}
+PEOPLE = [{"@type": "Person", "@id": f"{DOMAIN}/about/#xidik", "name": "Khidayotullo Salakhitdinov", "alternateName": "Xidik",
+           "jobTitle": "Co-founder, Incognito Generation", "worksFor": {"@id": f"{DOMAIN}/#org"}, "url": f"{DOMAIN}/about/#xidik",
+           "image": f"{DOMAIN}/assets/ig/img/people/xidik.jpg", "sameAs": [u for u in XIDIK.values() if u]},
+          {"@type": "Person", "@id": f"{DOMAIN}/about/#slava", "name": "Viacheslav Zhovtenko", "alternateName": "Slava",
+           "jobTitle": "Co-founder, Incognito Generation", "worksFor": {"@id": f"{DOMAIN}/#org"}, "url": f"{DOMAIN}/about/#slava",
+           "image": f"{DOMAIN}/assets/ig/img/people/slava.jpg", "sameAs": [u for u in SLAVA.values() if u]}]
+
+
+def music_group():
+    cat = json.loads((ROOT / "assets/studio/music.json").read_text())
+    albums = [{"@type": "MusicAlbum", "name": r["title"], "datePublished": r.get("date") or r["year"], "numTracks": len(r["tracks"]), "url": r["apple"]}
+              for r in cat["releases"] if not r["single"]]
+    return {"@type": "MusicGroup", "@id": f"{DOMAIN}/music/#artist", "name": "Incognito Generation", "url": f"{DOMAIN}/music/",
+            "genre": ["Drum and bass", "Hip-hop", "Downtempo", "Soundtrack"], "foundingDate": "2021",
+            "sameAs": [STUDIO["apple"], STUDIO["youtube"]], "album": albums}
+
+
+def video_game(sid):
+    g = G.GAMES[sid]
+    plat = re.sub(r"<[^>]+>", "", g["platforms"]).split(".")[0].split(":", 1)[-1].strip()
+    d = {"@type": "VideoGame", "@id": f"{DOMAIN}{g['href'].split('#')[0]}#{sid}", "name": g["title"], "url": DOMAIN + g["href"],
+         "description": g["line"], "gamePlatform": plat, "author": {"@id": f"{DOMAIN}/#org"}, "publisher": {"@id": f"{DOMAIN}/#org"}}
+    if g.get("hero"):
+        d["image"] = DOMAIN + g["hero"][0]
+    st = G.STORES.get(sid, {})
+    if st:
+        d["sameAs"] = list(st.values())
+    return d
+
+
+def og_card(name, alt):
+    return {"img": f"{DOMAIN}/assets/studio/img/og/{name}.jpg", "w": 1200, "h": 630, "alt": alt}
+
+
+ORG_REF = {"@type": "Organization", "@id": f"{DOMAIN}/#org", "name": "Incognito Generation", "url": f"{DOMAIN}/"}
 
 
 # ------------------------------------------------------------------ shared blocks
@@ -305,7 +351,7 @@ def page_home():
   </div>
 </section>"""
     return layout("/", "Incognito Generation | Independent music and games", "Incognito Generation is an independent music and game studio: four albums and twelve singles since 2021, and the games Final Stand, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner.", body, "home",
-                  head='\n<link rel="preload" as="image" type="image/webp" href="/assets/studio/img/games/final-stand/key-art-900.webp">')
+                  head='\n<link rel="preload" as="image" type="image/webp" href="/assets/studio/img/games/final-stand/key-art-900.webp">', ld=[ORG, music_group()])
 
 
 # ------------------------------------------------------------------ games
@@ -407,7 +453,8 @@ def page_games():
       <div class="btn-row"><a class="btn" href="https://www.youtube.com/watch?v=cWHMvQbmDWI" target="_blank" rel="noopener">{ICON['play']} Watch the trailer</a><a class="btn ghost" href="/music/">Hear the theme</a></div></div>
   </div>
 </section>"""
-    return layout("/games/", "Games", "Final Stand: Heart of the Grove, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner, the games of Incognito Generation.", body, "games")
+    return layout("/games/", "Games", "Final Stand: Heart of the Grove, Elemental Arena, Slicing Life, Springbound, K.R.A.I, Little Secrets and Pose Runner, the games of Incognito Generation.", body, "games",
+                  og=og_card("games", "Incognito Generation games: Final Stand key art"), ld=[ORG_REF] + [video_game(s) for s in G.ORDER])
 
 
 # ------------------------------------------------------------------ music
@@ -436,7 +483,7 @@ def page_music():
     <div style="margin-top:28px"><button class="btn ghost" data-more-videos hidden>{ICON['down']}<span>Show all videos</span></button></div>
   </div>
 </section>"""
-    return layout("/music/", "Music", "Albums, singles and music videos by Incognito Generation. Play the whole catalogue right here.", body, "music")
+    return layout("/music/", "Music", "Albums, singles and music videos by Incognito Generation. Play the whole catalogue right here.", body, "music", ld=[ORG_REF, music_group()])
 
 
 # ------------------------------------------------------------------ about
@@ -502,7 +549,7 @@ def page_about():
     </div>
   </div>
 </section>"""
-    return layout("/about/", "About", "Incognito Generation was founded by Khidayotullo Salakhitdinov (founder and CEO of PharmKulen) and Viacheslav Zhovtenko (founder and CEO of MiyZapis).", body, "about")
+    return layout("/about/", "About", "Incognito Generation was founded by Khidayotullo Salakhitdinov (founder and CEO of PharmKulen) and Viacheslav Zhovtenko (founder and CEO of MiyZapis).", body, "about", ld=[ORG_REF] + PEOPLE)
 
 
 # ------------------------------------------------------------------ ventures
@@ -616,7 +663,8 @@ def page_fs_legal(name):
   </div>
 </section>"""
     path = f"/finalstand/{name}.html"
-    return layout(path, title.replace(" · Final Stand: Heart of the Grove", "") + " · Final Stand", desc, page, f"finalstand-{name}", subnav=fs_subnav(name), accent="final-stand")
+    return layout(path, title.replace(" · Final Stand: Heart of the Grove", "") + " · Final Stand", desc, page, f"finalstand-{name}", subnav=fs_subnav(name), accent="final-stand",
+                  og=og_card("final-stand", "Final Stand: Heart of the Grove key art"))
 
 
 def page_fs_index():
@@ -651,7 +699,8 @@ def page_fs_index():
     <div class="legal-body" style="margin-top:20px">{body}</div>
   </div>
 </section>"""
-    return layout("/finalstand/", "Final Stand: Heart of the Grove", desc, page, "finalstand", subnav=fs_subnav("index"), accent="final-stand")
+    return layout("/finalstand/", "Final Stand: Heart of the Grove", desc, page, "finalstand", subnav=fs_subnav("index"), accent="final-stand",
+                  og=og_card("final-stand", "Final Stand: Heart of the Grove key art"), ld=[ORG_REF, video_game("final-stand")])
 
 
 # ------------------------------------------------------------------ Slicing Life + press
@@ -720,7 +769,7 @@ def page_slicing_life():
   </div>
 </section>"""
     return layout("/slicing-life/", "Slicing Life: Cut the shape. Dodge the rest.", "Slicing Life is a pixel-art arcade slicer: 100 hand-tuned levels, 16 runners with their own powers, 10 hazards to dodge, a daily challenge and an endless mode. On iOS and Android.", body, "slicing-life",
-                  subnav=sl_subnav("game"), accent="slicing-life", og=SL_OG)
+                  subnav=sl_subnav("game"), accent="slicing-life", og=SL_OG, ld=[ORG_REF, video_game("slicing-life")])
 
 
 def page_press():
@@ -823,7 +872,8 @@ for _n in ["privacy", "terms", "support", "delete-data"]:
 
 if __name__ == "__main__":
     import arena
-    PAGES["arena/index.html"] = lambda: layout("/arena/", "Elemental Arena", arena.DESC, arena.body(ICON, pic, chip, facts, browser), "arena", accent="elemental-arena")
+    PAGES["arena/index.html"] = lambda: layout("/arena/", "Elemental Arena", arena.DESC, arena.body(ICON, pic, chip, facts, browser), "arena", accent="elemental-arena",
+                                                 og=og_card("elemental-arena", "Elemental Arena: elemental creatures"), ld=[ORG_REF, video_game("elemental-arena")])
     for f, fn in PAGES.items():
         out = fn()
         assert "—" not in re.sub(r"<!--.*?-->", "", out), f"em dash in {f}"
