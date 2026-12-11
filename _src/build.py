@@ -837,7 +837,7 @@ def page_press():
 def page_404():
     rows = [("/", "Home", "The studio, the games and the music"), ("/music/", "Music", "Four albums and twelve singles, playable right here"),
             ("/games/", "Games", "Everything that is out, in beta and in the workshop"), ("/finalstand/support.html", "Final Stand support", "Help, privacy and account deletion")]
-    links = "".join(f'<li><a href="{h}"><span><b>{t}</b><span class="sub">{d}</span></span>{ICON["arrow"].replace("<svg", "<svg class=arr")}</a></li>' for h, t, d in rows)
+    links = "".join(f'<li><a href="{h}" style="grid-template-columns:1fr auto"><span><b>{t}</b><span class="sub">{d}</span></span>{ICON["arrow"].replace("<svg", "<svg class=arr")}</a></li>' for h, t, d in rows)
     body = f"""
 <section class="hero">
   <div class="wrap hero-grid">
