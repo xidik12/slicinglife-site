@@ -791,7 +791,7 @@ def page_press():
       <p class="label" data-load>Press kit</p>
       <h1 class="pixel-mark" data-load style="--d:1;margin-top:14px">Slicing Life</h1>
       <p class="tag" data-load style="--d:2;font-family:var(--display);font-style:italic;font-size:clamp(1.375rem,1rem + 1vw,2rem);color:var(--accent);margin:18px 0 28px">Cut the shape. Dodge the rest.</p>
-      <div class="btn-row" data-load style="--d:3"><a class="btn" href="/assets/presskit.zip" download>{ICON['down']} Download presskit.zip</a><a class="btn ghost" href="https://apps.apple.com/app/id6805911559" rel="noopener">App Store</a></div>
+      <div class="btn-row" data-load style="--d:3"><a class="btn" href="/assets/presskit.zip" download>{ICON['down']} Download presskit.zip</a><a class="btn ghost" href="https://apps.apple.com/app/id6805911559" rel="noopener">App Store</a><a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" rel="noopener">Google Play</a></div>
     </div>
     <div class="plate r-16x9" data-load="fade" style="--d:2">{pic("/assets/feature-1024x500.png", "Slicing Life key art", 1024, 500, webp=[("/assets/feature-1024x500-1024.webp", 1024)], sizes="(max-width: 900px) 92vw, 560px", lazy=False)}</div>
   </div>
