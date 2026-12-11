@@ -516,7 +516,7 @@ def page_about():
       <p class="role">Co-founder, Incognito Generation · Founder and CEO, PharmKulen</p>
       <div class="prose">
         <p>Known as Xidik. Co-founded Incognito Generation and builds its games end to end, from the first prototype and gameplay code to art direction and the store page. He built Elemental Arena, the voice-battle game that won the Robotics &amp; Physical AI track at Agentic AI Build Week 2026, and is building Final Stand on his own.</p>
-        <p>He is also the founder and CEO of <a href="/ventures/#pharmkulen">PharmKulen</a>, Cambodia's medicine search and pharmacy management platform. A software engineer (Computer Software Engineering, Wuhan University) who has lived in Cambodia for more than 18 years, he works in English, Russian, Uzbek and Chinese and is based in Phnom Penh.</p>
+        <p>He is also the founder and CEO of <a href="/ventures/#pharmkulen">PharmKulen</a>, Cambodia's medicine search and pharmacy management platform. A software engineer who has lived in Cambodia for more than 18 years, he works in English, Russian, Uzbek and Chinese and is based in Phnom Penh.</p>
       </div>
       {socials(XIDIK, "Khidayotullo Salakhitdinov")}
     </div>
@@ -775,13 +775,13 @@ def page_slicing_life():
 def page_press():
     sheet = [("Title", "Slicing Life"), ("Developer", "Incognito Generation"), ("Publisher", "Incognito Generation (self-published)"),
              ("Release date", "iOS: August 2026 (v1.0). Current version 1.4.0."),
-             ("Platforms", "iOS (App Store, live) · Android (Google Play, closed testing; production mid-September 2026)"),
+             ("Platforms", "iOS (App Store) · Android (Google Play)"),
              ("Price", "Free to download. Two one-time purchases: $0.99 remove ads, $2.99 character bundle. No subscriptions, no energy timers, no paywalled levels."),
              ("Genre", "Arcade / puzzle (area-claiming, Qix lineage)"), ("Controls", "One thumb, portrait. Drag to run the edge, drag inward to cut."),
              ("Modes", "100-level campaign across ten acts · Endless · Daily Challenge (server-scored) · Practice · three difficulties, each with its own stars and leaderboards"),
              ("Bundle ID", "<code>com.incognitogeneration.slicinglife</code>"), ("Languages", "English"),
              ("App Store", '<a href="https://apps.apple.com/app/id6805911559" rel="noopener">apps.apple.com/app/id6805911559</a>'),
-             ("Google Play", '<a href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" rel="noopener">play.google.com: closed testing</a>'),
+             ("Google Play", '<a href="https://play.google.com/store/apps/details?id=com.incognitogeneration.slicinglife" rel="noopener">play.google.com: Slicing Life</a>'),
              ("Privacy", f'<a href="{SL_PRIVACY}" rel="noopener">Privacy policy</a>: no personal data collected; device id used for leaderboards and entitlements.')]
     dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in sheet)
     body = f"""
