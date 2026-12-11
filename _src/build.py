@@ -383,12 +383,7 @@ def page_games():
 
 # ------------------------------------------------------------------ music
 def page_music():
-    extra = json.dumps([{"id": "ItKTgqQkeDc", "title": "Samurai Spirit", "sub": "Album visuals"}, {"id": "e5Jkt2dqhY0", "title": "Inauguration", "sub": "Album visuals"},
-                        {"id": "G5MlsY0Uens", "title": "Innocent Daydream", "sub": "Official music video"}, {"id": "YCFTOT42Il8", "title": "Tyna Sinni", "sub": "Official music video"},
-                        {"id": "yBUz_Sc1WjI", "title": "Voices", "sub": "Official music video"}, {"id": "hsIYkTodj18", "title": "Alfheimr", "sub": "Official music video"},
-                        {"id": "cWHMvQbmDWI", "title": "Little Wanderers Flights", "sub": "Game trailer"}])
     body = f"""
-<script>window.IG_EXTRA_VIDEOS={extra}</script>
 <section class="hero" style="background:radial-gradient(110% 80% at 80% 10%, var(--midnight) 0%, transparent 60%)">
   <div class="wrap hero-grid">
     <div>

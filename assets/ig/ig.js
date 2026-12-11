@@ -144,11 +144,10 @@
         e.preventDefault();
         const bad = $$("[required]", form).filter((el) => !check(el));
         if (bad.length) return bad[0].focus();
-        if (form._honey.value) return;
         const btn = $("button[type=submit]", form), label = btn.textContent;
         btn.disabled = true; btn.textContent = "Sending...";
         const data = { name: form.name.value.trim(), email: form.email.value.trim(), topic: form.topic.value, message: form.message.value.trim(),
-          _subject: `[incognitogeneration.com] ${form.topic.value}: ${form.name.value.trim()}`, _template: "table", _captcha: "false" };
+          _subject: `[incognitogeneration.com] ${form.topic.value}: ${form.name.value.trim()}`, _template: "table", _captcha: "false", _honey: form._honey.value };
         try { await post(form.dataset.to, data); form.reset(); status.className = "form-status ok"; status.textContent = "Thanks, your message is on its way. We usually reply within two working days."; }
         catch { status.className = "form-status bad"; status.innerHTML = `We couldn't send that from here. <a href="mailto:${form.dataset.to}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`)}">Send it by email instead</a>, nothing you typed is lost.`; }
         finally { btn.disabled = false; btn.textContent = label; status.focus(); }
@@ -169,11 +168,10 @@
         const gf = $(".games-field", form); gf.classList.toggle("invalid", !games.length);
         if (!okMail) return email.focus();
         if (!games.length) return $('input[name="games"]', form).focus();
-        if (form._honey.value) return;
         const btn = $("button[type=submit]", form), label = btn.textContent;
         btn.disabled = true; btn.textContent = "Joining...";
         const data = { email: email.value.trim(), name: form.name.value.trim(), games: games.join(", "), platform: form.platform.value,
-          _subject: `[incognitogeneration.com] Waitlist: ${games.join(", ")}`, _template: "table", _captcha: "false" };
+          _subject: `[incognitogeneration.com] Waitlist: ${games.join(", ")}`, _template: "table", _captcha: "false", _honey: form._honey.value };
         try { await post(form.dataset.to, data); form.reset(); status.className = "form-status ok"; status.textContent = `You're on the list for ${games.join(", ")}. We'll email you when there's news, and nothing else.`; }
         catch { status.className = "form-status bad"; status.innerHTML = `We couldn't add you from here. <a href="mailto:${form.dataset.to}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent("Please add me to the waitlist: " + data.games + "\n" + data.email)}">Send it by email instead</a>.`; }
         finally { btn.disabled = false; btn.textContent = label; status.focus(); }
@@ -185,6 +183,12 @@
   function init(root = document) {
     poster(root); trailer(root); videos(); arena(root); contact(root); waitlist(root);
     IG.pageInit && IG.pageInit(root);
+  }
+
+  /* A malformed or hostile #hash must never throw inside the page swap. */
+  function byHash(hash) {
+    if (!hash || hash.length < 2) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
   }
 
   /* In-place navigation: same-origin page links swap <main> (and the game sub-nav) so the player never stops. */
@@ -205,9 +209,9 @@
       document.body.dataset.page = doc.body.dataset.page || "";
       if (push) history.pushState({}, "", url.href);
       closeMenu(); markNav();
-      if (url.hash) $(decodeURIComponent(url.hash))?.scrollIntoView(); else scrollTo({ top: 0, behavior: "instant" });
+      const target = byHash(url.hash);
+      if (target) target.scrollIntoView(); else scrollTo({ top: 0, behavior: "instant" });
       IG.navSolid && IG.navSolid();
-      $$("main script").forEach((old) => { const s = document.createElement("script"); s.textContent = old.textContent; old.replaceWith(s); });
       init($("main"));
       $("main h1")?.setAttribute("tabindex", "-1"); $("main h1")?.focus({ preventScroll: true });
     };

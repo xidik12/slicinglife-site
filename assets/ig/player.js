@@ -12,6 +12,9 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (s) => !isFinite(s) ? "0:00" : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const fmtMs = (ms) => fmt(ms / 1000);
+  /* music.json is ours, but everything from it that reaches innerHTML or an href is escaped or checked anyway */
+  const ytId = (id) => /^[\w-]{6,20}$/.test(String(id || "")) ? String(id) : "";
+  const safeUrl = (u) => /^https:\/\//.test(String(u || "")) ? String(u) : "";
   const I = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>',
@@ -118,7 +121,7 @@
   function renderQueue() {
     const q = $(".queue", np); if (!flat.length) return;
     const rel = flat[cur]?.release;
-    q.innerHTML = flat.map((t, i) => t.release !== rel ? "" : `<li class="trk ${i === cur ? "on" : ""}" data-i="${i}" tabindex="0"><span class="n">${t.n}</span><span class="t">${esc(t.title)}</span><span class="d">${fmtMs(t.ms)}</span><span></span></li>`).join("");
+    q.innerHTML = flat.map((t, i) => t.release !== rel ? "" : `<li class="trk ${i === cur ? "on" : ""}" data-i="${i}" tabindex="0"><span class="n">${esc(t.n)}</span><span class="t">${esc(t.title)}</span><span class="d">${fmtMs(t.ms)}</span><span></span></li>`).join("");
   }
 
   function playIndex(i, at = 0, auto = true) {
@@ -156,7 +159,7 @@
     $(".meta .t", dock).innerHTML = `${esc(t.title)}<small>${esc(t.release.title)}</small>`;
     $(".record-label img", np).src = t.release.art;
     $(".np-t", np).textContent = t.title; $(".np-s", np).textContent = `${t.release.title} · ${t.release.year} · Incognito Generation`;
-    $(".np-full", np).href = t.yt ? `https://www.youtube.com/watch?v=${t.yt}` : t.apple; $(".np-apple", np).href = t.apple;
+    $(".np-full", np).href = ytId(t.yt) ? `https://www.youtube.com/watch?v=${ytId(t.yt)}` : safeUrl(t.apple) || "#"; $(".np-apple", np).href = safeUrl(t.apple) || "#";
     sync();
   }
   function sync() {
@@ -210,12 +213,12 @@
   }
 
   /* page renderers (called by ig.js on every page swap) */
-  const trackRow = (t, i, withRel) => `<li class="trk" data-preview="${esc(t.preview)}" data-i="${i}" tabindex="0"><span class="n">${t.n}</span><span class="t">${esc(t.title)}${withRel ? `<small>${esc(t.release.title)}</small>` : ""}</span><span class="d">${fmtMs(t.ms)}</span>${t.yt ? `<a href="https://www.youtube.com/watch?v=${t.yt}" target="_blank" rel="noopener" aria-label="Video: ${esc(t.title)}">Video</a>` : "<span></span>"}</li>`;
-  const artUrl = (r, px) => r.art.replace("600x600", `${px}x${px}`);
-  const cover = (r, px) => `<div class="cover" data-release="${r.id}"><div class="art"><img src="${artUrl(r, px)}" alt="${esc(r.title)} cover art" width="${px}" height="${px}" loading="lazy" decoding="async"><button class="play" data-play-release="${r.id}" aria-label="Play ${esc(r.title)}">${I.play}</button></div><b>${esc(r.title)}</b><small class="tnum">${r.single ? "Single" : "Album"} · ${r.year}${r.single ? "" : ` · ${r.tracks.length} tracks`}</small></div>`;
+  const trackRow = (t, i, withRel) => `<li class="trk" data-preview="${esc(t.preview)}" data-i="${i}" tabindex="0"><span class="n">${esc(t.n)}</span><span class="t">${esc(t.title)}${withRel ? `<small>${esc(t.release.title)}</small>` : ""}</span><span class="d">${fmtMs(t.ms)}</span>${ytId(t.yt) ? `<a href="https://www.youtube.com/watch?v=${ytId(t.yt)}" target="_blank" rel="noopener" aria-label="Video: ${esc(t.title)}">Video</a>` : "<span></span>"}</li>`;
+  const artUrl = (r, px) => esc(safeUrl(r.art).replace("600x600", `${px}x${px}`));
+  const cover = (r, px) => `<div class="cover" data-release="${esc(r.id)}"><div class="art"><img src="${artUrl(r, px)}" alt="${esc(r.title)} cover art" width="${px}" height="${px}" loading="lazy" decoding="async"><button class="play" data-play-release="${esc(r.id)}" aria-label="Play ${esc(r.title)}">${I.play}</button></div><b>${esc(r.title)}</b><small class="tnum">${r.single ? "Single" : "Album"} · ${esc(r.year)}${r.single ? "" : ` · ${r.tracks.length} tracks`}</small></div>`;
   const album = (r) => {
     const rows = flat.map((t, i) => t.release === r ? trackRow(t, i, false) : "").join("");
-    return `<article class="album">${cover(r, 400)}<div><h3>${esc(r.title)}</h3><p class="meta tnum">${r.year} · ${esc(r.genre || "")} · ${r.tracks.length} tracks</p><div class="btn-row"><button class="btn sm" data-play-release="${r.id}">${I.play}<span>Play the album</span></button><a class="btn ghost sm" href="${r.apple}" target="_blank" rel="noopener">Apple Music</a></div><details><summary>Tracklist</summary><ol class="tracks">${rows}</ol></details></div></article>`;
+    return `<article class="album">${cover(r, 400)}<div><h3>${esc(r.title)}</h3><p class="meta tnum">${esc(r.year)} · ${esc(r.genre || "")} · ${r.tracks.length} tracks</p><div class="btn-row"><button class="btn sm" data-play-release="${esc(r.id)}">${I.play}<span>Play the album</span></button><a class="btn ghost sm" href="${esc(safeUrl(r.apple))}" target="_blank" rel="noopener">Apple Music</a></div><details><summary>Tracklist</summary><ol class="tracks">${rows}</ol></details></div></article>`;
   };
   IG.pageInit = (root) => {
     IG.catalogue().then((d) => {
@@ -225,8 +228,8 @@
       $$("[data-singles]", root).forEach((el) => { el.innerHTML = singles.map((r) => cover(r, 300)).join(""); });
       $$("[data-videos]", root).forEach((el) => {
         const seen = new Set(), vids = [], show = +el.dataset.videos || 99;
-        flat.forEach((t) => { if (t.yt && !seen.has(t.yt)) { seen.add(t.yt); vids.push({ id: t.yt, title: t.title, sub: t.release.title }); } });
-        (window.IG_EXTRA_VIDEOS || []).forEach((v) => !seen.has(v.id) && vids.push(v));
+        flat.forEach((t) => { const id = ytId(t.yt); if (id && !seen.has(id)) { seen.add(id); vids.push({ id, title: t.title, sub: t.release.title }); } });
+        (d.extraVideos || []).forEach((v) => { const id = ytId(v.id); if (id && !seen.has(id)) { seen.add(id); vids.push({ ...v, id }); } });
         el.innerHTML = vids.map((v, i) => `<div class="vid"${i >= show ? " hidden" : ""}><div class="box"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><button data-yt="${v.id}" aria-label="Play video: ${esc(v.title)}"><span>${I.play}</span></button></div><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.sub)}</span></div></div>`).join("");
         const more = el.parentElement.querySelector("[data-more-videos]");
         if (more) { more.hidden = vids.length <= show; const s = more.querySelector("span"); if (s) s.textContent = `Show all ${vids.length} videos`; }
