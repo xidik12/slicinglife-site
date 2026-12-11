@@ -158,7 +158,7 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
 
 # ------------------------------------------------------------------ shared blocks
 def waitlist_form():
-    picks = "".join(f'<label class="pick"><input type="checkbox" name="games" value="{v}" data-title="{t}"><span><img src="{img}" alt="" width="44" height="44" loading="lazy"><b>{t}<small>{sub}</small></b></span></label>' for v, t, sub, img in G.WAITLIST)
+    picks = "".join(f'<label class="pick"><input type="checkbox" name="games" value="{v}" data-title="{t}"><span><img src="{img}" alt="" width="44" height="44" loading="lazy" decoding="async"><b>{t}<small>{sub}</small></b></span></label>' for v, t, sub, img in G.WAITLIST)
     return f"""<form class="form panel" data-waitlist data-to="info@incognitogeneration.com" novalidate>
   <div class="field games-field"><span class="legend">Which games?</span><div class="picks">{picks}</div><span class="err">Pick at least one game.</span></div>
   <div class="two">
@@ -183,8 +183,18 @@ def facts(items):
     return '<div class="facts">' + "".join(f'<div><b>{n}</b><span>{esc(t)}</span></div>' for n, t in items) + "</div>"
 
 
+def shot_webp(u):
+    """Slicing Life screenshots have 320 and 645 px WebP siblings (assets/screens/N-320.webp)."""
+    return [(u.replace(".jpg", "-320.webp"), 320), (u.replace(".jpg", "-645.webp"), 645)] if u.startswith("/assets/screens/") else None
+
+
 def device_phones(shots, cls=""):
-    return '<div class="phones">' + "".join(f'<div class="phone {cls}">{pic(u, a, w, h)}</div>' for u, a, w, h in shots) + "</div>"
+    return '<div class="phones">' + "".join(f'<div class="phone {cls}">{pic(u, a, w, h, webp=shot_webp(u), sizes="(max-width: 640px) 30vw, 300px")}</div>' for u, a, w, h in shots) + "</div>"
+
+
+def champ_pic(u, a):
+    """Final Stand champions: 900 px JPEG fallback, 360/540 px WebP (shown at 130-180 px)."""
+    return pic(u, a, 480, 640, webp=[(u.replace(".jpg", "-360.webp"), 360), (u.replace(".jpg", "-540.webp"), 540)], sizes="(max-width: 640px) 44vw, 180px")
 
 
 def browser(src, alt, url, webp=None, w=1440, h=900, cls="", lazy=True):
@@ -199,7 +209,7 @@ def page_home():
               ("little-secrets", "/assets/studio/img/games/little-secrets/hero-library.jpg", [("/assets/studio/img/games/little-secrets/hero-library-900.webp", 900)], "Little Secrets: a hidden-object mystery", "50% 60%"),
               ("pose-runner", "/assets/studio/img/games/pose-runner/gameplay-neon-tokyo.jpg", [("/assets/studio/img/games/pose-runner/gameplay-neon-tokyo-1200.webp", 1200)], "Pose Runner: Neon Tokyo", "50% 50%")]
     poster_imgs = "".join(
-        pic(src, "", None, None, webp=wp, sizes="(max-width: 960px) 80vw, 460px", lazy=i > 0, cls=("on" if i == 0 else ""), pos=pos, high=i == 0).replace("<img ", f'<img data-name="{esc(name)}" ', 1)
+        pic(src, "", 1200, 750, webp=wp, sizes="(max-width: 960px) 76vw, 480px", lazy=i > 0, cls=("on" if i == 0 else ""), pos=pos, high=i == 0).replace("<img ", f'<img data-name="{esc(name)}" ', 1)
         for i, (sid, src, wp, name, pos) in enumerate(worlds))
     others = ["elemental-arena", "slicing-life", "springbound", "krai", "little-secrets", "pose-runner"]
     world_cards = "".join(f"""<a class="world" href="{G.GAMES[s]['href']}" data-reveal data-accent="{s}">
@@ -259,9 +269,9 @@ def page_home():
   <div class="wrap split top">
     <div><h2 id="now-h">Play them today.</h2><p class="lede" style="margin-top:16px">Two games are in the stores now. The rest have waitlists: pick the ones you want and we will tell you when they open.</p></div>
     <ul class="index-list">
-      <li><div class="row"><img class="ic" src="/assets/icon-192.png" alt="" width="64" height="64"><div><b>Slicing Life</b><span class="sub">Cut the shape, dodge the hazards, 100 levels deep.</span><div style="margin-top:12px">{store_badges("slicing-life")}</div></div><span></span></div></li>
-      <li><div class="row"><img class="ic" src="/assets/studio/img/games/springbound/icon.png" alt="" width="64" height="64"><div><b>Springbound</b><span class="sub">Aim, launch, land and keep climbing.</span><div style="margin-top:12px">{store_badges("springbound")}</div></div><span></span></div></li>
-      <li><a href="/games/#waitlist"><img class="ic" src="/assets/studio/img/games/final-stand/app-icon.png" alt="" width="64" height="64"><span><b>Join a waitlist</b><span class="sub">Final Stand beta, the Elemental Arena puck, Little Secrets, Pose Runner and K.R.A.I.</span></span>{ICON['arrow'].replace('<svg', '<svg class="arr"')}</a></li>
+      <li><div class="row"><img class="ic" src="/assets/icon-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><b>Slicing Life</b><span class="sub">Cut the shape, dodge the hazards, 100 levels deep.</span><div style="margin-top:12px">{store_badges("slicing-life")}</div></div><span></span></div></li>
+      <li><div class="row"><img class="ic" src="/assets/studio/img/games/springbound/icon-128.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><b>Springbound</b><span class="sub">Aim, launch, land and keep climbing.</span><div style="margin-top:12px">{store_badges("springbound")}</div></div><span></span></div></li>
+      <li><a href="/games/#waitlist"><img class="ic" src="/assets/studio/img/games/final-stand/app-icon-128.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>Join a waitlist</b><span class="sub">Final Stand beta, the Elemental Arena puck, Little Secrets, Pose Runner and K.R.A.I.</span></span>{ICON['arrow'].replace('<svg', '<svg class="arr"')}</a></li>
     </ul>
   </div>
 </section>
@@ -324,7 +334,7 @@ def chapter(sid, flip):
 def page_games():
     fs, kr = G.GAMES["final-stand"], G.GAMES["krai"]
     idx = "".join(f'<li><a href="#{s}" style="grid-template-columns:1fr auto"><span><b>{esc(G.GAMES[s]["short"])}</b><span class="sub">{esc(G.GAMES[s]["line"])}</span></span>{chip(G.GAMES[s]["status"])}</a></li>' for i, s in enumerate(G.ORDER))
-    champs = "".join(f'<figure>{pic(u, a, 480, 640)}<figcaption><b>{n}</b><span>{d}</span></figcaption></figure>'.replace("<img ", '<img class="r-3x4" style="border-radius:8px;width:100%;object-fit:cover" ', 1) for n, d, u, a in G.CHAMPIONS)
+    champs = "".join(f'<figure>{champ_pic(u, a)}<figcaption><b>{n}</b><span>{d}</span></figcaption></figure>'.replace("<img ", '<img class="r-3x4" style="border-radius:8px;width:100%;object-fit:cover" ', 1) for n, d, u, a in G.CHAMPIONS)
     fs_btns = fs["buttons"]
     body = f"""
 <section class="hero">
@@ -380,8 +390,8 @@ def page_games():
       <h2 id="wl-h">Be first to play.</h2>
       <p class="lede" style="margin:18px 0 32px">Pick the games you want and we will email you when there is a beta, a playtest or a launch. Games that are already out are in the stores.</p>
       <ul class="index-list">
-        <li><div class="row"><img class="ic" src="/assets/icon-192.png" alt="" width="64" height="64" loading="lazy"><div><b>Slicing Life</b><span class="sub">Out now on iOS and Android</span><div style="margin-top:12px">{store_badges("slicing-life")}</div></div><span></span></div></li>
-        <li><div class="row"><img class="ic" src="/assets/studio/img/games/springbound/icon.png" alt="" width="64" height="64" loading="lazy"><div><b>Springbound</b><span class="sub">Out now on iOS, Android coming</span><div style="margin-top:12px">{store_badges("springbound")}</div></div><span></span></div></li>
+        <li><div class="row"><img class="ic" src="/assets/icon-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><b>Slicing Life</b><span class="sub">Out now on iOS and Android</span><div style="margin-top:12px">{store_badges("slicing-life")}</div></div><span></span></div></li>
+        <li><div class="row"><img class="ic" src="/assets/studio/img/games/springbound/icon-128.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><b>Springbound</b><span class="sub">Out now on iOS, Android coming</span><div style="margin-top:12px">{store_badges("springbound")}</div></div><span></span></div></li>
       </ul>
     </div>
     {waitlist_form()}
@@ -510,7 +520,7 @@ def page_ventures():
       <div class="phone">{pic("/assets/ig/img/miyzapis/landing-mobile.webp", "MiyZapis on a phone", 780, 1688)}</div>
     </div>
     <div>
-      <span class="logo-chip"><img src="/assets/ig/img/miyzapis/miyzapis_logo.png" alt="MiyZapis" width="36" height="36" loading="lazy"></span>
+      <span class="logo-chip"><img src="/assets/ig/img/miyzapis/miyzapis_logo.png" alt="MiyZapis" width="36" height="36" loading="lazy" decoding="async"></span>
       <div class="chapter-meta"><span class="chip live">Live</span><span class="muted" style="font-size:var(--fs-small)">Founded by Viacheslav Zhovtenko</span></div>
       <h2 id="mz-h">MiyZapis</h2>
       <p class="it" style="font-size:1.5rem;color:var(--violet);margin:6px 0 16px">Book a specialist in one conversation</p>
@@ -528,7 +538,7 @@ def page_ventures():
       <div class="shots" style="--n:2">{browser("/assets/ig/img/pharmkulen/ai.jpg", "PharmKulen AI sales and inventory coach", "pharmkulen.com", webp=[("/assets/ig/img/pharmkulen/ai-1440.webp", 1440)], w=1440, h=810, cls="r169")}{browser("/assets/ig/img/pharmkulen/map.jpg", "PharmKulen pharmacy map", "pharmkulen.com", webp=[("/assets/ig/img/pharmkulen/map-1440.webp", 1440)], w=1440, h=810, cls="r169")}</div>
     </div>
     <div>
-      <span class="logo-chip"><img src="/assets/ig/img/pharmkulen/logo.png" alt="PharmKulen" width="93" height="36" loading="lazy"></span>
+      <span class="logo-chip"><img src="/assets/ig/img/pharmkulen/logo.png" alt="PharmKulen" width="93" height="36" loading="lazy" decoding="async"></span>
       <div class="chapter-meta"><span class="chip live">Live in Cambodia</span><span class="muted" style="font-size:var(--fs-small)">Founded by Khidayotullo Salakhitdinov</span></div>
       <h2 id="pk-h">PharmKulen</h2>
       <p class="it" style="font-size:1.5rem;color:var(--violet);margin:6px 0 16px">Find any medicine at a licensed pharmacy near you</p>
@@ -611,7 +621,7 @@ def page_fs_index():
     title, desc, body = legal("index")
     body = re.sub(r"<h1>.*?</h1>\s*", "", body)
     fs = G.GAMES["final-stand"]
-    champs = "".join(f'<figure>{pic(u, a, 480, 640)}<figcaption><b>{n}</b><span>{d}</span></figcaption></figure>'.replace("<img ", '<img style="border-radius:8px;width:100%;aspect-ratio:3/4;object-fit:cover" ', 1) for n, d, u, a in G.CHAMPIONS)
+    champs = "".join(f'<figure>{champ_pic(u, a)}<figcaption><b>{n}</b><span>{d}</span></figcaption></figure>'.replace("<img ", '<img style="border-radius:8px;width:100%;aspect-ratio:3/4;object-fit:cover" ', 1) for n, d, u, a in G.CHAMPIONS)
     page = f"""
 <section class="bleed tall" aria-labelledby="fs-h">
   {pic(fs['hero'][0], fs['hero'][3], 1600, 740, webp=fs['hero'][1], sizes="100vw", lazy=False, high=True)}
@@ -659,7 +669,7 @@ def sl_subnav(cur):
 
 
 def shots_rail():
-    return '<div class="rail" tabindex="0" role="group" aria-label="Screenshots, scroll sideways">' + "".join(f'<div class="phone">{pic(u, a, 645, 1398)}</div>' for u, a in SL_SHOTS) + "</div>"
+    return '<div class="rail" tabindex="0" role="group" aria-label="Screenshots, scroll sideways">' + "".join(f'<div class="phone">{pic(u, a, 645, 1398, webp=shot_webp(u), sizes="230px")}</div>' for u, a in SL_SHOTS) + "</div>"
 
 
 def page_slicing_life():
@@ -667,7 +677,7 @@ def page_slicing_life():
 <section class="hero" style="padding-top:calc(var(--nav-h) + 52px + clamp(40px,6vw,88px));background:radial-gradient(90% 70% at 75% 20%, oklch(0.24 0.08 230) 0%, transparent 65%)">
   <div class="wrap split">
     <div>
-      <img src="/assets/icon-512.png" alt="Slicing Life app icon" width="96" height="96" style="border-radius:22px;margin-bottom:24px" data-load fetchpriority="high">
+      <img src="/assets/icon-192.webp" alt="Slicing Life app icon" width="96" height="96" style="border-radius:22px;margin-bottom:24px" data-load fetchpriority="high">
       <h1 class="pixel-mark" data-load style="--d:1">Slicing Life</h1>
       <p class="tag" data-load style="--d:2;font-family:var(--display);font-style:italic;font-size:clamp(1.375rem,1rem + 1vw,2rem);color:var(--accent);margin:18px 0 14px">Cut the shape. Dodge the rest.</p>
       <p class="lede" data-load style="--d:3;margin-bottom:28px">Run the edge, dive across the middle, and slice off everything you do not need. Time it wrong and the hazards you were dodging take the run instead.</p>

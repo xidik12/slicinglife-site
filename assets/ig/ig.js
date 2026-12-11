@@ -120,11 +120,30 @@
       nodes.forEach((n) => n.addEventListener("click", () => pick(n.dataset.el)));
       pick(RING[0]);
     });
-    $$("img[data-attack]", root).forEach((im) => {
-      const idle = im.src, atk = im.dataset.attack, fig = im.closest("figure") || im;
-      fig.addEventListener("pointerenter", () => (im.src = atk)); fig.addEventListener("pointerleave", () => (im.src = idle));
+    loops(root);
+  }
+
+  /* muted pixel-art loops (were GIFs): load near the viewport, play only while visible, never under reduced motion */
+  let loopIO = null;
+  function loops(root) {
+    const vids = $$("video.loopv", root);
+    if (!vids.length) return;
+    const run = (v) => { if (!RM && !document.hidden && v._vis) v.play().catch(() => {}); else v.pause(); };
+    loopIO = loopIO || new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target; v._vis = e.isIntersecting;
+      if (v._vis && !v.getAttribute("src") && !RM) { v.src = v.dataset.loop; }
+      run(v);
+    }), { rootMargin: "200px 0px" });
+    vids.forEach((v) => {
+      if (v._l) return; v._l = 1; loopIO.observe(v);
+      const atk = v.dataset.attack, fig = v.closest("figure");
+      if (atk && fig && !RM) {
+        fig.addEventListener("pointerenter", () => { v.src = atk; run(v); });
+        fig.addEventListener("pointerleave", () => { v.src = v.dataset.loop; run(v); });
+      }
     });
   }
+  document.addEventListener("visibilitychange", () => $$("video.loopv").forEach((v) => (document.hidden ? v.pause() : v._vis && !RM && v.play().catch(() => {}))));
 
   /* ---------------------------------------------------------- forms */
   async function post(to, data) {

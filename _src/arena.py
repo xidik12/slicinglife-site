@@ -30,11 +30,24 @@ STEPS = [
     ("Grow together", "It remembers you and levels up: Hatchling, Scout, Adventurer, Guardian, Champion, Sage, Legend.", "shop-desktop-1440.webp", "The artifact shop"),
 ]
 
+# items and realm tiles: lossless WebP of the pixel-art PNGs, with their real sizes
+ITEMS = [("party_hat", 81, 122), ("starlight_halo", 161, 107), ("star_scepter", 106, 162), ("robo_helper", 256, 256), ("hot_spring", 256, 256), ("wise_tree", 256, 256)]
+TILES = [("volcano", 256), ("ice", 256), ("sea", 240), ("forest", 256)]
+
+
+def beast(g, attack, label="A generated pixel-art beast, idle"):
+    """Beast loops are muted MP4s (2x nearest-neighbour, about a third of the old GIFs); ig.js loads them near the
+    viewport, plays them only while visible and never under reduced motion; the WebP poster is the still."""
+    atk = f' data-attack="{A}beasts/beast{g}_attack.mp4"' if attack else ""
+    return (f'<video class="loopv" muted loop playsinline preload="none" width="240" height="240" aria-label="{label}" '
+            f'poster="{A}beasts/beast{g}_idle.webp" data-loop="{A}beasts/beast{g}_idle.mp4"{atk}></video>')
+
+
 CSS = """<style>
 .puck{position:relative;width:min(360px,72vw);aspect-ratio:1;border-radius:50%;margin:auto;background:radial-gradient(circle at 35% 25%,#3a3550,#14121f 60%,#08070d);box-shadow:inset 0 -18px 40px #000a,inset 0 6px 14px #ffffff1f,0 40px 90px -30px #000;display:grid;place-items:center}
 .puck::before{content:"";position:absolute;inset:-3%;border-radius:50%;border:1px solid oklch(0.5 0.12 290 / .5)}
 .puck .screen{width:58%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #0b0a12,0 0 0 7px #ffffff22}
-.puck .screen img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.puck .screen video,.puck .screen img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .puck .mic{position:absolute;bottom:9%;width:22%;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,#000 0 4px,#2a2838 4px 8px)}
 .emos{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
 @media(max-width:760px){.emos{grid-template-columns:repeat(3,1fr)}}
@@ -61,7 +74,7 @@ CSS = """<style>
 .beasts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 @media(max-width:760px){.beasts{grid-template-columns:repeat(3,1fr)}}
 .beast{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px oklch(0.35 0.02 285),0 0 0 4px oklch(0.1 0.01 285)}
-.beast img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.beast video{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line-soft);margin-top:8px}
 .rules>div{padding:18px 0;border-bottom:1px solid var(--line-soft)}.rules h3{font-size:1.25rem;margin-bottom:6px}.rules p{color:var(--ink-2);font-size:var(--fs-small)}
@@ -78,13 +91,13 @@ CSS = """<style>
 
 def body(ICON, pic, chip, facts, browser):
     ring = "".join(f'<button class="node" style="--c:{c};--k:{i}" data-el="{n}" aria-pressed="false" aria-label="{n.title()}: beats {ELEMENTS[(i + 1) % 6][0]}"><i aria-hidden="true">{e}</i><b>{n.title()}</b></button>' for i, (n, c, e) in enumerate(ELEMENTS))
-    gal = "".join(f'<figure class="beast"><img src="{A}beasts-gifs/beast{g}_idle.gif" data-attack="{A}beasts-gifs/beast{g}_attack.gif" alt="A generated pixel-art beast, idle" width="240" height="240" loading="lazy"></figure>' for g in [1, 2, 3, 6, 7, 21])
+    gal = "".join(f'<figure class="beast">{beast(g, True)}</figure>' for g in [1, 2, 3, 6, 7, 21])
     emos = "".join(f'<figure class="emo"><img src="{A}companion-emotions/47-{e}.webp" alt="The companion feeling {e}" width="240" height="240" loading="lazy"><figcaption>{e.title()}</figcaption></figure>' for e in EMOTIONS)
     feats = "".join(f'<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in FEATURES)
     steps = "".join(f'<div class="step" data-reveal><span class="n">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>{browser(A + img, alt, "arena.incognitogeneration.com")}</div>' for i, (t, d, img, alt) in enumerate(STEPS))
     beasts = "".join(f"<span class='chip plain'>{b.title()}</span>" for b in BEASTS)
-    items = "".join(f'<img src="{A}items/{n}.png" alt="{n.replace("_", " ")}" loading="lazy">' for n in ["party_hat", "starlight_halo", "star_scepter", "robo_helper", "hot_spring", "wise_tree"])
-    tiles = "".join(f'<img src="{A}realm-tiles/home_{n}.png" alt="The {n} realm" width="256" height="256" loading="lazy">' for n in ["volcano", "ice", "sea", "forest"])
+    items = "".join(f'<img src="{A}items/{n}.webp" alt="{n.replace("_", " ")}" width="{w}" height="{h}" loading="lazy" decoding="async">' for n, w, h in ITEMS)
+    tiles = "".join(f'<img src="{A}realm-tiles/home_{n}.webp" alt="The {n} realm" width="{w}" height="{w}" loading="lazy" decoding="async">' for n, w in TILES)
     ranks = "".join(f"<div class='rk' style='--i:{i}'>{r}</div>" for i, r in enumerate(["C", "B", "A", "S", "SS", "SSS"]))
     arrow = ICON["arrow"]
     return CSS + f"""
@@ -99,7 +112,7 @@ def body(ICON, pic, chip, facts, browser):
         <a class="btn ghost" href="/games/?wl=elemental-arena#waitlist">Join the waitlist</a>
       </div>
     </div>
-    <div data-load="fade" style="--d:2"><div class="puck"><div class="screen"><img src="{A}beasts-gifs/beast1_idle.gif" alt="A beast idling on the puck's screen" width="240" height="240"></div><div class="mic"></div></div></div>
+    <div data-load="fade" style="--d:2"><div class="puck"><div class="screen">{beast(1, False, "A beast idling on the puck's screen")}</div><div class="mic"></div></div></div>
   </div>
 </section>
 

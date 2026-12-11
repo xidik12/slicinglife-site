@@ -18,11 +18,11 @@ CHAMPIONS = [("Nyxara", "Hooded blade dancer", I + "final-stand/hero-nyxara.jpg"
              ("Groth", "Minotaur warrior", I + "final-stand/hero-groth.jpg", "Groth, a minotaur warrior"),
              ("Lunara", "Moonlit archer", I + "final-stand/hero-lunara.jpg", "Lunara, a moonlit archer"),
              ("Dreadmaw", "Armored brute", I + "final-stand/hero-dreadmaw.jpg", "Dreadmaw, an armored brute")]
-WAITLIST = [("final-stand", "Final Stand", "Beta access", I + "final-stand/app-icon.png"),
+WAITLIST = [("final-stand", "Final Stand", "Beta access", I + "final-stand/app-icon-128.webp"),
             ("elemental-arena", "Elemental Arena", "Voice puck launch", A + "companion-emotions/47-happy.webp"),
-            ("little-secrets", "Little Secrets", "Launch news", I + "little-secrets/icon.png"),
-            ("pose-runner", "Pose Runner", "Launch news", I + "pose-runner/gameplay-neon-tokyo-1200.webp"),
-            ("krai", "K.R.A.I", "Playtest invite", K + "krai-motherland-key-art.webp")]
+            ("little-secrets", "Little Secrets", "Launch news", I + "little-secrets/icon-128.webp"),
+            ("pose-runner", "Pose Runner", "Launch news", I + "pose-runner/thumb-96.webp"),
+            ("krai", "K.R.A.I", "Playtest invite", K + "krai-motherland-thumb-96.webp")]
 
 
 def wl(sid, label):
@@ -53,8 +53,9 @@ def media_springbound():
 
 def media_krai():
     return (H.browser(K + "combat-ui.webp", "Hex-grid tactical combat in the K.R.A.I prototype", "K.R.A.I prototype", webp=[(K + "combat-ui-1280.webp", 1280)], w=1920, h=812)
-            + _shots([(K + "mine-arena-1280.webp", "A torch-lit mine arena", 1280, 720, None), (K + "operative-and-mutants.webp", "An operative facing mutants", 1774, 887, None),
-                      (K + "kyiv-university-district-1280.webp", "Kyiv's university district", 1280, 720, None)], ratio="r-16x9", grade=True))
+            + _shots([(K + "mine-arena-1280.webp", "A torch-lit mine arena", 1280, 720, [(K + "mine-arena-480.webp", 480), (K + "mine-arena-1280.webp", 1280)]),
+                      (K + "operative-and-mutants-960.webp", "An operative facing mutants", 1774, 887, [(K + "operative-and-mutants-480.webp", 480), (K + "operative-and-mutants-960.webp", 960)]),
+                      (K + "kyiv-university-district-1280.webp", "Kyiv's university district", 1280, 720, [(K + "kyiv-university-district-480.webp", 480), (K + "kyiv-university-district-1280.webp", 1280)])], ratio="r-16x9", grade=True))
 
 
 def media_little_secrets():
