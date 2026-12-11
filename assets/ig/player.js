@@ -250,9 +250,10 @@
   const trackRow = (t, i, withRel) => `<li class="trk" data-preview="${esc(t.preview)}" data-i="${i}" tabindex="0"><span class="n">${esc(t.n)}</span><span class="t">${esc(t.title)}${withRel ? `<small>${esc(t.release.title)}</small>` : ""}</span><span class="d">${fmtMs(t.ms)}</span>${ytId(t.yt) ? `<a href="https://www.youtube.com/watch?v=${ytId(t.yt)}" target="_blank" rel="noopener" aria-label="Video: ${esc(t.title)}">Video</a>` : "<span></span>"}</li>`;
   const artUrl = (r, px) => esc(safeUrl(r.art).replace("600x600", `${px}x${px}`));
   const cover = (r, px) => `<div class="cover" data-release="${esc(r.id)}"><div class="art"><img src="${artUrl(r, px)}" alt="${esc(r.title)} cover art" width="${px}" height="${px}" loading="lazy" decoding="async"><button class="play" data-play-release="${esc(r.id)}" aria-label="Play ${esc(r.title)}">${I.play}</button></div><b>${esc(r.title)}</b><small class="tnum">${r.single ? "Single" : "Album"} · ${esc(r.year)}${r.single ? "" : ` · ${r.tracks.length} tracks`}</small></div>`;
-  const album = (r) => {
+  /* one open tracklist at a time (an accordion by release), the newest album open on arrival */
+  const album = (r, k) => {
     const rows = flat.map((t, i) => t.release === r ? trackRow(t, i, false) : "").join("");
-    return `<article class="album">${cover(r, 400)}<div><h3>${esc(r.title)}</h3><p class="meta tnum">${esc(r.year)} · ${esc(r.genre || "")} · ${r.tracks.length} tracks</p><div class="btn-row"><button class="btn sm" data-play-release="${esc(r.id)}">${I.play}<span>Play the album</span></button><a class="btn ghost sm" href="${esc(safeUrl(r.apple))}" target="_blank" rel="noopener">Apple Music</a></div><details><summary>Tracklist</summary><ol class="tracks">${rows}</ol></details></div></article>`;
+    return `<article class="album">${cover(r, 400)}<div><h3>${esc(r.title)}</h3><p class="meta tnum">${esc(r.year)} · ${esc(r.genre || "")} · ${r.tracks.length} tracks</p><div class="btn-row"><button class="btn sm" data-play-release="${esc(r.id)}">${I.play}<span>Play the album</span></button><a class="btn ghost sm" href="${esc(safeUrl(r.apple))}" target="_blank" rel="noopener">Apple Music</a></div><details name="tracklists"${k === 0 ? " open" : ""}><summary>Tracklist</summary><ol class="tracks">${rows}</ol></details></div></article>`;
   };
   IG.pageInit = (root) => {
     IG.catalogue().then((d) => {
