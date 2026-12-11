@@ -1,0 +1,54 @@
+# Publishes only the built site. The page sources (_src/), this workflow and repo files stay private.
+# Requires Settings > Pages > Build and deployment > Source = "GitHub Actions".
+# Until that switch is made, Pages keeps serving the branch as before and this workflow's deploy step fails harmlessly.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Stage the public files
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude '.git/' --exclude '.github/' --exclude '_src/' --exclude '_site/' \
+            --exclude '.gitignore' --exclude '.gitattributes' --exclude '.DS_Store' \
+            --exclude '*.md' --exclude '*.py' --exclude '*.sh' --exclude 'node_modules/'
+          # fail the run if a build source slipped through
+          test ! -e _site/_src && test ! -e _site/.github
+          # the URLs store listings link to must exist
+          for f in finalstand/index.html finalstand/privacy.html finalstand/terms.html finalstand/support.html \
+                   finalstand/delete-data.html press/index.html assets/presskit.zip assets/feature-1024x500.png \
+                   404.html robots.txt sitemap.xml .well-known/security.txt CNAME; do
+            test -f "_site/$f" || { echo "missing $f"; exit 1; }
+          done
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
