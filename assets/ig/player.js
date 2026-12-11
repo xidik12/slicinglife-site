@@ -211,9 +211,17 @@
     IG.catalogue().then(() => { const i = flat.findIndex((t) => t.preview === s.p); if (i < 0) return; shuffle = s.shuffle; repeat = s.repeat; playIndex(i, s.t || 0, false); });
   }
 
-  /* visualizers: dock bars + the groove ring around each visible record. Runs only while playing. */
+  /* visualizers: dock bars + the groove ring around each visible record.
+     The loop runs only while audio is playing and the tab is visible; paused, it paints one still frame and stops. */
   let raf = 0;
-  function loop() { if (!raf && !RM && np && (!audio.paused || np.classList.contains("open"))) raf = requestAnimationFrame(draw); }
+  const live = () => !RM && np && !audio.paused && !document.hidden;
+  function loop() {
+    if (raf) return;
+    if (live()) raf = requestAnimationFrame(draw);
+    else if (np) still();
+  }
+  function still() { $$("canvas.record-ring").forEach((c) => ring(c, null)); if (dock?.classList.contains("on")) bars(false); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } else loop(); });
   function ring(c, vals) {
     const x = c.getContext("2d"), w = c.width, cx = w / 2, r0 = w * .43, n = 120;
     x.clearRect(0, 0, w, w); x.lineCap = "round"; x.lineWidth = w / 260;
@@ -223,18 +231,19 @@
       x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cx + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * (r0 + len), cx + Math.sin(a) * (r0 + len)); x.stroke();
     }
   }
+  function bars(on) {
+    const v = $("canvas.viz", dock); if (!v || !v.getClientRects().length) return;
+    const x = v.getContext("2d"), n = 20, w = v.width / n; x.clearRect(0, 0, v.width, v.height); x.fillStyle = "#a99bff";
+    for (let i = 0; i < n; i++) { const val = on ? data[Math.floor(i * 2.5)] / 255 : .06; const h = Math.max(4, val * v.height); x.beginPath(); x.roundRect(i * w + 2, (v.height - h) / 2, w - 4, h, 3); x.fill(); }
+  }
   function draw() {
     raf = 0;
-    const live = an && !audio.paused;
-    if (live) an.getByteFrequencyData(data);
-    const v = $("canvas.viz", dock);
-    if (v && dock.classList.contains("on")) {
-      const x = v.getContext("2d"), n = 20, w = v.width / n; x.clearRect(0, 0, v.width, v.height); x.fillStyle = "#a99bff";
-      for (let i = 0; i < n; i++) { const val = live ? data[Math.floor(i * 2.5)] / 255 : .06; const h = Math.max(4, val * v.height); x.beginPath(); x.roundRect(i * w + 2, (v.height - h) / 2, w - 4, h, 3); x.fill(); }
-    }
-    $$("canvas.record-ring").forEach((c) => { const r = c.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.width) ring(c, live ? data : null); });
-    if (!audio.paused || np.classList.contains("open")) raf = requestAnimationFrame(draw);
-    else $$("canvas.record-ring").forEach((c) => ring(c, null));
+    if (!live()) return still();
+    const on = !!an;
+    if (on) an.getByteFrequencyData(data);
+    if (dock.classList.contains("on")) bars(on);
+    $$("canvas.record-ring").forEach((c) => { const r = c.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.width) ring(c, on ? data : null); });
+    raf = requestAnimationFrame(draw);
   }
 
   /* page renderers (called by ig.js on every page swap) */
