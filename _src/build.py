@@ -13,7 +13,9 @@ G.H = sys.modules[__name__]  # games.py media blocks call back into the helpers 
 
 esc = html.escape
 DOMAIN = "https://incognitogeneration.com"
-EMBLEM = "/assets/studio/img/emblem.png"
+EMBLEM = "/assets/studio/img/emblem.png"   # the masks-with-monocle master, keyed; PNG for og.py and JSON-LD
+EMBLEM_WEB = "/assets/studio/img/emblem.webp"   # 236 px, footer + record labels
+EMBLEM_SM = "/assets/studio/img/emblem-64.webp"   # nav
 # One policy for every page. Inline style attributes stay allowed (layout uses them); scripts are files only.
 # JSON-LD blocks are data, not script, so they need no script-src entry.
 CSP = "; ".join([
@@ -131,7 +133,7 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
 <body data-page="{page}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap bar">
-  <a class="brand" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM}" alt="" width="30" height="30"><span>Incognito Generation</span></a>
+  <a class="brand" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM_SM}" alt="" width="30" height="30"><span>Incognito Generation</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
   <ul id="nav-links">{nav}</ul>
 </div></header>{subnav}
@@ -140,7 +142,7 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
 </main>
 <footer class="foot">
   <div class="wrap">
-    <a class="mark" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM}" alt="" width="104" height="104" loading="lazy"><span class="word">Incognito Generation</span></a>
+    <a class="mark" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM_WEB}" alt="" width="104" height="104" loading="lazy" decoding="async"><span class="word">Incognito Generation</span></a>
     <p class="tagline">An independent music and game studio from Phnom Penh. Music since 2021, games ever since. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
     <div class="cols">
       <div><h2 class="fh">Write to us</h2><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul>{socials(STUDIO, "Incognito Generation")}</div>
@@ -174,7 +176,7 @@ def waitlist_form():
 
 
 def record(label="emblem", size=None, cls=""):
-    inner = f'<img src="{EMBLEM}" alt="" width="236" height="236"{" data-now-art" if label == "now" else ""}>'
+    inner = f'<img src="{EMBLEM_WEB}" alt="" width="236" height="236"{" data-now-art" if label == "now" else ""}>'
     st = f' style="--size:{size}"' if size else ""
     return f'<div class="record {cls}"{st} aria-hidden="true"><canvas class="record-ring" width="720" height="720"></canvas><div class="record-disc"><div class="record-label">{inner}</div></div></div>'
 
