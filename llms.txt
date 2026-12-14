@@ -1,0 +1,24 @@
+# Incognito Generation
+
+> Incognito Generation is an independent music and game studio founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko. The music came first: four albums and a shelf of singles since 2021, written and produced by Viacheslav Zhovtenko. The studio then built games (Final Stand, Elemental Arena, Slicing Life, Springbound and more) and, more recently, AI short films.
+
+## Main sections
+- [Home](https://incognitogeneration.com/): studio overview
+- [Music](https://incognitogeneration.com/music/): albums, singles and music videos
+- [Games](https://incognitogeneration.com/games/): all games and waitlists
+- [Elemental Arena](https://incognitogeneration.com/arena/): the Elemental Arena game
+- [Films](https://incognitogeneration.com/films/): AI short films made for the Higgsfield Weekly Creative Challenge
+- [Ventures](https://incognitogeneration.com/ventures/): the founders' companies
+- [About](https://incognitogeneration.com/about/): the founders
+- [Contact](https://incognitogeneration.com/contact/): info@incognitogeneration.com
+- [Press kit](https://incognitogeneration.com/press/)
+
+## Films
+- [Next Stop: You](https://youtu.be/NsFzv5_rrYA): a woman calls from a train to St. Moritz, eight hours away, and he has eight hours to reach the platform first (WCC #7)
+- [One Patch of Sky](https://youtu.be/NXS-qj4DDpQ): one fixed window on a patch of space and everything that happens in it (WCC #6)
+- [Mission: Ballerina](https://youtu.be/AVwbxtm_t_k): a wordless short about a wooden ballerina looking for a missing music box gear (WCC #4)
+- [Three Minutes](https://youtu.be/SBBXN2UvbWc): one family's last three minutes after an emergency alert (WCC #3)
+
+## Elsewhere
+- [YouTube](https://www.youtube.com/@incognitogeneration)
+- [Higgsfield projects and prompts](https://higgsfield.ai/@xidik)
