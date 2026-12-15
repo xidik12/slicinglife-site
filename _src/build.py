@@ -33,7 +33,7 @@ CSP = "; ".join([
 ])
 
 # ------------------------------------------------------------------ people + links
-XIDIK = {"linkedin": "https://www.linkedin.com/in/xidik", "instagram": "", "facebook": "", "x": ""}
+XIDIK = {"linkedin": "https://www.linkedin.com/in/xidik", "instagram": "", "facebook": "", "x": "", "higgsfield": "https://higgsfield.ai/@xidik"}
 SLAVA = {"linkedin": "https://www.linkedin.com/in/viacheslav-zhovtenko-b3830b163/", "instagram": "", "facebook": "", "x": ""}
 STUDIO = {"youtube": "https://www.youtube.com/@incognitogeneration", "apple": "https://music.apple.com/us/artist/incognito-generation/1588064683", "x": "https://x.com/incoggeneration"}
 SL_SUPPORT = "https://slicelife-api.156.67.216.187.sslip.io/support"   # no studio-domain equivalent yet (open item)
@@ -49,14 +49,19 @@ ICON = {
     "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
     "play": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>',
+    "higgsfield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>',
     "down": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>',
 }
-LABEL = {"linkedin": "LinkedIn", "instagram": "Instagram", "facebook": "Facebook", "x": "X", "youtube": "YouTube", "apple": "Apple Music"}
+LABEL = {"linkedin": "LinkedIn", "instagram": "Instagram", "facebook": "Facebook", "x": "X", "youtube": "YouTube", "apple": "Apple Music", "higgsfield": "Higgsfield"}
 GP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6 3.6 3.6 3.9-2.2c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M13.4 12 3.6 21.8c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#EA4335" d="M3.6 2.2c.4-.2.9-.2 1.2 0L17 8.4 13.4 12z"/></svg>'
 
 
-def socials(d, who):
-    items = [f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{who} on {LABEL[k]}">{ICON[k]}</a>' for k, u in d.items() if u]
+def social_links(d, who):
+    return [f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{who} on {LABEL[k]}">{ICON[k]}</a>' for k, u in d.items() if u]
+
+
+def socials(d, who, extra=()):
+    items = social_links(d, who) + list(extra)
     return f'<div class="socials">{"".join(items)}</div>' if items else ""
 
 
@@ -87,7 +92,7 @@ def chip(status):
 
 
 # ------------------------------------------------------------------ layout
-NAV = [("Music", "/music/"), ("Games", "/games/"), ("Arena", "/arena/"), ("Ventures", "/ventures/"), ("About", "/about/"), ("Contact", "/contact/")]
+NAV = [("Music", "/music/"), ("Games", "/games/"), ("Arena", "/arena/"), ("Films", "/films/"), ("Ventures", "/ventures/"), ("About", "/about/"), ("Contact", "/contact/")]
 FONT_PRELOAD = ["/assets/ig/fonts/BonaNova-700-latin.woff2", "/assets/ig/fonts/GolosText-400-900-latin.woff2"]
 
 
@@ -147,8 +152,8 @@ def layout(path, title, desc, body, page, subnav="", head="", og=None, accent=No
     <a class="mark" href="/" aria-label="Incognito Generation home"><img src="{EMBLEM_WEB}" alt="" width="104" height="104" loading="lazy" decoding="async"><span class="word">Incognito Generation</span></a>
     <p class="tagline">An independent music and game studio from Phnom Penh. Music since 2021, games ever since. Founded by Khidayotullo Salakhitdinov and Viacheslav Zhovtenko.</p>
     <div class="cols">
-      <div><h2 class="fh">Write to us</h2><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul>{socials(STUDIO, "Incognito Generation")}</div>
-      <div><h2 class="fh">Music</h2><ul><li><a href="/music/">Albums and singles</a></li><li><a href="/music/#videos">Music videos</a></li><li><a href="{STUDIO['apple']}" target="_blank" rel="noopener">Apple Music</a></li><li><a href="{STUDIO['youtube']}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+      <div><h2 class="fh">Write to us</h2><ul><li><a href="mailto:info@incognitogeneration.com">info@incognitogeneration.com</a></li><li><a href="/contact/">Contact form</a></li></ul>{socials(STUDIO, "Incognito Generation", social_links({"higgsfield": XIDIK["higgsfield"]}, "Khidayotullo Salakhitdinov"))}</div>
+      <div><h2 class="fh">Music</h2><ul><li><a href="/music/">Albums and singles</a></li><li><a href="/music/#videos">Music videos</a></li><li><a href="/films/">Films</a></li><li><a href="{STUDIO['apple']}" target="_blank" rel="noopener">Apple Music</a></li><li><a href="{STUDIO['youtube']}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
       <div><h2 class="fh">Games</h2><ul>{foot_games}</ul></div>
       <div><h2 class="fh">Studio</h2><ul><li><a href="/about/">About</a></li><li><a href="/ventures/">Ventures</a></li><li><a href="/press/">Press kit</a></li><li><a href="/finalstand/support.html">Final Stand support</a></li><li><a href="/slicing-life/#help">Slicing Life support</a></li></ul></div>
     </div>
@@ -324,6 +329,18 @@ def page_home():
   </div>
 </section>
 
+<section class="sec flush" aria-labelledby="films-h">
+  <div class="wrap split">
+    <div>
+      <p class="label">Films</p>
+      <h2 id="films-h" style="margin-top:10px">AI short films.</h2>
+      <p class="lede" style="margin:16px 0 28px">Two-minute shorts made for the Higgsfield Weekly Creative Challenge. Latest: {esc(FILMS[0][1])}.</p>
+      <div class="btn-row"><a class="btn" href="/films/">See all films {ICON['arrow']}</a></div>
+    </div>
+    <div class="videos one"><div class="vid">{yt_box(FILMS[0][0], FILMS[0][1])}<div class="cap"><b>{esc(FILMS[0][1])}</b><span>Made with {esc(FILMS[0][4])}</span></div></div></div>
+  </div>
+</section>
+
 <section class="sec band raised" aria-labelledby="founders-h">
   <div class="wrap">
     <div class="head"><h2 id="founders-h">Two founders, one studio.</h2><p>Each also runs a company of his own.</p></div>
@@ -484,6 +501,79 @@ def page_music():
   </div>
 </section>"""
     return layout("/music/", "Music", "Albums, singles and music videos by Incognito Generation. Play the whole catalogue right here.", body, "music", ld=[ORG_REF, music_group()])
+
+
+# ------------------------------------------------------------------ films (the owner's copy, verbatim)
+# (youtube id, title, year, description, made with, challenge, upload date)
+FILMS = [
+    ("NsFzv5_rrYA", "Next Stop: You", "2026", "She calls from a train to St. Moritz, eight hours away. He has eight hours to be on the platform before her.",
+     "Seedance 2.5 in Higgsfield Cinema Studio", 'WCC #7 "Before They Meet"', "2026-12-13"),
+    ("NXS-qj4DDpQ", "One Patch of Sky", "2026", "One window on one patch of space, and everything that ever happens in it: two asteroids collide, a world and its Moon are born, life spreads, cities light the night side. The camera never moves.",
+     "Seedance 2.5 in Higgsfield Cinema Studio", 'WCC #6 "The Fixed Frame"', "2026-12-12"),
+    ("AVwbxtm_t_k", "Mission: Ballerina", "2026", "A toymaker can't fix a broken music box and goes home. That night its little wooden ballerina wakes up and sets out across the dark shop to find the missing gear herself. A wordless stop-motion style short.",
+     "Higgsfield", 'WCC #4 "Without a Word"', "2026-12-09"),
+    ("SBBXN2UvbWc", "Three Minutes", "2026", "An ordinary evening, an emergency alert, and three minutes left: one family's last moment, covered from twelve places.",
+     "Higgsfield", "WCC #3", "2026-12-07"),
+]
+FILMS_FAQ = [
+    ("What are these films?", "AI short films of about two minutes each, made for the Higgsfield Weekly Creative Challenge and published on the Incognito Generation YouTube channel."),
+    ("How are they made?", "Character sheets, key frames and video are generated on Higgsfield, then cut and graded by hand."),
+    ("Who makes them?", "Khidayotullo Salakhitdinov, founder of Incognito Generation, in Phnom Penh."),
+]
+HIGGSFIELD = "https://higgsfield.ai/@xidik"
+
+
+def yt_box(yid, title):
+    """The redesign's lite YouTube embed (ig.js swaps in the youtube-nocookie iframe on click)."""
+    return (f'<div class="box"><img src="https://i.ytimg.com/vi/{yid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">'
+            f'<button data-yt="{yid}" aria-label="Play video: {esc(title)}"><span>{ICON["play"]}</span></button></div>')
+
+
+def films_ld():
+    org = {"@type": "Organization", "name": "Incognito Generation", "url": f"{DOMAIN}/"}
+    items = [{"@type": "ListItem", "position": i + 1, "item": {
+        "@type": "VideoObject", "name": t, "description": d, "thumbnailUrl": f"https://i.ytimg.com/vi/{y}/maxresdefault.jpg", "uploadDate": up,
+        "embedUrl": f"https://www.youtube.com/embed/{y}", "contentUrl": f"https://www.youtube.com/watch?v={y}", "duration": "PT2M",
+        "creator": {"@type": "Person", "name": "Khidayotullo Salakhitdinov"}, "publisher": org}} for i, (y, t, yr, d, m, c, up) in enumerate(FILMS)]
+    faq = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FILMS_FAQ]
+    return [{"@type": "ItemList", "name": "Films by Incognito Generation", "itemListElement": items}, {"@type": "FAQPage", "mainEntity": faq}]
+
+
+def page_films():
+    cards = "".join(f"""
+    <article class="vid film">{yt_box(y, t)}
+      <div class="cap"><h2>{esc(t)} <span>({yr})</span></h2><p>{esc(d)}</p><p class="made">Made with: {esc(m)}</p><p class="made">Challenge: {esc(c)}</p><a class="arrow-link" href="https://youtu.be/{y}" target="_blank" rel="noopener">Watch on YouTube {ICON['arrow']}</a></div>
+    </article>""" for y, t, yr, d, m, c, up in FILMS)
+    faq = "".join(f'<li><div class="row"><div><h3>{esc(q)}</h3><p class="sub">{esc(a)}</p></div></div></li>' for q, a in FILMS_FAQ)
+    body = f"""
+<section class="hero">
+  <div class="wrap">
+    <p class="label" data-load>AI short films</p>
+    <h1 data-load style="--d:1;margin-top:12px">Films</h1>
+    <p class="lede" data-load style="--d:2;max-width:64ch">AI short films by Khidayotullo Salakhitdinov and Incognito Generation, made for the Higgsfield Weekly Creative Challenge. Each one runs about two minutes. Newest first.</p>
+  </div>
+</section>
+<section class="sec flush" id="films" aria-label="Films">
+  <div class="wrap"><div class="videos films-grid">{cards}
+  </div></div>
+</section>
+<section class="sec tight band deep" aria-labelledby="more-h">
+  <div class="wrap split wide-right">
+    <div><p class="label">More</p><h2 id="more-h" style="margin-top:10px">Find the rest.</h2></div>
+    <div class="btn-row"><a class="btn" href="{STUDIO['youtube']}" target="_blank" rel="noopener">All films on YouTube {ICON['arrow']}</a><a class="btn ghost" href="{HIGGSFIELD}" target="_blank" rel="noopener">Projects and prompts on Higgsfield {ICON['arrow']}</a></div>
+  </div>
+</section>
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap split top">
+    <div><p class="label">Questions</p><h2 id="faq-h" style="margin-top:10px">About the films.</h2></div>
+    <ul class="index-list faq">{faq}</ul>
+  </div>
+</section>"""
+    return layout("/films/", "Films", "AI short films by Khidayotullo Salakhitdinov of Incognito Generation, made for the Higgsfield Weekly Creative Challenge. Watch all four here.", body, "films",
+                  head='\n<link rel="preconnect" href="https://i.ytimg.com">',
+                  og={"img": f"https://i.ytimg.com/vi/{FILMS[0][0]}/maxresdefault.jpg", "w": 1280, "h": 720, "alt": f"{FILMS[0][1]}, the latest film from Incognito Generation"},
+                  ld=[ORG_REF] + films_ld())
+
 
 
 # ------------------------------------------------------------------ about
@@ -863,7 +953,7 @@ def sitemap():
 
 
 # ------------------------------------------------------------------ build
-PAGES = {"index.html": page_home, "games/index.html": page_games, "music/index.html": page_music, "about/index.html": page_about,
+PAGES = {"index.html": page_home, "games/index.html": page_games, "music/index.html": page_music, "films/index.html": page_films, "about/index.html": page_about,
          "ventures/index.html": page_ventures, "contact/index.html": page_contact,
          "slicing-life/index.html": page_slicing_life, "press/index.html": page_press,
          "finalstand/index.html": page_fs_index, "404.html": page_404}

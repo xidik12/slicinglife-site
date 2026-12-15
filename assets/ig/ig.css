@@ -467,6 +467,19 @@ figure figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--m
 .vid.pipped .cap::before { content: "Playing in the corner"; display: block; color: var(--violet); font-size: var(--fs-label); }
 .vid .undock { display: none; position: absolute; right: 8px; top: 8px; z-index: 3; width: 32px; height: 32px; border-radius: 50%; background: oklch(0 0 0 / .75); color: #fff; font-size: 18px; line-height: 32px; text-align: center; }
 .vid .box.docked .undock { display: block; }
+/* /films/: one column on phones, 2x2 from 760 px; home teaser: a single video */
+.videos.one { grid-template-columns: 1fr; }
+.videos.films-grid { grid-template-columns: 1fr; gap: clamp(40px, 5vw, 64px) clamp(20px, 3vw, 36px); }
+@media (min-width: 760px) { .videos.films-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.film .cap { padding-top: 18px; }
+.film .cap h2 { font-size: clamp(1.375rem, 1.1rem + .9vw, 1.875rem); line-height: 1.15; margin-bottom: 10px; }
+.film .cap h2 span { font-family: var(--text); font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
+.film .cap p { color: var(--ink-2); max-width: 60ch; }
+.film .cap p.made { color: var(--muted); font-size: var(--fs-small); }
+.film .cap p:not(.made) + p.made { margin-top: 12px; }
+.film .cap .arrow-link { margin-top: 16px; }
+.index-list.faq .row { grid-template-columns: 1fr; }
+.index-list.faq h3 { font-size: 1.375rem; line-height: 1.2; margin-bottom: 6px; }
 
 /* ================================================================ player dock + now playing */
 .dock { position: fixed; left: 50%; bottom: 12px; translate: -50% 0; width: min(920px, calc(100% - 20px)); z-index: var(--z-dock); display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 8px 10px 8px 8px; border-radius: 16px; background: oklch(0.17 0.035 285 / .98); border: 1px solid var(--line); box-shadow: 0 20px 50px -20px oklch(0 0 0 / .9); transform: translateY(140%); transition: transform .6s var(--ease); }
